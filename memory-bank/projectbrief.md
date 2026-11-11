@@ -1,7 +1,7 @@
-# Native Villages - Project Brief
+# Biome Villages - Project Brief
 
 ## Project Overview
-Native Villages is a Minetest mod that enhances the game world by adding procedurally generated villages, creatures, and structures across different biomes. The mod automatically places village settlements, wildlife, and decorative elements during world generation to create a more immersive and populated game environment.
+Biome Villages is a Minetest mod that enhances the game world by adding procedurally generated villages, creatures, and structures across different biomes. The mod automatically places village settlements, wildlife, and decorative elements during world generation to create a more immersive and populated game environment.
 
 ## Core Requirements
 - **Procedural Generation**: Automatically place villages, buildings, and creatures during world generation

@@ -1,4 +1,4 @@
-# Active Context - Native Villages Development
+# Active Context - Biome Villages Development
 
 ## Current Work Focus
 
@@ -29,7 +29,7 @@
 - **Crash fixes**: desertcreatures.lua egg throwing now uses `obj:set_velocity()` / `obj:set_acceleration()` (removed pre-5.x `setvelocity`/`setacceleration`)
 - **Dependency fix**: `stainedglass` renamed to `stained_glass` (actual node prefix used by buildings)
 - **Modernization**: migrated depends.txt to mod.conf (title, description, depends, optional_depends incl. extra_biomes, min_minetest_version = 5.0); depends.txt and intllib.lua deleted
-- **intllib purge**: all files now use `local S = minetest.get_translator("nativevillages")` (init.lua, arcticcreatures.lua, buyablestuff.lua x3); `mobs.intllib` assignment removed
+- **intllib purge**: all files now use `local S = minetest.get_translator("biomevillages")` (init.lua, arcticcreatures.lua, buyablestuff.lua x3); `mobs.intllib` assignment removed
 - **Spawn fixes**: restored `chance = 15000` on 24 mobs:spawn calls (5 files); explodingtoad.lua fixed (`day_toggle`, `explosion_damage_radius`, merged `nodes` table incl. ethereal nodes, `type = "npc"`)
 - **Table fixes**: merged duplicate `sounds` keys (savannacreatures.lua, explodingtoad.lua); fixed out-of-table `fly_in` in buyablestuff.lua; `is_ground_content = false` for egg node
 - **Out of scope (unchanged)**: villages.lua stays unloaded (dead code, missing .mts), schems/ library untouched
@@ -41,18 +41,18 @@
 - **Method Consistency**: Ensured mock RNG has all required methods (next, next_within, next_boolean, next_integer)
 
 ### Biome-Adaptive Building Soil (2026-10-08, IMPLÉMENTÉ — tests en jeu en attente)
-- **Fonctionnalité implémentée** conformément à plans/proposition-sol-biomes.md (§0 « Statut d'implémentation », numéros de ligne vérifiés) : nouveau module `soil_replacement.lua` (`nativevillages.soil`) + remontée du biome d'ancrage dans placement.lua jusqu'au 4ᵉ argument `replacement` de `minetest.place_schematic`
-- **Fichiers touchés** : soil_replacement.lua (créé) ; placement.lua (modifié : `biome_name_at()`/`biome_ok()` retournent le nom du biome, `accept_site()` stocke `job.biome_name`, table de remplacement passée au placement différé) ; init.lua (dofile entre biomes.lua et placement.lua) ; settingtypes.txt (`nativevillages.adapt_soil`, défaut true)
+- **Fonctionnalité implémentée** conformément à plans/proposition-sol-biomes.md (§0 « Statut d'implémentation », numéros de ligne vérifiés) : nouveau module `soil_replacement.lua` (`biomevillages.soil`) + remontée du biome d'ancrage dans placement.lua jusqu'au 4ᵉ argument `replacement` de `minetest.place_schematic`
+- **Fichiers touchés** : soil_replacement.lua (créé) ; placement.lua (modifié : `biome_name_at()`/`biome_ok()` retournent le nom du biome, `accept_site()` stocke `job.biome_name`, table de remplacement passée au placement différé) ; init.lua (dofile entre biomes.lua et placement.lua) ; settingtypes.txt (`biomevillages.adapt_soil`, défaut true)
 - **Sources remplacées** : `default:dirt_with_grass` (famille grassland), `default:dry_dirt_with_dry_grass` (famille savanna, ajout issu de l'audit des .mts), `mcl_core:dirt_with_grass` (sémantique Mineclonia, ignoré sous MTG) ; remplissages de fondations (`dirt`, `dry_dirt`, `desert_sand`, `snowblock`) volontairement exclus (risque de colonnes pleine hauteur)
 - **Résolution de la cible** : `node_top` du biome réel enregistré (biomes tiers ethereal/ebiomes inclus, sable du lit pour les ancres water, neige pour ice), puis fallback par catégorie logique (miroir de `ground_base` de biomes.lua), sinon sol intact ; table mise en cache par biome (cache négatif via `false`)
 - **Écart unique vs spéc §4.2** : source savanna `default:dry_dirt_with_dry_grass` ajoutée (audit §5.1 du plan) ; **limitation documentée** : mode historique (`use_new_placement = false`) non couvert ; syntaxe validée (`texluac -p` → SYNTAX OK)
 - **Prochaine étape** : tests en jeu selon la matrice §5.3 du plan (biomes MTG nominaux, biomes tiers, frontières de biome, rotations, régression `adapt_soil = false`)
 
 ### Peuplement déterministe des bâtiments + lits comme voisins statistiques (2026-10-09, IMPLÉMENTÉ — tests en jeu en attente)
-- **Fonctionnalité implémentée** : les maisons du mod reçoivent leurs habitants dès la génération — nouveau module `spawn.lua` (`nativevillages.spawn`) appelé par la file différée de placement.lua après chaque `place_schematic` réussi, + les 27 `mobs:spawn` villageois des `*creatures.lua` voient leurs `neighbors` enrichis de tous les nœuds lits du jeu en cours
-- **Canal déterministe** (`Spawn.populate(job)` dans spawn.lua, appelé via pcall depuis placement.lua après `commit_box`) : scan `find_nodes_in_area` groupé sur `job.box` (lits + enclumes + 17 déclencheurs natifs) ; 1 habitant par pied de lit (`_bottom`/nœud simple, alternance male/female), 1 mob par déclencheur natif (alterné), 1 villageois masculin du biome par enclume ; plafond 8 entités/bâtiment (`max_entities_per_building`), distance de Manhattan ≥ 1 entre spawns, case d'air libre adjacente au nœud (4 côtés puis dessus, sol walkable dessous), silencieux si area non émergée / box absente / catégorie inconnue ; setting `nativevillages.deterministic_spawn` (défaut true) pour couper ce canal uniquement
+- **Fonctionnalité implémentée** : les maisons du mod reçoivent leurs habitants dès la génération — nouveau module `spawn.lua` (`biomevillages.spawn`) appelé par la file différée de placement.lua après chaque `place_schematic` réussi, + les 27 `mobs:spawn` villageois des `*creatures.lua` voient leurs `neighbors` enrichis de tous les nœuds lits du jeu en cours
+- **Canal déterministe** (`Spawn.populate(job)` dans spawn.lua, appelé via pcall depuis placement.lua après `commit_box`) : scan `find_nodes_in_area` groupé sur `job.box` (lits + enclumes + 17 déclencheurs natifs) ; 1 habitant par pied de lit (`_bottom`/nœud simple, alternance male/female), 1 mob par déclencheur natif (alterné), 1 villageois masculin du biome par enclume ; plafond 8 entités/bâtiment (`max_entities_per_building`), distance de Manhattan ≥ 1 entre spawns, case d'air libre adjacente au nœud (4 côtés puis dessus, sol walkable dessous), silencieux si area non émergée / box absente / catégorie inconnue ; setting `biomevillages.deterministic_spawn` (défaut true) pour couper ce canal uniquement
 - **Détection dynamique des lits** : parcours de `minetest.registered_nodes` dans `register_on_mods_loaded` (le callback de scan de spawn.lua est enregistré AVANT ceux des creatures car init.lua charge spawn.lua avant eux) — préfixes `beds:`, `mcl_beds:`, `colorful_beds:`, `bed:` OU groupe `bed` ; le suffixe `_bottom`/`_top` seul a été écarté (portes/plantes doubles) ; enclumes par sous-chaîne « anvil » ; rend compatible dreambuilder_game (beds:/colorful_beds) et mineclonia (aliases + mcl_beds:bed_<couleur>_*) sans liste figée
-- **Canal statistique enrichi** : les 15 `mobs:spawn` villageois (grassland 2 : female+male ; jungle 4 : king+archer+murderer+child ; arctic 2 : female+male ; savanna 2 : male+female ; lake 3 : female+fisher+male ; desert 2 : male+female) sont enveloppés dans `minetest.register_on_mods_loaded(function() ... end)` et passent à `neighbors = nativevillages.spawn.neighbors_for("<trigger>")` ({trigger} ∪ bed_nodes) — liste explicite de noms plutôt que `group:bed` (le groupe n'est pas garanti par tous les mods de lits), dégradation gracieuse en liste historique si aucun lit détecté ; les spawns de faune/traders (lions, icedog, catfish, chicken, cow, witch, slavetrader, ranger, raider, doctor, queen, king, sledgetrader) gardent leurs déclencheurs natifs seuls — un lion ne doit pas apparaître près d'un lit
+- **Canal statistique enrichi** : les 15 `mobs:spawn` villageois (grassland 2 : female+male ; jungle 4 : king+archer+murderer+child ; arctic 2 : female+male ; savanna 2 : male+female ; lake 3 : female+fisher+male ; desert 2 : male+female) sont enveloppés dans `minetest.register_on_mods_loaded(function() ... end)` et passent à `neighbors = biomevillages.spawn.neighbors_for("<trigger>")` ({trigger} ∪ bed_nodes) — liste explicite de noms plutôt que `group:bed` (le groupe n'est pas garanti par tous les mods de lits), dégradation gracieuse en liste historique si aucun lit détecté ; les spawns de faune/traders (lions, icedog, catfish, chicken, cow, witch, slavetrader, ranger, raider, doctor, queen, king, sledgetrader) gardent leurs déclencheurs natifs seuls — un lion ne doit pas apparaître près d'un lit
 - **Piège corrigé au passage** : l'override utilisateur historique recherché par init.lua est renommé `spawn.lua` → `custom_spawn.lua` — sinon la seule existence du nouveau module aurait activé `mobs.custom_spawn_nativevillages` et désactivé les 27 spawns ABM (tous gardés par `if not mobs.custom_spawn_nativevillages`)
 - **Tables de correspondance** (extensibles, documentées dans spawn.lua) : `trigger_mobs` reprend exactement les associations existantes (grasslandbarrel→grasslandfemale+male, desertcrpet→desertvillagermale+female, hookah→desertranger+raider, desertcage→desertslavetrader, desertseeds→desertchicken, savannavessels→savannamale+female, savannathrone→king+queen, savannavshrine→doctor, hangingfish→lakevillagerfemale+male, fishtrap→lakevillagerfisher, blanket→icevillagerfemale+male, sledge→icedog+icesledgetrader, cannibalshrine→cannibalking+archer, driedpeople→cannibalmurderer+child, grasslandaltar→grasslandwitch, cowdropping→grasslandcow, savannacorpse→malelion+femalelion) ; `bed_mobs`/`anvil_mobs` par catégorie (jungle → cannibalmurderer/child au lit, cannibalarcher à l'enclume)
 - **Fichiers touchés** : spawn.lua (créé) ; init.lua (dofile spawn.lua après placement.lua + override renommé custom_spawn.lua) ; placement.lua (appel `Spawn.populate(job)` après commit_box) ; settingtypes.txt (réglage FR/EN) ; les 6 `*creatures.lua` (wrappers + neighbors_for) ; syntaxe validée `texluac -p` → OK sur les 9 fichiers
@@ -104,7 +104,7 @@
 ### Code Quality Improvements
 - Standardized Lua indentation and naming conventions
 - Added comprehensive error handling with pcall()
-- Implemented proper namespace usage (nativevillages:*)
+- Implemented proper namespace usage (biomevillages:*)
 - Enhanced documentation and code comments
 
 ## Next Steps
@@ -145,7 +145,7 @@
 
 ### Naming Conventions
 - Biome-specific files: `{biome}{type}.lua` (e.g., desertbuildings.lua)
-- Entity names: `nativevillages:{biome}_{entity}_{variant}`
+- Entity names: `biomevillages:{biome}_{entity}_{variant}`
 - Function names: descriptive, lowercase with underscores
 
 ### Development Workflow

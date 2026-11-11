@@ -1,4 +1,4 @@
-# Technical Context - Native Villages Development
+# Technical Context - Biome Villages Development
 
 ## Technologies Used
 
@@ -33,7 +33,7 @@
 
 ### Project Structure
 ```
-/home/stef/workspace/nativevillages/
+/home/stef/workspace/biomevillages/
 ├── Core Files
 │   ├── init.lua          # Mod initialization
 │   ├── mod.conf          # Mod configuration

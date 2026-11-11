@@ -1,5 +1,5 @@
 -- =================================================================================
--- MAPPING MINECOLONIA → MINETEST pour Native Villages
+-- MAPPING MINECOLONIA → MINETEST pour Biome Villages
 -- Version organisée et optimisée pour les mods installés
 -- =================================================================================
 -- MODS UTILISÉS :

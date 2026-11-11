@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2021 Skandarella
+Copyright (c) 2026 stefapi
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -21,10 +21,37 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-Lincense for original Code (mobs redo + mobs_animal + mob_horse + mobs_npc): (MIT) Copyright (c) 2014 Krupnov Pavel and 2016 TenPlus1
+Credits
 
-Modified Code by Liil/Wilhelmine/Skandarella (c) 2021
-Textures, Models and Animation by Liil/Wilhelmine/Skandarella under (MIT) License (c) 2021
+This mod, "biomevillages", is based on extensive modifications of the
+original work "mg_villages" by Sokomine. The substantial modifications,
+redesign and additional content in this version were made by stefapi.
 
-Human Sounds by Liil/Wilhelmine/Skandarella. Animal Sounds + Environment are from freesound.org under Creative Commons License. 
-Thanks to Roboroo, www-Bonson, Mixmasterdylan, Jarl Fenrir, Mafon2, Hamface, InspectorJ, Breviceps, Starcat 322 and Roman cgr!
+Third-party credits
+
+* Sokomine — original work "mg_villages":
+  https://github.com/Sokomine/mg_villages
+  This mod is based on extensive modifications of that work; all credit
+  for the original work goes to Sokomine.
+
+* Skandarella (2021) — earlier version of this mod from which this
+  project is derived.
+
+* Krupnov Pavel and TenPlus1 — derived code from the mods mobs_redo,
+  mobs_animal, mob_horse and mobs_npc.
+
+* Elements derived from the "Native Villages" mod for Minetest/Luanti;
+  all credit for the original work goes to its author(s). (This covers
+  the `nativestructures_*.mts` schematics in the schems/ folder.)
+
+---
+Résumé (FR) : Ce mod, « biomevillages », est basé sur d'importantes
+modifications du travail original « mg_villages » de Sokomine
+(https://github.com/Sokomine/mg_villages) ; tout le mérite du travail
+original revient à Sokomine. Ce projet est issu d'une version
+antérieure réalisée par Skandarella (2021). Il contient du code dérivé
+des mods mobs_redo, mobs_animal, mob_horse et mobs_npc (Krupnov Pavel
+et TenPlus1), ainsi que des éléments dérivés du mod « Native Villages »
+(notamment les schematics `nativestructures_*.mts` du dossier schems/),
+dont tout le mérite revient à son ou ses auteurs. Les modifications
+substantielles ont été réalisées par stefapi.

@@ -1,10 +1,10 @@
-# Product Context - Native Villages Mod
+# Product Context - Biome Villages Mod
 
 ## Why This Project Exists
 
 Minetest provides a rich, procedurally generated world, but the default experience lacks the sense of civilization and life that makes exploration meaningful. Players wander through empty landscapes with occasional natural structures, but miss the cultural and social elements that make a world feel lived-in and diverse.
 
-Native Villages addresses this by transforming Minetest's world generation to include:
+Biome Villages addresses this by transforming Minetest's world generation to include:
 - **Cultural Diversity**: Villages representing different architectural styles and lifestyles
 - **Ecological Balance**: Creatures and structures that fit naturally into biomes
 - **Exploration Incentive**: Discovering unique settlements and their inhabitants

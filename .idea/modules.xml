@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/nativevillages.iml" filepath="$PROJECT_DIR$/.idea/nativevillages.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/biomevillages.iml" filepath="$PROJECT_DIR$/.idea/biomevillages.iml" />
     </modules>
   </component>
 </project>

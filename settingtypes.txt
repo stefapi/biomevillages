@@ -80,15 +80,6 @@ biomevillages.adapt_soil (Biome Villages adapt building soil to biome) bool true
 # spawn.lua are never swapped away, and the deterministic population
 # follows the furniture actually present. Disable to keep every house of
 # a family strictly identical (historical behaviour)
-# Si activé, le mobilier décoratif des maisons posées varie de maison en
-# maison : selon un tirage déterministe par site (un chunk régénéré
-# redessine le même mobilier), certains nœuds déclencheurs du catalogue
-# de la famille sont échangés à la pose contre des nœuds alternatifs
-# (voir deco_replacement.lua) ; les structures civiques, les lits, les
-# enclumes et les déclencheurs de peuplement de spawn.lua ne sont jamais
-# échangés, et le peuplement déterministe suit le mobilier réellement
-# présent. Désactiver pour garder toutes les maisons d'une famille
-# strictement identiques (comportement historique)
 biomevillages.vary_deco (Biome Villages vary house furniture) bool true
 
 # If enabled, every building placed by the new placement engine is
@@ -99,15 +90,6 @@ biomevillages.vary_deco (Biome Villages vary house furniture) bool true
 # mobs:spawn channel keeps running either way, its neighbours lists
 # being enriched with the bed nodes of the running game; disable to
 # rely on the statistical channel only (historical behaviour)
-# Si activé, chaque bâtiment posé par le nouveau moteur de placement est
-# peuplé de façon déterministe juste après sa pose : un habitant par lit
-# (alternance homme/femme), un mob par nœud déclencheur natif (barrique,
-# narguilé, poisson suspendu, ...) et un villageois par enclume, le tout
-# plafonné à 8 entités par bâtiment (voir spawn.lua). Le canal
-# statistique mobs:spawn continue de tourner dans tous les cas, ses
-# listes de voisins étant enrichies des nœuds de lit du jeu en cours ;
-# désactiver pour ne compter que sur le canal statistique
-# (comportement historique)
 biomevillages.deterministic_spawn (Biome Villages deterministic building population) bool true
 
 # If enabled, buildings are additionally grouped into villages: deterministic
@@ -116,12 +98,6 @@ biomevillages.deterministic_spawn (Biome Villages deterministic building populat
 # passing the ground/biome/altitude/flatness tests, so a village follows the
 # topography (a ravine simply leaves a hole in it). Disable to keep only the
 # scattered placement of the engine.
-# Si activé, les bâtiments sont en plus groupés en villages : des zones de
-# village déterministes (grille grossière, voir village_region) élisent un
-# noyau et proposent les bâtiments individuels EXISTANTS groupés autour, chaque
-# site passant toujours les tests de sol/biome/altitude/planéité, si bien que
-# le village suit la topographie (un ravin y laisse simplement un trou).
-# Désactiver pour ne conserver que le placement dispersé du moteur.
 biomevillages.use_villages (Biome Villages village grouping) bool true
 
 # Side in nodes of the square village zone grid. One zone out of 1/village_
@@ -129,48 +105,30 @@ biomevillages.use_villages (Biome Villages village grouping) bool true
 # about 0.5 * region / sqrt(chance) (~900 nodes with the defaults). Changing
 # the village settings changes the drawn plans: previously generated chunks
 # keep their buildings, new ones follow the new geometry.
-# Côté en nodes de la grille carrée des zones de village. Une zone sur
-# 1/village_chance porte un village ; la distance attendue au village le plus
-# proche vaut environ 0.5 * region / sqrt(chance) (~900 nodes par défaut).
-# Changer ces réglages change les plans tirés : les chunks déjà générés
-# gardent leurs bâtiments, les nouveaux suivent la nouvelle géométrie.
 biomevillages.village_region (Biome Villages village zone size) int 512 320 2560
 
 # Probability that a village zone carries a village (see village_region)
-# Probabilité qu'une zone porte un village (voir village_region)
 biomevillages.village_chance (Biome Villages village probability) float 0.08 0.01 1.0
 
 # Minimum distance in nodes from the village core where building slots are
 # drawn (a uniform disk, not rings); leaves an open core around the core point
-# Distance minimale en nodes du noyau où les slots de bâtiments sont tirés
-# (disque uniforme, pas d'anneaux) ; laisse un cœur dégagé autour du noyau
 biomevillages.village_radius_min (Biome Villages village inner radius) int 20 8 128
 
 # Maximum distance in nodes from the village core where building slots are
 # drawn; the whole village disk stays inside its own grid cell
-# Distance maximale en nodes du noyau où les slots sont tirés ; le disque
-# entier du village reste à l'intérieur de sa propre cellule de grille
 biomevillages.village_radius_max (Biome Villages village outer radius) int 56 24 256
 
 # Number of building SLOTS drawn per village: a topographic upper bound, the
 # terrain rejects what is not flat enough (a hilly village keeps fewer)
-# Nombre de SLOTS tirés par village : borne haute topographique, le terrain
-# rejette ce qui n'est pas assez plat (un village vallonné en garde moins)
 biomevillages.village_slots (Biome Villages village slots) int 12 2 40
 
 # Slots closer than this to the core prefer the civic drawings (wells,
 # markets, ponds, stables, harbours...) over housing
-# Les slots plus proches que ceci du noyau préfèrent les dessins civiques
-# (puits, marchés, étangs, écuries, ports...) aux habitations
 biomevillages.village_civic_radius (Biome Villages civic core radius) int 18 0 64
 
 # Multiplier of the scattered placement density inside village zones, so the
 # surroundings of a village do not constellation with lone houses (1 = same
 # density as outside, 0 = no scattered building inside a village zone)
-# Multiplicateur de la densité de placement dispersé à l'intérieur des zones
-# de village, pour que les abords d'un hameau ne se constellent pas de maisons
-# isolées (1 = même densité qu'à l'extérieur, 0 = aucun bâtiment dispersé dans
-# une zone de village)
 biomevillages.scatter_in_village (Biome Villages scattered density in zones) float 0.25 0.0 1.0
 
 # If enabled AND the optional pathv7 mod is present, a village whose core
@@ -181,29 +139,14 @@ biomevillages.scatter_in_village (Biome Villages scattered density in zones) flo
 # rejected by the ground tests, so the road stays clear. The paths are
 # detected by recomputing pathv7's own noises, with no map access. Without
 # pathv7, or disabled, every village keeps its base size.
-# Si activé ET le mod optionnel pathv7 est présent, un village dont le noyau
-# se trouve près d'un chemin pathv7 (voir village_path_range) GRANDIT :
-# slots de bâtiments bonus sur un disque plus large (voir
-# village_path_bonus_slots), une bourgade marchande le long de la route
-# contre un hameau dans la nature. Les villages restent présents partout
-# (les noyaux gardent leurs positions uniformes) et les slots tombant SUR un
-# chemin sont rejetés par les tests de sol, si bien que la route reste
-# dégagée. Les chemins sont détectés en recalculant les bruits de pathv7
-# lui-même, sans accès à la carte. Sans pathv7, ou désactivé, chaque village
-# garde sa taille de base.
 biomevillages.villages_prefer_paths (Biome Villages villages grow near paths) bool true
 
 # Maximum distance in nodes between a village core and a pathv7 path for the
 # village to grow (see villages_prefer_paths)
-# Distance maximale en nodes entre un noyau de village et un chemin pathv7
-# pour que le village grandisse (voir villages_prefer_paths)
 biomevillages.village_path_range (Biome Villages path proximity radius) int 96 24 400
 
 # Bonus building SLOTS added to a village when it grows near a pathv7 path
 # (see villages_prefer_paths); the disk also widens accordingly
-# Slots de bâtiments BONUS ajoutés à un village lorsqu'il grandit près d'un
-# chemin pathv7 (voir villages_prefer_paths) ; le disque s'élargit aussi
-# en conséquence
 biomevillages.village_path_bonus_slots (Biome Villages path bonus slots) int 8 0 28
 
 # If enabled AND the optional randungeon mod is present, a deterministic
@@ -212,30 +155,16 @@ biomevillages.village_path_bonus_slots (Biome Villages path bonus slots) int 8 0
 # on the spiral staircase of a randungeon dungeon built under the
 # village, with nothing visible above the floor. Without randungeon, or
 # when disabled, the behaviour of the mod is strictly unchanged.
-# Si activé ET le mod optionnel randungeon présent, une minorité
-# déterministe des maisons posées (voir randungeon_entrance_chance)
-# reçoit un secret : un 2x2 de trappes acier affleurant le plancher,
-# ouvrant sur l'escalier en spirale d'un donjon randungeon construit
-# sous le village, sans rien de visible au-dessus du sol. Sans
-# randungeon, ou désactivé, le comportement du mod est strictement
-# inchangé.
 biomevillages.randungeon_entrances (Biome Villages randungeon hidden entrances) bool true
 
 # Probability per ELIGIBLE house (30 node foundation houses only) of
 # receiving a hidden dungeon entrance (see randungeon_entrances): 0.2
 # gives about one entrance per village of 5-8 houses.
-# Probabilité par maison ÉLIGIBLE (maisons à fondation 30 nodes
-# uniquement) de recevoir une entrée de donjon cachée (voir
-# randungeon_entrances) : 0.2 donne environ une entrée par village de
-# 5-8 maisons.
 biomevillages.randungeon_entrance_chance (Biome Villages randungeon entrance chance) float 0.2 0.0 1.0
 
 # Number of levels of the hidden dungeons (see randungeon_entrances):
 # each level adds construction time when the village is placed (the
 # dungeon build briefly blocks the server, one dungeon at a time).
-# Nombre de niveaux des donjons cachés (voir randungeon_entrances) :
-# chaque niveau allonge la construction au placement du village (la
-# construction bloque brièvement le serveur, un donjon à la fois).
 biomevillages.randungeon_entrance_levels (Biome Villages randungeon entrance levels) int 3 1 8
 
 # If enabled AND the optional multidimensions mod is installed, the
@@ -245,22 +174,11 @@ biomevillages.randungeon_entrance_levels (Biome Villages randungeon entrance lev
 # desert, sandstone and flatland by default; hot, water and
 # floatandlike are excluded, see dimensions_blacklist). Without the
 # multidimensions mod, this setting has no effect at all.
-# Si activé ET le mod optionnel multidimensions installé, les villages
-# et maisons de ce mod apparaissent aussi dans les dimensions de
-# multidimensions. Les dimensions éligibles sont résolues à l'exécution
-# d'après les dimensions réellement enregistrées par le jeu (earthlike,
-# savana, cold, desert, sandstone et flatland par défaut ; hot, water
-# et floatandlike sont exclues, voir dimensions_blacklist). Sans le mod
-# multidimensions, ce réglage n'a aucun effet.
 biomevillages.use_dimensions (Biome Villages spawn in multidimensions dimensions) bool true
 
 # Comma separated list of EXACT dimension names (case insensitive)
 # excluded from the village spawning even when they would be eligible
 # (see use_dimensions); empty to exclude none.
-# Liste séparée par des virgules de noms EXACTS de dimensions
-# (insensible à la casse) exclues du spawn des villages même si
-# elles seraient éligibles (voir use_dimensions) ; vide pour n'en
-# exclure aucune.
 biomevillages.dimensions_blacklist (Biome Villages excluded dimensions) string hot,water,floatandlike
 
 # If enabled AND the optional cloudlands mod is installed, the floating
@@ -270,13 +188,6 @@ biomevillages.dimensions_blacklist (Biome Villages excluded dimensions) string h
 # eligible island (radius >= 12), tents plus small houses on the large
 # deep ones (depth >= 28 and radius >= 20). Without the cloudlands
 # mod, this setting has no effect at all.
-# Si activé ET le mod optionnel cloudlands installé, les îles
-# flottantes de cloudlands (les montagnes Hallelujah du monde normal)
-# reçoivent elles aussi un petit ensemble de bâtiments de ce mod, posés
-# par le flux différé d'îles de cloudlands_support.lua : des tentes sur
-# chaque île éligible (rayon >= 12), tentes plus petites maisons sur
-# les grandes îles profondes (profondeur >= 28 et rayon >= 20). Sans le
-# mod cloudlands, ce réglage n'a aucun effet.
 biomevillages.cloudlands_villages (Biome Villages spawn on cloudlands islands) bool true
 
 # If enabled, a deterministic minority of the eligible houses (every
@@ -288,17 +199,6 @@ biomevillages.cloudlands_villages (Biome Villages spawn on cloudlands islands) b
 # and the dig gives up on non solid foundations (stilt houses) or when
 # water or lava sits in the way. Disable to keep the historical plain
 # foundations.
-# Si activé, une minorité déterministe des maisons éligibles (toutes
-# les familles d'HABITATION des villages, maisons des îles flottantes
-# exclues) reçoivent un sous-sol : une cave multi-niveaux creusée juste
-# sous le
-# plancher, ouvrant par une trappe en bois affleurant le sol (un puits
-# d'échelle 1x1, des planchers, des torches murales et quelques objets
-# utilitaires par niveau). Les maisons portant une entrée de donjon
-# randungeon cachée ne portent jamais de sous-sol, et le creusement
-# abandonne sur les fondations non solides (maisons sur pilotis) ou
-# lorsque de l'eau ou de la lave s'y trouve. Désactiver pour conserver
-# les fondations pleines historiques.
 biomevillages.basements (Biome Villages house basements) bool true
 
 # Probability per ELIGIBLE house of receiving a basement (see
@@ -308,17 +208,9 @@ biomevillages.basements (Biome Villages house basements) bool true
 # lumberjack dwellings, town_house, taverne, inn, hut...), so the same
 # 0.35 yields far more basements per village than the historical
 # tribal-only set.
-# Probabilité par maison ÉLIGIBLE de recevoir un sous-sol (voir
-# biomevillages.basements) : 0.35 donne environ un sous-sol par
-# village de 5-8 maisons, en plus des exclusions randungeon. Depuis le
-# 2026-11-09 l'ensemble éligible couvre toutes les familles
-# d'HABITATION (logcabin, demeures lumberjack, town_house, taverne,
-# inn, hut...), le même 0.35 produit donc bien plus de sous-sols par
-# village que l'ancien ensemble tribal seul.
 biomevillages.basement_chance (Biome Villages basement chance) float 0.35 0.0 1.0
 
 # Minimum number of levels of the basements (see biomevillages.basements)
-# Nombre minimal de niveaux des sous-sols (voir biomevillages.basements)
 biomevillages.basement_levels_min (Biome Villages basement levels min) int 1 1 3
 
 # Maximum number of levels of the basements (see biomevillages.
@@ -326,9 +218,4 @@ biomevillages.basement_levels_min (Biome Villages basement levels min) int 1 1 3
 # limit (which includes the 1 node solid buffer row kept right under
 # the house floor, pierced by the ladder shaft only) and the available
 # foundation height under the house
-# Nombre maximal de niveaux des sous-sols (voir biomevillages.
-# basements) ; la profondeur réelle est en outre bornée par la limite
-# de creusement de 16 nodes (elle comprend la rangée tampon solide
-# conservée juste sous le plancher, percée par le seul puits
-# d'échelle) et la hauteur de fondation disponible sous la maison
 biomevillages.basement_levels_max (Biome Villages basement levels max) int 3 1 8
