@@ -1,5 +1,5 @@
 -- Data driven definitions of the grassland buildings. Every entry is
--- passed to nativevillages.placement.register_building() (placement.lua),
+-- passed to biomevillages.placement.register_building() (placement.lua),
 -- which decides how the building is actually placed.
 
 local buildings = {
@@ -879,7 +879,7 @@ local buildings = {
 }
 
 for _, def in ipairs(buildings) do
-    nativevillages.placement.register_building(def)
+    biomevillages.placement.register_building(def)
 end
 
 -- Swamp extension: the swamp category (swamp, swampz, alderswamp, bog,
@@ -898,7 +898,7 @@ for _, def in ipairs(buildings) do
     -- register_building() rewrites def.schematic into an absolute path
     -- on the first pass above, so re-extract the bare file name here
     -- (it contains no "/" itself) to avoid prefixing the path twice
-    nativevillages.placement.register_building({
+    biomevillages.placement.register_building({
         name = def.name .. "_swamp",
         schematic = def.schematic:match("[^/]+$"),
         biomes = {"swamp"},

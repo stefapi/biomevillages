@@ -10,7 +10,7 @@
 --     the 2026-11-09 audit (user report: basements nearly never spawn
 --     even at chance 1 -- the historical six tribal prefixes covered
 --     but 9.4% of the grassland drawing weight): grasslandhouse,
---     deserthouse, savannahouse, icehouse, junglehouse, cannibalhouse
+--     deserthouse, savannahouse, icehouse, junglehouse, junglehouse
 --     PLUS the residential imported families (grasslandlogcabin*,
 --     grasslandlumberjack_* dwellings, grasslandhut, grasslandtown_house*,
 --     grasslandtaverne*, grasslandinn*, grasslandsmall_house,
@@ -81,10 +81,10 @@
 -- inventories are optional decoration were retained (no drawers, no
 -- hoppers -- their visuals/transfer logic would stay dead).
 
-nativevillages = nativevillages or {}
+biomevillages = biomevillages or {}
 
 local Bs = {}
-nativevillages.basements = Bs
+biomevillages.basements = Bs
 
 --
 -- Settings (see settingtypes.txt), clamped to their documented bounds
@@ -107,12 +107,12 @@ local function setting_int(name, default, lo, hi)
 end
 
 local enabled_setting = minetest.settings:get_bool(
-    "nativevillages.basements", true)
+    "biomevillages.basements", true)
 local chance = clamp(tonumber(minetest.settings:get(
-    "nativevillages.basement_chance") or "") or 0.35, 0.0, 1.0)
-local levels_min = setting_int("nativevillages.basement_levels_min",
+    "biomevillages.basement_chance") or "") or 0.35, 0.0, 1.0)
+local levels_min = setting_int("biomevillages.basement_levels_min",
     1, 1, 3)
-local levels_max = setting_int("nativevillages.basement_levels_max",
+local levels_max = setting_int("biomevillages.basement_levels_max",
     3, 1, 8)
 -- keep a sane range whatever the user typed
 if levels_max < levels_min then
@@ -142,9 +142,9 @@ local BASE_SEED = 0xBA5E4E7 + WORLD_SEED
 
 local rd_installed = minetest.get_modpath("randungeon") ~= nil
 local rd_enabled = minetest.settings:get_bool(
-    "nativevillages.randungeon_entrances", true)
+    "biomevillages.randungeon_entrances", true)
 local rd_chance = clamp(tonumber(minetest.settings:get(
-    "nativevillages.randungeon_entrance_chance") or "") or 0.2, 0.0, 1.0)
+    "biomevillages.randungeon_entrance_chance") or "") or 0.2, 0.0, 1.0)
 
 -- Registered names of the eligible houses. TWO lists:
 --   * house_prefixes: the historical six tribal families plus the
@@ -154,7 +154,7 @@ local rd_chance = clamp(tonumber(minetest.settings:get(
 --     against the *buildings.lua data files: every one of them carries
 --     offset = -4, and a beds audit on the .mts confirms they are
 --     homes). The jungle houses register as junglehouse1-3 although
---     their schematic FILES are named cannibalhouse*
+--     their schematic FILES are named junglehouse*
 --   * civic_names / civic_prefixes: explicit blacklist of the civic and
 --     non residential drawings that the widened prefixes above would
 --     otherwise admit. Names win over prefixes, so a future residential
@@ -168,7 +168,7 @@ local rd_chance = clamp(tonumber(minetest.settings:get(
 -- chance, was the bottleneck
 local house_prefixes = {
     "grasslandhouse", "deserthouse", "savannahouse",
-    "icehouse", "junglehouse", "cannibalhouse",
+    "icehouse", "junglehouse",
     "grasslandlogcabin", "grasslandlumberjack", "grasslandhut",
     "grasslandtown_house", "grasslandtaverne", "grasslandinn",
     "grasslandsmall_house", "grasslandshed",
@@ -235,10 +235,10 @@ end
 
 -- Furniture / stair detector, the scan_floor_y filter: the eligible
 -- houses carry stairs (stairs:stair_* to a loft, outdoor porch steps),
--- furnaces, chests, shelves, vessels and nativevillages display nodes
--- (hookah, shrines, barrels, vessels, carpets, throne, driedpeople,
+-- furnaces, chests, shelves, vessels and biomevillages display nodes
+-- (hookah, shrines, barrels, vessels, carpets, throne, meatrack,
 -- blanket -- audited on every *_30_* schematic of the mod: no
--- nativevillages: node is ever a real floor material), all of them
+-- biomevillages: node is ever a real floor material), all of them
 -- WALKABLE nodes standing ON the floor. The historical walkable +
 -- walkable-below + 2-open-above test elected such a piece of furniture
 -- as the "floor" (F one node too high, then no standable spot at all:
@@ -248,7 +248,7 @@ end
 -- doors:trapdoor* hatch
 local furniture_prefixes = {
     "stairs:", "default:furnace", "default:chest", "default:bookshelf",
-    "vessels:", "nativevillages:",
+    "vessels:", "biomevillages:",
     -- floor coverings of the regenerated _30_ schematics (wool carpets
     -- in the desert and ice houses, audited on the .mts files): a
     -- carpet is walkable and was elected as the "floor" ONE NODE TOO
@@ -297,7 +297,7 @@ end
 
 -- Bed detector of the spawn layer (loaded before this module, see
 -- init.lua), used by the floor scan to reject furniture
-local Spawn = nativevillages.spawn
+local Spawn = biomevillages.spawn
 
 local function is_bed_node(name)
     return Spawn and Spawn.is_bed and Spawn.is_bed(name) or false
@@ -786,29 +786,29 @@ end
 -- with ipairs ONLY: the order is part of the deterministic contract.
 -- The biome category comes from the registered name prefix of the job
 -- (the building_biome convention of spawn.lua: grasslandhouse ->
--- grassland, icehouse -> arctic, junglehouse/cannibalhouse -> jungle,
+-- grassland, icehouse -> arctic, junglehouse/junglehouse -> jungle,
 -- ...)
 --
 
 local theme_items = {
     grassland = {
-        "nativevillages:grasslandbarrel",
-        "nativevillages:grasslandaltar",
+        "biomevillages:grasslandbarrel",
+        "biomevillages:grasslandaltar",
     },
     desert = {
-        "nativevillages:hookah",
+        "biomevillages:hookah",
     },
     savanna = {
-        "nativevillages:savannavessels",
+        "biomevillages:savannavessels",
     },
     lake = {
-        "nativevillages:fishtrap",
+        "biomevillages:fishtrap",
     },
     arctic = {
-        "nativevillages:sledge",
+        "biomevillages:sledge",
     },
     jungle = {
-        "nativevillages:driedpeople",
+        "biomevillages:meatrack",
     },
 }
 
@@ -879,7 +879,7 @@ function Bs.dig_basement(job, opts)
     local hole = opts.hole
     if not box or not rng or not floor_y
         or not hole or not hole.x or not hole.z then
-        minetest.log("warning", "[nativevillages] basement dig: invalid "
+        minetest.log("warning", "[biomevillages] basement dig: invalid "
             .. "arguments, giving up")
         return false
     end
@@ -905,7 +905,7 @@ function Bs.dig_basement(job, opts)
     local ix1, ix2 = box.x1 + MARGIN, box.x2 - MARGIN
     local iz1, iz2 = box.z1 + MARGIN, box.z2 - MARGIN
     if ix2 < ix1 or iz2 < iz1 then
-        minetest.log("action", "[nativevillages] basement given up for "
+        minetest.log("action", "[biomevillages] basement given up for "
             .. jname .. ": interior too small")
         return false
     end
@@ -962,7 +962,7 @@ function Bs.dig_basement(job, opts)
         {x = ix2, y = floor_y - 1, z = iz2}) do
         if is_liquid_id(data[vi]) then
             local p = va:position(vi)
-            minetest.log("warning", "[nativevillages] basement given up "
+            minetest.log("warning", "[biomevillages] basement given up "
                 .. "for " .. jname .. ": liquid found in the dig area at ("
                 .. p.x .. "," .. p.y .. "," .. p.z .. "), nothing written")
             return false
@@ -1015,7 +1015,7 @@ function Bs.dig_basement(job, opts)
         end
     end
     if not ladder then
-        minetest.log("action", "[nativevillages] basement given up for "
+        minetest.log("action", "[biomevillages] basement given up for "
             .. jname .. ": no cell beside the shaft for the ladder "
             .. "(1x1 interior), nothing written")
         return false
@@ -1030,7 +1030,7 @@ function Bs.dig_basement(job, opts)
     -- and the levels). One warning per session
     if not trapdoor_name and not trapdoor_warned then
         trapdoor_warned = true
-        minetest.log("warning", "[nativevillages] no trapdoor node "
+        minetest.log("warning", "[biomevillages] no trapdoor node "
             .. "available, the basement shafts stay closed")
     end
 
@@ -1314,7 +1314,7 @@ function Bs.dig_basement(job, opts)
     -- third party enrichment, weighted: when at least one modded
     -- supply is registered, the native part (theme + generic, already
     -- resolved above) is DOUBLED once before the modded entries join,
-    -- so the nativevillages/default furniture keeps the majority
+    -- so the biomevillages/default furniture keeps the majority
     -- (>= 2 * 10 native slots vs <= 17 modded ones on a full install)
     local extra = {}
     for _, name in ipairs(modded_items) do
@@ -1358,7 +1358,7 @@ function Bs.dig_basement(job, opts)
         end
     end
 
-    minetest.log("action", "[nativevillages] basement dug under " .. jname
+    minetest.log("action", "[biomevillages] basement dug under " .. jname
         .. " at (" .. tostring(job.pos and job.pos.x) .. ","
         .. tostring(job.pos and job.pos.y) .. ","
         .. tostring(job.pos and job.pos.z) .. "): " .. n .. " level(s), "
@@ -1456,7 +1456,7 @@ function Bs.maybe_dig_basement(job)
         -- no interior cell clear of the doors, walls and outside
         -- rings: clean abandon with a log (a plain floor beats a
         -- doorstep shaft), the caller never retries
-        minetest.log("action", "[nativevillages] basement given up for "
+        minetest.log("action", "[biomevillages] basement given up for "
             .. job.name .. " at (" .. job.pos.x .. "," .. job.pos.y .. ","
             .. job.pos.z .. "): no trapdoor spot clear of doors, walls "
             .. "and outside cells")
@@ -1466,7 +1466,7 @@ function Bs.maybe_dig_basement(job)
     -- h) foundation integrity: houses on stilts or above a cave give
     --    up (the cellar would hang in the air)
     if not foundation_solid(box, floor_y) then
-        minetest.log("action", "[nativevillages] basement skipped for "
+        minetest.log("action", "[biomevillages] basement skipped for "
             .. job.name .. " at (" .. job.pos.x .. "," .. job.pos.y .. ","
             .. job.pos.z .. "): foundation not solid enough under the "
             .. "floor (stilt house or cave below)")

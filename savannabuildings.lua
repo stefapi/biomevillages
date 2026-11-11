@@ -1,5 +1,5 @@
 -- Data driven definitions of the savanna buildings. Every entry is
--- passed to nativevillages.placement.register_building() (placement.lua),
+-- passed to biomevillages.placement.register_building() (placement.lua),
 -- which decides how the building is actually placed.
 
 local buildings = {
@@ -78,5 +78,5 @@ local buildings = {
 }
 
 for _, def in ipairs(buildings) do
-    nativevillages.placement.register_building(def)
+    biomevillages.placement.register_building(def)
 end

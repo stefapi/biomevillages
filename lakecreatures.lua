@@ -1,6 +1,6 @@
-local S = minetest.get_translator("nativevillages")
+local S = minetest.get_translator("biomevillages")
 
-mobs:register_mob("nativevillages:lakecatfish", {
+mobs:register_mob("biomevillages:lakecatfish", {
 stepheight = 0.0,
 	type = "animal",
 	passive = true,
@@ -64,11 +64,11 @@ stepheight = 0.0,
 	end,
 })
 
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:lakecatfish",
+	name = "biomevillages:lakecatfish",
 	nodes = {"default:water_source", "default:river_water_source"},
-	neighbors = {"nativevillages:fishtrap"},
+	neighbors = {"biomevillages:fishtrap"},
 	min_light = 0,
 	interval = 60,
 	chance = 15000,
@@ -78,13 +78,13 @@ mobs:spawn({
 })
 end
 
-mobs:register_egg("nativevillages:lakecatfish", S("Catfish"), "alakecatfish.png")
+mobs:register_egg("biomevillages:lakecatfish", S("Catfish"), "alakecatfish.png")
 
 mobs.lakevillagerfemale_drops = {
-	"nativevillages:catfish_cooked", "farming:string", "bucket:bucket_water", "farming:salt", "nativevillages:pearl"
+	"biomevillages:catfish_cooked", "farming:string", "bucket:bucket_water", "farming:salt", "biomevillages:pearl"
 }
 
-mobs:register_mob("nativevillages:lakevillagerfemale", {
+mobs:register_mob("biomevillages:lakevillagerfemale", {
 	type = "npc",
 	passive = false,
 	damage = 3,
@@ -108,10 +108,10 @@ mobs:register_mob("nativevillages:lakevillagerfemale", {
 	},
 	makes_footstep_sound = true,
 sounds = {
-		random = "nativevillages_lakefemale",
-		attack = "nativevillages_lakefemale2",
-		damage = "nativevillages_lakefemale4",
-		death = "nativevillages_lakefemale3",
+		random = "biomevillages_lakefemale",
+		attack = "biomevillages_lakefemale2",
+		damage = "biomevillages_lakefemale4",
+		death = "biomevillages_lakefemale3",
 	},
 	walk_velocity = 1,
         walk_chance = 15,
@@ -120,7 +120,7 @@ sounds = {
         jump_height = 1,
         stepheight = 0,
         fear_height = 1,
-        stay_near = {{"nativevillages:hangingfish"}, 5},
+        stay_near = {{"biomevillages:hangingfish"}, 5},
 	drops = {
 	},
 	water_damage = 200,
@@ -207,11 +207,11 @@ sounds = {
 -- deferred to register_on_mods_loaded so the neighbours can be enriched
 -- with every bed node of the running game (see spawn.lua)
 minetest.register_on_mods_loaded(function()
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:lakevillagerfemale",
-	nodes = nativevillages.biomes.get_ground("lake"),
-	neighbors = nativevillages.spawn.neighbors_for("nativevillages:hangingfish"),
+	name = "biomevillages:lakevillagerfemale",
+	nodes = biomevillages.biomes.get_ground("lake"),
+	neighbors = biomevillages.spawn.neighbors_for("biomevillages:hangingfish"),
 	min_light = 0,
 	interval = 60,
 	active_object_count = 2,
@@ -222,13 +222,13 @@ mobs:spawn({
 end
 end)
 
-mobs:register_egg("nativevillages:lakevillagerfemale", S("Female Lake Villager"), "alakevillagerfemale.png")
+mobs:register_egg("biomevillages:lakevillagerfemale", S("Female Lake Villager"), "alakevillagerfemale.png")
 
 mobs.lakevillagerfisher_drops = {
-	"nativevillages:tamecatfish", "nativevillages:pearl"
+	"biomevillages:tamecatfish", "biomevillages:pearl"
 }
 
-mobs:register_mob("nativevillages:lakevillagerfisher", {
+mobs:register_mob("biomevillages:lakevillagerfisher", {
 	type = "npc",
 	passive = false,
 	damage = 3,
@@ -250,10 +250,10 @@ mobs:register_mob("nativevillages:lakevillagerfisher", {
 	},
 	makes_footstep_sound = true,
 sounds = {
-		random = "nativevillages_lakemale",
-		attack = "nativevillages_lakemale2",
-		damage = "nativevillages_lakemale4",
-		death = "nativevillages_lakemale3",
+		random = "biomevillages_lakemale",
+		attack = "biomevillages_lakemale2",
+		damage = "biomevillages_lakemale4",
+		death = "biomevillages_lakemale3",
 	},
 	walk_velocity = 1,
         walk_chance = 15,
@@ -262,7 +262,7 @@ sounds = {
         jump_height = 1,
         stepheight = 0,
         fear_height = 1,
-        stay_near = {{"nativevillages:fishtrap"}, 5},
+        stay_near = {{"biomevillages:fishtrap"}, 5},
 	drops = {
 	},
 	water_damage = 200,
@@ -349,11 +349,11 @@ sounds = {
 -- deferred to register_on_mods_loaded so the neighbours can be enriched
 -- with every bed node of the running game (see spawn.lua)
 minetest.register_on_mods_loaded(function()
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:lakevillagerfisher",
-	nodes = nativevillages.biomes.get_ground("lake"),
-	neighbors = nativevillages.spawn.neighbors_for("nativevillages:fishtrap"),
+	name = "biomevillages:lakevillagerfisher",
+	nodes = biomevillages.biomes.get_ground("lake"),
+	neighbors = biomevillages.spawn.neighbors_for("biomevillages:fishtrap"),
 	min_light = 0,
 	interval = 60,
 	active_object_count = 1,
@@ -364,14 +364,14 @@ mobs:spawn({
 end
 end)
 
-mobs:register_egg("nativevillages:lakevillagerfisher", S("Fisher"), "alakevillagerfisher.png")
+mobs:register_egg("biomevillages:lakevillagerfisher", S("Fisher"), "alakevillagerfisher.png")
 
 
 mobs.lakevillagermale_drops = {
-	"nativevillages:catfish_cooked", "farming:string", "bucket:bucket_water", "farming:salt", "nativevillages:pearl"
+	"biomevillages:catfish_cooked", "farming:string", "bucket:bucket_water", "farming:salt", "biomevillages:pearl"
 }
 
-mobs:register_mob("nativevillages:lakevillagermale", {
+mobs:register_mob("biomevillages:lakevillagermale", {
 	type = "npc",
 	passive = false,
 	damage = 3,
@@ -395,10 +395,10 @@ mobs:register_mob("nativevillages:lakevillagermale", {
 	},
 	makes_footstep_sound = true,
 sounds = {
-		random = "nativevillages_lakemale",
-		attack = "nativevillages_lakemale2",
-		damage = "nativevillages_lakemale4",
-		death = "nativevillages_lakemale3",
+		random = "biomevillages_lakemale",
+		attack = "biomevillages_lakemale2",
+		damage = "biomevillages_lakemale4",
+		death = "biomevillages_lakemale3",
 	},
 	walk_velocity = 1,
         walk_chance = 15,
@@ -407,7 +407,7 @@ sounds = {
         jump_height = 1,
         stepheight = 0,
         fear_height = 1,
-        stay_near = {{"nativevillages:hangingfish"}, 5},
+        stay_near = {{"biomevillages:hangingfish"}, 5},
 	drops = {
 	},
 	water_damage = 200,
@@ -494,11 +494,11 @@ sounds = {
 -- deferred to register_on_mods_loaded so the neighbours can be enriched
 -- with every bed node of the running game (see spawn.lua)
 minetest.register_on_mods_loaded(function()
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:lakevillagermale",
-	nodes = nativevillages.biomes.get_ground("lake"),
-	neighbors = nativevillages.spawn.neighbors_for("nativevillages:hangingfish"),
+	name = "biomevillages:lakevillagermale",
+	nodes = biomevillages.biomes.get_ground("lake"),
+	neighbors = biomevillages.spawn.neighbors_for("biomevillages:hangingfish"),
 	min_light = 0,
 	interval = 60,
 	active_object_count = 1,
@@ -509,5 +509,5 @@ mobs:spawn({
 end
 end)
 
-mobs:register_egg("nativevillages:lakevillagermale", S("Male Lake Villager"), "alakevillagermale.png")
+mobs:register_egg("biomevillages:lakevillagermale", S("Male Lake Villager"), "alakevillagermale.png")
 

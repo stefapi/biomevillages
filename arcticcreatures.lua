@@ -1,6 +1,6 @@
-local S = minetest.get_translator("nativevillages")
+local S = minetest.get_translator("biomevillages")
 
-mobs:register_mob("nativevillages:icedog", {
+mobs:register_mob("biomevillages:icedog", {
 	stepheight = 1,
 	type = "animal",
 	passive = false,
@@ -23,10 +23,10 @@ mobs:register_mob("nativevillages:icedog", {
 	},
 	makes_footstep_sound = true,
 	sounds = {
-		random = "nativevillages_dog2",
-		attack = "nativevillages_dog",
-		damage = "nativevillages_dog4",
-		death = "nativevillages_dog5",
+		random = "biomevillages_dog2",
+		attack = "biomevillages_dog",
+		damage = "biomevillages_dog4",
+		death = "biomevillages_dog5",
 	},
 	walk_velocity = 1,
 	run_velocity = 3,
@@ -68,11 +68,11 @@ mobs:register_mob("nativevillages:icedog", {
 })
 
 
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:icedog",
-	nodes = nativevillages.biomes.get_ground("arctic"),
-	neighbors = {"nativevillages:sledge"},
+	name = "biomevillages:icedog",
+	nodes = biomevillages.biomes.get_ground("arctic"),
+	neighbors = {"biomevillages:sledge"},
 	min_light = 14,
 	interval = 60,
 	chance = 8000, -- 15000
@@ -82,16 +82,16 @@ mobs:spawn({
 })
 end
 
-mobs:register_egg("nativevillages:icedog", S("Ice Dog"), "aicedog.png")
+mobs:register_egg("biomevillages:icedog", S("Ice Dog"), "aicedog.png")
 
 
-mobs:alias_mob("nativevillages:icedog", "nativevillages:icedog") -- compatibility
+mobs:alias_mob("biomevillages:icedog", "biomevillages:icedog") -- compatibility
 
 mobs.icesledgetrader_drops = {
-	"nativevillages:sledgewithdog", "nativevillages:icedog"
+	"biomevillages:sledgewithdog", "biomevillages:icedog"
 }
 
-mobs:register_mob("nativevillages:icesledgetrader", {
+mobs:register_mob("biomevillages:icesledgetrader", {
 	type = "npc",
 	passive = false,
 	damage = 3,
@@ -113,10 +113,10 @@ mobs:register_mob("nativevillages:icesledgetrader", {
 	},
 	makes_footstep_sound = true,
 sounds = {
-		attack = "nativevillages_icevillagermale2",
-		random = "nativevillages_icevillagermale",
-		damage = "nativevillages_icevillagermale4",
-		death = "nativevillages_icevillagermale3",
+		attack = "biomevillages_icevillagermale2",
+		random = "biomevillages_icevillagermale",
+		damage = "biomevillages_icevillagermale4",
+		death = "biomevillages_icevillagermale3",
 		distance = 10,
 	},
 	walk_velocity = 1,
@@ -129,7 +129,7 @@ sounds = {
 	lava_damage = 2,
 	light_damage = 0,
 	follow = {},
-        stay_near = {{"nativevillages:sledge"}, 4},
+        stay_near = {{"biomevillages:sledge"}, 4},
 	view_range = 15,
 	owner = "",
 	order = "follow",
@@ -208,11 +208,11 @@ sounds = {
 	end,
 })
 
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:icesledgetrader",
-	nodes = nativevillages.biomes.get_ground("arctic"),
-	neighbors = {"nativevillages:sledge"},
+	name = "biomevillages:icesledgetrader",
+	nodes = biomevillages.biomes.get_ground("arctic"),
+	neighbors = {"biomevillages:sledge"},
 	min_light = 0,
 	interval = 60,
 	active_object_count = 1,
@@ -222,13 +222,13 @@ mobs:spawn({
 })
 end
 
-mobs:register_egg("nativevillages:icesledgetrader", S("Sledge Trader"), "aicesledgetrader.png")
+mobs:register_egg("biomevillages:icesledgetrader", S("Sledge Trader"), "aicesledgetrader.png")
 
 mobs.icevillagerfemale_drops = {
 	"mobs:meat", "mobs:leather", "wool:brown", "wool:white"
 }
 
-mobs:register_mob("nativevillages:icevillagerfemale", {
+mobs:register_mob("biomevillages:icevillagerfemale", {
 	type = "npc",
 	passive = false,
 	damage = 1,
@@ -253,10 +253,10 @@ mobs:register_mob("nativevillages:icevillagerfemale", {
 	},
 	makes_footstep_sound = true,
 sounds = {
-		attack = "nativevillages_icevillagerfemale2",
-		random = "nativevillages_icevillagerfemale",
-		damage = "nativevillages_icevillagerfemale4",
-		death = "nativevillages_icevillagerfemale3",
+		attack = "biomevillages_icevillagerfemale2",
+		random = "biomevillages_icevillagerfemale",
+		damage = "biomevillages_icevillagerfemale4",
+		death = "biomevillages_icevillagerfemale3",
 		distance = 10,
 	},
 	walk_velocity = 1,
@@ -269,7 +269,7 @@ sounds = {
 	lava_damage = 2,
 	light_damage = 0,
 	follow = {},
-        stay_near = {{"nativevillages:blanket"}, 5},
+        stay_near = {{"biomevillages:blanket"}, 5},
 	view_range = 15,
 	owner = "",
 	order = "follow",
@@ -351,11 +351,11 @@ sounds = {
 -- deferred to register_on_mods_loaded so the neighbours can be enriched
 -- with every bed node of the running game (see spawn.lua)
 minetest.register_on_mods_loaded(function()
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:icevillagerfemale",
-	nodes = nativevillages.biomes.get_ground("arctic"),
-	neighbors = nativevillages.spawn.neighbors_for("nativevillages:blanket"),
+	name = "biomevillages:icevillagerfemale",
+	nodes = biomevillages.biomes.get_ground("arctic"),
+	neighbors = biomevillages.spawn.neighbors_for("biomevillages:blanket"),
 	min_light = 0,
 	interval = 60,
 	active_object_count = 2,
@@ -366,13 +366,13 @@ mobs:spawn({
 end
 end)
 
-mobs:register_egg("nativevillages:icevillagerfemale", S("Female Icelander"), "aicevillagerfemale.png")
+mobs:register_egg("biomevillages:icevillagerfemale", S("Female Icelander"), "aicevillagerfemale.png")
 
 mobs.icevillagermale_drops = {
 	"mobs:meat", "mobs:leather", "wool:brown", "wool:white"
 }
 
-mobs:register_mob("nativevillages:icevillagermale", {
+mobs:register_mob("biomevillages:icevillagermale", {
 	type = "npc",
 	passive = false,
 	damage = 3,
@@ -397,10 +397,10 @@ mobs:register_mob("nativevillages:icevillagermale", {
 	},
 	makes_footstep_sound = true,
 sounds = {
-		attack = "nativevillages_icevillagermale2",
-		random = "nativevillages_icevillagermale",
-		damage = "nativevillages_icevillagermale4",
-		death = "nativevillages_icevillagermale3",
+		attack = "biomevillages_icevillagermale2",
+		random = "biomevillages_icevillagermale",
+		damage = "biomevillages_icevillagermale4",
+		death = "biomevillages_icevillagermale3",
 		distance = 10,
 	},
 	walk_velocity = 1,
@@ -413,7 +413,7 @@ sounds = {
 	lava_damage = 2,
 	light_damage = 0,
 	follow = {},
-        stay_near = {{"nativevillages:blanket"}, 5},
+        stay_near = {{"biomevillages:blanket"}, 5},
 	view_range = 15,
 	owner = "",
 	order = "follow",
@@ -495,11 +495,11 @@ sounds = {
 -- deferred to register_on_mods_loaded so the neighbours can be enriched
 -- with every bed node of the running game (see spawn.lua)
 minetest.register_on_mods_loaded(function()
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:icevillagermale",
-	nodes = nativevillages.biomes.get_ground("arctic"),
-	neighbors = nativevillages.spawn.neighbors_for("nativevillages:blanket"),
+	name = "biomevillages:icevillagermale",
+	nodes = biomevillages.biomes.get_ground("arctic"),
+	neighbors = biomevillages.spawn.neighbors_for("biomevillages:blanket"),
 	min_light = 0,
 	interval = 60,
 	active_object_count = 2,
@@ -510,7 +510,7 @@ mobs:spawn({
 end
 end)
 
-mobs:register_egg("nativevillages:icevillagermale", S("Male Icelander"), "aicevillagermale.png")
+mobs:register_egg("biomevillages:icevillagermale", S("Male Icelander"), "aicevillagermale.png")
 
 
 -- 0.4.17 or 5.0 check
@@ -536,7 +536,7 @@ for shoe_name, shoe_stats in pairs({
 end
 
 -- rideable sledge
-mobs:register_mob("nativevillages:sledgewithdog", {
+mobs:register_mob("biomevillages:sledgewithdog", {
 	type = "animal",
 	visual = "mesh",
 	visual_size = {x = 1, y = 1},
@@ -580,10 +580,10 @@ mobs:register_mob("nativevillages:sledgewithdog", {
 	water_damage = 1,
 	makes_footstep_sound = true,
 	sounds = {
-		random = "nativevillages_dog2",
-		attack = "nativevillages_dog",
-		damage = "nativevillages_dog4",
-		death = "nativevillages_dog5",
+		random = "biomevillages_dog2",
+		attack = "biomevillages_dog",
+		damage = "biomevillages_dog4",
+		death = "biomevillages_dog5",
 	},
 	drops = {
 		{name = "mobs:leather", chance = 1, min = 0, max = 2}
@@ -751,5 +751,5 @@ mobs:register_mob("nativevillages:sledgewithdog", {
 })
 
 
-mobs:register_egg("nativevillages:sledgewithdog", S("Sledge with Dog"), "asledwithdog.png")
+mobs:register_egg("biomevillages:sledgewithdog", S("Sledge with Dog"), "asledwithdog.png")
 

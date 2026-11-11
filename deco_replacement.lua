@@ -1,4 +1,4 @@
--- Furniture variation layer for nativevillages.
+-- Furniture variation layer for biomevillages.
 -- Every house of a family is placed from the same converted schematic,
 -- so two neighbouring grasslandhouse1 carry the exact same barrel and
 -- cow dropping and the village looks cloned. This module holds a per
@@ -23,19 +23,19 @@
 -- vary: the civic structures (wells, markets, ponds, stables, logs,
 -- pelts, harbours, sledges, cages, pits, towers, altars, shrines, fish
 -- traps) keep their historical content. Beds, anvils and
--- nativevillages:driedpeople are never a source nor a target: the
+-- biomevillages:meatrack are never a source nor a target: the
 -- deterministic population of spawn.lua scans the map AFTER placement,
 -- so it follows the furniture actually present (a lake house whose
 -- hanging fish became a fish trap becomes a fisher house: wanted
 -- population variation), while the inhabitants of beds, anvils and
--- dried people stay guaranteed. The setting nativevillages.vary_deco
+-- dried people stay guaranteed. The setting biomevillages.vary_deco
 -- (read once at load by placement.lua) disables the whole feature and
 -- restores the historical untouched placement.
 
-nativevillages = nativevillages or {}
+biomevillages = biomevillages or {}
 
 local D = {}
-nativevillages.deco = D
+biomevillages.deco = D
 
 -- Probability that ONE catalogue entry is drawn for ONE house: every
 -- entry draws independently, so a family with two entries varies
@@ -47,9 +47,8 @@ local SWAP_CHANCE = 0.25
 -- building_prefixes table of spawn.lua (which loads AFTER this file
 -- per init.lua, the duplication keeps this module standalone); the
 -- arctic family answers to both ice* and arctic* and the jungle family
--- to both jungle* and cannibal* (the jungle houses register as
--- junglehouse1-3 although their schematic FILES are named
--- cannibalhouse*), the very convention of dungeon_entrances.lua. The
+-- to jungle* (the jungle houses register as junglehouse1-3), the very
+-- convention of dungeon_entrances.lua. The
 -- prefixes are pairwise disjoint, so the pairs() traversal order below
 -- cannot change the answer
 local family_prefixes = {
@@ -60,7 +59,6 @@ local family_prefixes = {
     ice = "arctic",
     arctic = "arctic",
     jungle = "jungle",
-    cannibal = "jungle",
 }
 
 local function family_of(name)
@@ -77,43 +75,43 @@ end
 -- swaps every occurrence of its source node inside the schematic for
 -- one target drawn among the registered candidates. The sources are
 -- the decorative trigger nodes of the *blocks.lua files; a target that
--- is itself a trigger node (nativevillages:fishtrap) re-targets the
+-- is itself a trigger node (biomevillages:fishtrap) re-targets the
 -- deterministic population on purpose
 local CATALOG = {
     grassland = {
-        {source = "nativevillages:grasslandbarrel",
+        {source = "biomevillages:grasslandbarrel",
             targets = {"people:feeder", "default:chest"}},
-        {source = "nativevillages:cowdropping",
+        {source = "biomevillages:cowdropping",
             targets = {"farming:straw"}},
     },
     desert = {
-        {source = "nativevillages:hookah",
-            targets = {"nativevillages:desertseeds",
-                "nativevillages:egg"}},
-        {source = "nativevillages:desertcrpet",
+        {source = "biomevillages:hookah",
+            targets = {"biomevillages:desertseeds",
+                "biomevillages:egg"}},
+        {source = "biomevillages:desertcrpet",
             targets = {"carpets:sand", "wool:sand"}},
     },
     savanna = {
-        {source = "nativevillages:savannavessels",
-            targets = {"nativevillages:cheeseblock"}},
-        {source = "nativevillages:savannathrone",
+        {source = "biomevillages:savannavessels",
+            targets = {"biomevillages:cheeseblock"}},
+        {source = "biomevillages:savannathrone",
             targets = {"wool:red"}},
-        {source = "nativevillages:savannacorpse",
+        {source = "biomevillages:savannacorpse",
             targets = {"mobs:meatblock"}}, -- guarded below: absent on
             -- many mobs_animal versions, the entry self skips
     },
     lake = {
         -- hangingfish -> fishtrap turns a villager house into a fisher
-        -- house (nativevillages:fishtrap is a spawn trigger): wanted
+        -- house (biomevillages:fishtrap is a spawn trigger): wanted
         -- population variation, the populate scan of spawn.lua follows
         -- the final map
-        {source = "nativevillages:hangingfish",
-            targets = {"nativevillages:fishtrap", "default:chest"}},
+        {source = "biomevillages:hangingfish",
+            targets = {"biomevillages:fishtrap", "default:chest"}},
     },
     arctic = {
-        {source = "nativevillages:blanket",
+        {source = "biomevillages:blanket",
             targets = {"wool:white", "wool:brown"}},
-        {source = "nativevillages:sledge",
+        {source = "biomevillages:sledge",
             targets = {"default:chest"}},
     },
     jungle = {}, -- phase 1: no swap designed yet, family kept explicit

@@ -1,4 +1,4 @@
--- Optional cloudlands integration for nativevillages.
+-- Optional cloudlands integration for biomevillages.
 --
 -- When the optional cloudlands mod is installed, a small set of tents
 -- and houses of this mod also spawns on its floating islands (the
@@ -79,13 +79,13 @@
 -- categories (which carry the biome category of the island) would leak
 -- the surface wells and markets onto the islands.
 
-nativevillages = nativevillages or {}
+biomevillages = biomevillages or {}
 
 local C = {}
 C.enabled = false -- flipped by resolve() below, cheap guard for the hook
-nativevillages.cloudlands = C
+biomevillages.cloudlands = C
 
-local B = nativevillages.biomes
+local B = biomevillages.biomes
 
 -- Inert probe (dimension_support.lua convention): the global table is
 -- NOT read here, cloudlands may load after this file
@@ -93,7 +93,7 @@ local installed = minetest.get_modpath("cloudlands") ~= nil
 
 -- Settings, with fallbacks on the defaults documented in settingtypes.txt
 local enabled = minetest.settings:get_bool(
-    "nativevillages.cloudlands_villages", true)
+    "biomevillages.cloudlands_villages", true)
 
 -- Mirrors of the placement.lua settings this module needs on its own
 -- deferred path (placement.lua keeps them local; duplicating the read
@@ -103,9 +103,9 @@ local enabled = minetest.settings:get_bool(
 -- island path replays the engine internals, it must not run when the
 -- engine itself is disabled (historical decorations mode)
 local engine_use_new = minetest.settings:get_bool(
-    "nativevillages.use_new_placement", true)
+    "biomevillages.use_new_placement", true)
 local density = tonumber(minetest.settings:get(
-    "nativevillages.placement_density") or "") or 0.00035
+    "biomevillages.placement_density") or "") or 0.00035
 if density < 0.000001 then
     density = 0.000001
 elseif density > 1.0 then
@@ -113,7 +113,7 @@ elseif density > 1.0 then
 end
 local max_tries_per_chunk = 64
 local debug_placement = minetest.settings:get_bool(
-    "nativevillages.debug_placement", false)
+    "biomevillages.debug_placement", false)
 
 -- Island filter constants (see the header):
 --   SALT          dedicated integer salt of the island village plans
@@ -189,17 +189,17 @@ local function resolve()
     resolved = true
     api = installed and cloudlands or nil
     if api == nil then
-        minetest.log("action", "[nativevillages] cloudlands support "
+        minetest.log("action", "[biomevillages] cloudlands support "
             .. "DISABLED (cloudlands not installed)")
         return
     end
     if not enabled then
-        minetest.log("action", "[nativevillages] cloudlands support "
+        minetest.log("action", "[biomevillages] cloudlands support "
             .. "DISABLED (cloudlands_villages=false)")
         return
     end
     if not engine_use_new then
-        minetest.log("action", "[nativevillages] cloudlands support "
+        minetest.log("action", "[biomevillages] cloudlands support "
             .. "DISABLED (use_new_placement=false, historical "
             .. "decorations in use)")
         return
@@ -210,7 +210,7 @@ local function resolve()
     if type(api.get_island_details) ~= "function"
         or type(api.get_height_at) ~= "function" then
         api = nil
-        minetest.log("action", "[nativevillages] cloudlands support "
+        minetest.log("action", "[biomevillages] cloudlands support "
             .. "DISABLED (cloudlands API not recognised)")
         return
     end
@@ -237,7 +237,7 @@ local function resolve()
     guard_hi = altitude + (amplitude + max_surface_rise + 10)
     guard_lo = altitude - (amplitude + max_core_thickness
         + max_core_depth + 10)
-    minetest.log("action", "[nativevillages] cloudlands support ACTIVE "
+    minetest.log("action", "[biomevillages] cloudlands support ACTIVE "
         .. "(altitude=" .. altitude .. " amplitude=" .. amplitude
         .. ", islands y " .. guard_lo .. ".." .. guard_hi .. ")")
     C.enabled = true
@@ -391,13 +391,13 @@ end
 -- anti-collision registry, exactly like the deferrals of the surface
 -- flow
 local function process_fragment(minp, maxp, blockseed, cores)
-    local P = nativevillages.placement
+    local P = biomevillages.placement
     if not P or type(P._try_at) ~= "function" then
         return
     end
-    local CB = nativevillages.cloudlands_buildings
+    local CB = biomevillages.cloudlands_buildings
     if not CB or type(CB.list) ~= "table" or #CB.list == 0 then
-        minetest.log("action", "[nativevillages] cloudlands fragment ("
+        minetest.log("action", "[biomevillages] cloudlands fragment ("
             .. minp.x .. "," .. minp.z .. ") skipped: no island "
             .. "building registered")
         return
@@ -432,7 +432,7 @@ local function process_fragment(minp, maxp, blockseed, cores)
                 end
             end
             if #dimcfgs == 0 then
-                minetest.log("action", "[nativevillages] cloudlands "
+                minetest.log("action", "[biomevillages] cloudlands "
                     .. "fragment (" .. minp.x .. "," .. minp.z
                     .. ") skipped: no eligible island")
                 return
@@ -505,7 +505,7 @@ local function process_fragment(minp, maxp, blockseed, cores)
             -- (a slot falling in the open sky between islands is
             -- simply never tried). The civic preference of the core
             -- slots is deliberately not replayed, see the header
-            local Vv = nativevillages.village
+            local Vv = biomevillages.village
             if Vv and Vv.enabled and type(Vv.plan) == "function"
                 and type(Vv.cells_overlapping) == "function" then
                 local tag = " (village slot <cloudlands>)"
@@ -550,7 +550,7 @@ local function process_fragment(minp, maxp, blockseed, cores)
             -- debug recap, same counters and format as the surface
             -- chunk recap, with the island count of the fragment
             if debug_placement then
-                minetest.log("action", "[nativevillages] cloudlands "
+                minetest.log("action", "[biomevillages] cloudlands "
                     .. "chunk (" .. minp.x .. "," .. minp.z .. ") y="
                     .. minp.y .. " islands=" .. #dimcfgs
                     .. ": sites tried=" .. tries_total
@@ -563,7 +563,7 @@ local function process_fragment(minp, maxp, blockseed, cores)
                     .. " biome=" .. stats.draw_biome
                     .. " altitude=" .. stats.draw_alt
                     .. " open_water=" .. stats.draw_water)
-                minetest.log("action", "[nativevillages] cloudlands "
+                minetest.log("action", "[biomevillages] cloudlands "
                     .. "chunk (" .. minp.x .. "," .. minp.z .. ") y="
                     .. minp.y .. " village slots: hosted="
                     .. vstats.hosted .. " tried=" .. vstats.tried

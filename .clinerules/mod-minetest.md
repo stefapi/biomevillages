@@ -1,9 +1,9 @@
 ## Brief overview
-Règles spécifiques au développement du mod nativevillages pour Minetest, un projet Lua ajoutant villages, créatures et structures en génération procédurale. Ces directives couvrent les bonnes pratiques de code, l'utilisation de l'API Minetest et les patterns de génération du monde.
+Règles spécifiques au développement du mod biomevillages pour Minetest, un projet Lua ajoutant villages, créatures et structures en génération procédurale. Ces directives couvrent les bonnes pratiques de code, l'utilisation de l'API Minetest et les patterns de génération du monde.
 
 ## Structure du mod
 - Organiser le code en modules logiques par biomes (grassland, desert, savanna, arctic, lake, jungle)
-- Utiliser des namespaces appropriés pour éviter les conflits (ex: nativevillages:villager_female)
+- Utiliser des namespaces appropriés pour éviter les conflits (ex: biomevillages:villager_female)
 - Séparer la logique de génération de contenu de la logique de jeu
 - Utiliser des tables locales pour structurer les données de configuration
 

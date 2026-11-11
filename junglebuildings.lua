@@ -1,11 +1,11 @@
 -- Data driven definitions of the jungle buildings. Every entry is
--- passed to nativevillages.placement.register_building() (placement.lua),
+-- passed to biomevillages.placement.register_building() (placement.lua),
 -- which decides how the building is actually placed.
 
 local buildings = {
     {
         name = "junglehouse1",
-        schematic = "cannibalhouse1_30_90.mts",
+        schematic = "junglehouse1_30_90.mts",
         biomes = {"jungle"},
         offset = -4,
         y_max = 20.5,
@@ -14,7 +14,7 @@ local buildings = {
     },
     {
         name = "junglehouse2",
-        schematic = "cannibalhouse2_30_90.mts",
+        schematic = "junglehouse2_30_90.mts",
         biomes = {"jungle"},
         offset = -4,
         y_max = 20.5,
@@ -23,7 +23,7 @@ local buildings = {
     },
     {
         name = "junglehouse3",
-        schematic = "cannibalhouse3_30_90.mts",
+        schematic = "junglehouse3_30_90.mts",
         biomes = {"jungle"},
         offset = -4,
         y_max = 20.5,
@@ -32,7 +32,7 @@ local buildings = {
     },
     {
         name = "junglecage",
-        schematic = "cannibalcage_30_270.mts",
+        schematic = "junglecage_30_270.mts",
         biomes = {"jungle"},
         offset = -4,
         y_max = 20.5,
@@ -41,7 +41,7 @@ local buildings = {
     },
     {
         name = "junglepit",
-        schematic = "cannibalpit_30_270.mts",
+        schematic = "junglepit_30_270.mts",
         biomes = {"jungle"},
         offset = -4,
         y_max = 20.5,
@@ -50,7 +50,7 @@ local buildings = {
     },
     {
         name = "jungletower",
-        schematic = "cannibaltower_30_180.mts",
+        schematic = "jungletower_30_180.mts",
         biomes = {"jungle"},
         offset = -4,
         y_max = 20.5,
@@ -60,5 +60,5 @@ local buildings = {
 }
 
 for _, def in ipairs(buildings) do
-    nativevillages.placement.register_building(def)
+    biomevillages.placement.register_building(def)
 end

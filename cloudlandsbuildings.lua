@@ -1,7 +1,7 @@
 -- Data driven definitions of the cloudlands island buildings.
 --
 -- Unlike the other *buildings.lua files, these entries are NOT passed
--- to nativevillages.placement.register_building(): they are PRIVATE
+-- to biomevillages.placement.register_building(): they are PRIVATE
 -- templates, consumed exclusively by the deferred island flow of
 -- cloudlands_support.lua (see its header for the rationale: the ground
 -- test of placement.lua resolves the acceptable nodes of a drawing
@@ -118,7 +118,7 @@ local buildings = {
 -- prefixing it on the registered buildings). The list stays empty
 -- without the cloudlands mod: nothing would ever consume it
 local CB = {list = {}}
-nativevillages.cloudlands_buildings = CB
+biomevillages.cloudlands_buildings = CB
 
 if minetest.get_modpath("cloudlands") then
     local modpath = minetest.get_modpath(

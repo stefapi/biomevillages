@@ -1,6 +1,6 @@
-local S = minetest.get_translator("nativevillages")
+local S = minetest.get_translator("biomevillages")
 
-mobs:register_mob("nativevillages:malelion", {
+mobs:register_mob("biomevillages:malelion", {
 stepheight = 1,
 	type = "monster",
 	passive = false,
@@ -19,10 +19,10 @@ stepheight = 1,
 		{"texturelionmale.png"},
 	},
 	sounds = {
-		attack = "nativevillages_lion2",
-		random = "nativevillages_lion",
-		damage = "nativevillages_lion4",
-		death = "nativevillages_lion3",
+		attack = "biomevillages_lion2",
+		random = "biomevillages_lion",
+		damage = "biomevillages_lion4",
+		death = "biomevillages_lion3",
 		distance = 10,
 	},
 	makes_footstep_sound = true,
@@ -31,7 +31,7 @@ stepheight = 1,
 	runaway = false,
 	jump = false,
         jump_height = 2,
-        stay_near = {{"nativevillages:savannacorpse"}, 4},
+        stay_near = {{"biomevillages:savannacorpse"}, 4},
 	drops = {
 	},
 	water_damage = 0,
@@ -70,11 +70,11 @@ stepheight = 1,
 })
 
 
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:malelion",
-	neighbors = {"nativevillages:savannacorpse"},
-	nodes = nativevillages.biomes.get_ground("savanna"),
+	name = "biomevillages:malelion",
+	neighbors = {"biomevillages:savannacorpse"},
+	nodes = biomevillages.biomes.get_ground("savanna"),
 	min_light = 0,
 	interval = 60,
 	active_object_count = 1,
@@ -85,9 +85,9 @@ mobs:spawn({
 })
 end
 
-mobs:register_egg("nativevillages:malelion", S("Male Lion"), "amalelion.png")
+mobs:register_egg("biomevillages:malelion", S("Male Lion"), "amalelion.png")
 
-mobs:register_mob("nativevillages:femalelion", {
+mobs:register_mob("biomevillages:femalelion", {
 stepheight = 1,
 	type = "monster",
 	passive = false,
@@ -106,10 +106,10 @@ stepheight = 1,
 		{"texturelionfemale.png"},
 	},
 	sounds = {
-		attack = "nativevillages_lion2",
-		random = "nativevillages_lion",
-		damage = "nativevillages_lion4",
-		death = "nativevillages_lion3",
+		attack = "biomevillages_lion2",
+		random = "biomevillages_lion",
+		damage = "biomevillages_lion4",
+		death = "biomevillages_lion3",
 		distance = 10,
 	},
 	makes_footstep_sound = true,
@@ -118,7 +118,7 @@ stepheight = 1,
 	runaway = false,
 	jump = false,
         jump_height = 2,
-        stay_near = {{"nativevillages:savannacorpse"}, 4},
+        stay_near = {{"biomevillages:savannacorpse"}, 4},
 	drops = {
 	},
 	water_damage = 0,
@@ -157,11 +157,11 @@ stepheight = 1,
 })
 
 
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:femalelion",
-	neighbors = {"nativevillages:savannacorpse"},
-	nodes = nativevillages.biomes.get_ground("savanna"),
+	name = "biomevillages:femalelion",
+	neighbors = {"biomevillages:savannacorpse"},
+	nodes = biomevillages.biomes.get_ground("savanna"),
 	min_light = 0,
 	interval = 60,
 	active_object_count = 1,
@@ -172,13 +172,13 @@ mobs:spawn({
 })
 end
 
-mobs:register_egg("nativevillages:femalelion", S("Female Lion"), "afemalelion.png")
+mobs:register_egg("biomevillages:femalelion", S("Female Lion"), "afemalelion.png")
 
 mobs.savannadoctor_drops = {
-	"nativevillages:zombietame"
+	"biomevillages:zombietame"
 }
 
-mobs:register_mob("nativevillages:savannadoctor", {
+mobs:register_mob("biomevillages:savannadoctor", {
 	type = "npc",
 	passive = false,
 	damage = 3,
@@ -201,15 +201,15 @@ mobs:register_mob("nativevillages:savannadoctor", {
 	},
 	makes_footstep_sound = true,
 sounds = {
-		random = "nativevillages_witchdoctor",
-		attack = "nativevillages_witchdoctor2",
-		damage = "nativevillages_savannamale4",
+		random = "biomevillages_savannahealer",
+		attack = "biomevillages_savannahealer2",
+		damage = "biomevillages_savannamale4",
 	},
 	walk_velocity = 1,
         walk_chance = 15,
 	run_velocity = 3,
 	jump = true,
-        stay_near = {{"nativevillages:savannavshrine"}, 4},
+        stay_near = {{"biomevillages:savannavshrine"}, 4},
 	drops = {
 	},
 	water_damage = 0,
@@ -268,7 +268,7 @@ sounds = {
 				name = drops[math.random(1, #drops)]
 			})
 
-			minetest.chat_send_player(name, S("Witch Doctor created a tame Zombie!"))
+			minetest.chat_send_player(name, S("Savanna Healer created a tame Zombie!"))
 
 			return
 		end
@@ -284,21 +284,21 @@ sounds = {
 				self:set_animation("stand")
 				self:set_velocity(0)
 
-				minetest.chat_send_player(name, S("Witch Doctor stands still."))
+				minetest.chat_send_player(name, S("Savanna Healer stands still."))
 			else
 				self.order = "follow"
 
-				minetest.chat_send_player(name, S("Witch Doctor will follow you."))
+				minetest.chat_send_player(name, S("Savanna Healer will follow you."))
 			end
 		end
 	end,
 })
 
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:savannadoctor",
-	nodes = nativevillages.biomes.get_ground("savanna"),
-	neighbors = {"nativevillages:savannavshrine"},
+	name = "biomevillages:savannadoctor",
+	nodes = biomevillages.biomes.get_ground("savanna"),
+	neighbors = {"biomevillages:savannavshrine"},
 	min_light = 0,
 	interval = 60,
 	active_object_count = 1,
@@ -308,13 +308,13 @@ mobs:spawn({
 })
 end
 
-mobs:register_egg("nativevillages:savannadoctor", S("Witch Doctor"), "asavannadoctor.png")
+mobs:register_egg("biomevillages:savannadoctor", S("Savanna Healer"), "asavannadoctor.png")
 
 mobs.savannaqueen_drops = {
 	"default:goldblock"
 }
 
-mobs:register_mob("nativevillages:savannaqueen", {
+mobs:register_mob("biomevillages:savannaqueen", {
 	type = "npc",
 	passive = false,
 	damage = 3,
@@ -336,16 +336,16 @@ mobs:register_mob("nativevillages:savannaqueen", {
 	},
 	makes_footstep_sound = true,
 sounds = {
-		random = "nativevillages_savannafemale",
-		attack = "nativevillages_savannafemale3",
-		damage = "nativevillages_savannafemale4",
-		death = "nativevillages_savannafemale2",
+		random = "biomevillages_savannafemale",
+		attack = "biomevillages_savannafemale3",
+		damage = "biomevillages_savannafemale4",
+		death = "biomevillages_savannafemale2",
 	},
 	walk_velocity = 1,
         walk_chance = 15,
 	run_velocity = 3,
 	jump = true,
-        stay_near = {{"nativevillages:savannavshrine", "nativevillages:savannathrone", "nativevillages:savannavessels"}, 5},
+        stay_near = {{"biomevillages:savannavshrine", "biomevillages:savannathrone", "biomevillages:savannavessels"}, 5},
 	drops = {
 	},
 	water_damage = 0,
@@ -430,11 +430,11 @@ sounds = {
 	end,
 })
 
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:savannaqueen",
-	nodes = nativevillages.biomes.get_ground("savanna"),
-	neighbors = {"nativevillages:savannathrone"},
+	name = "biomevillages:savannaqueen",
+	nodes = biomevillages.biomes.get_ground("savanna"),
+	neighbors = {"biomevillages:savannathrone"},
 	min_light = 0,
 	interval = 60,
 	active_object_count = 1,
@@ -444,13 +444,13 @@ mobs:spawn({
 })
 end
 
-mobs:register_egg("nativevillages:savannaqueen", S("Savanna Queen"), "asavannaqueen.png")
+mobs:register_egg("biomevillages:savannaqueen", S("Savanna Queen"), "asavannaqueen.png")
 
 mobs.savannamale_drops = {
 	"farming:vanilla", "farming:pumpkin", "farming:potato", "farming:pineapple", "farming:pepper", "farming:onion", "farming:peas", "farming:melon", "farming:cucumber", "farming:coffee_beans"
 }
 
-mobs:register_mob("nativevillages:savannamale", {
+mobs:register_mob("biomevillages:savannamale", {
 	type = "npc",
 	passive = false,
 	damage = 3,
@@ -475,16 +475,16 @@ mobs:register_mob("nativevillages:savannamale", {
 	},
 	makes_footstep_sound = true,
 sounds = {
-		random = "nativevillages_savannamale",
-		attack = "nativevillages_savannamale3",
-		damage = "nativevillages_savannamale4",
-		death = "nativevillages_savannamale2",
+		random = "biomevillages_savannamale",
+		attack = "biomevillages_savannamale3",
+		damage = "biomevillages_savannamale4",
+		death = "biomevillages_savannamale2",
 	},
 	walk_velocity = 1,
         walk_chance = 15,
 	run_velocity = 3,
 	jump = true,
-        stay_near = {{"nativevillages:savannavshrine", "nativevillages:savannathrone", "nativevillages:savannavessels"}, 5},
+        stay_near = {{"biomevillages:savannavshrine", "biomevillages:savannathrone", "biomevillages:savannavessels"}, 5},
 	drops = {
 	},
 	water_damage = 0,
@@ -526,7 +526,7 @@ sounds = {
 		local name = clicker:get_player_name()
 
 		-- right clicking with gold lump drops random item from mobs.savannamale_drops
-		if item:get_name() == "nativevillages:pearl" then
+		if item:get_name() == "biomevillages:pearl" then
 
 			if not mobs.is_creative(name) then
 				item:take_item()
@@ -572,11 +572,11 @@ sounds = {
 -- deferred to register_on_mods_loaded so the neighbours can be enriched
 -- with every bed node of the running game (see spawn.lua)
 minetest.register_on_mods_loaded(function()
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:savannamale",
-	nodes = nativevillages.biomes.get_ground("savanna"),
-	neighbors = nativevillages.spawn.neighbors_for("nativevillages:savannavessels"),
+	name = "biomevillages:savannamale",
+	nodes = biomevillages.biomes.get_ground("savanna"),
+	neighbors = biomevillages.spawn.neighbors_for("biomevillages:savannavessels"),
 	min_light = 0,
 	interval = 60,
 	active_object_count = 2,
@@ -587,13 +587,13 @@ mobs:spawn({
 end
 end)
 
-mobs:register_egg("nativevillages:savannamale", S("Male Savanna Villager"), "asavannamale.png")
+mobs:register_egg("biomevillages:savannamale", S("Male Savanna Villager"), "asavannamale.png")
 
 mobs.savannaking_drops = {
 	"default:goldblock"
 }
 
-mobs:register_mob("nativevillages:savannaking", {
+mobs:register_mob("biomevillages:savannaking", {
 	type = "npc",
 	passive = false,
 	damage = 3,
@@ -615,16 +615,16 @@ mobs:register_mob("nativevillages:savannaking", {
 	},
 	makes_footstep_sound = true,
 sounds = {
-		random = "nativevillages_savannamale",
-		attack = "nativevillages_savannamale3",
-		damage = "nativevillages_savannamale4",
-		death = "nativevillages_savannamale2",
+		random = "biomevillages_savannamale",
+		attack = "biomevillages_savannamale3",
+		damage = "biomevillages_savannamale4",
+		death = "biomevillages_savannamale2",
 	},
 	walk_velocity = 1,
         walk_chance = 15,
 	run_velocity = 3,
 	jump = true,
-        stay_near = {{"nativevillages:savannavshrine", "nativevillages:savannathrone", "nativevillages:savannavessels"}, 5},
+        stay_near = {{"biomevillages:savannavshrine", "biomevillages:savannathrone", "biomevillages:savannavessels"}, 5},
 	drops = {
 	},
 	water_damage = 0,
@@ -709,11 +709,11 @@ sounds = {
 	end,
 })
 
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:savannaking",
-	nodes = nativevillages.biomes.get_ground("savanna"),
-	neighbors = {"nativevillages:savannathrone"},
+	name = "biomevillages:savannaking",
+	nodes = biomevillages.biomes.get_ground("savanna"),
+	neighbors = {"biomevillages:savannathrone"},
 	min_light = 0,
 	interval = 60,
 	active_object_count = 1,
@@ -723,13 +723,13 @@ mobs:spawn({
 })
 end
 
-mobs:register_egg("nativevillages:savannaking", S("Savanna King"), "asavannaking.png")
+mobs:register_egg("biomevillages:savannaking", S("Savanna King"), "asavannaking.png")
 
 mobs.savannafemale_drops = {
 	"farming:vanilla", "farming:pumpkin", "farming:potato", "farming:pineapple", "farming:pepper", "farming:onion", "farming:peas", "farming:melon", "farming:cucumber", "farming:coffee_beans"
 }
 
-mobs:register_mob("nativevillages:savannafemale", {
+mobs:register_mob("biomevillages:savannafemale", {
 	type = "npc",
 	passive = false,
 	damage = 3,
@@ -753,16 +753,16 @@ mobs:register_mob("nativevillages:savannafemale", {
 	},
 	makes_footstep_sound = true,
 sounds = {
-		random = "nativevillages_savannafemale",
-		attack = "nativevillages_savannafemale3",
-		damage = "nativevillages_savannafemale4",
-		death = "nativevillages_savannafemale2",
+		random = "biomevillages_savannafemale",
+		attack = "biomevillages_savannafemale3",
+		damage = "biomevillages_savannafemale4",
+		death = "biomevillages_savannafemale2",
 	},
 	walk_velocity = 1,
         walk_chance = 15,
 	run_velocity = 3,
 	jump = true,
-        stay_near = {{"nativevillages:savannavshrine", "nativevillages:savannathrone", "nativevillages:savannavessels"}, 5},
+        stay_near = {{"biomevillages:savannavshrine", "biomevillages:savannathrone", "biomevillages:savannavessels"}, 5},
 	drops = {
 	},
 	water_damage = 0,
@@ -804,7 +804,7 @@ sounds = {
 		local name = clicker:get_player_name()
 
 		-- right clicking with gold lump drops random item from mobs.savannafemale_drops
-		if item:get_name() == "nativevillages:pearl" then
+		if item:get_name() == "biomevillages:pearl" then
 
 			if not mobs.is_creative(name) then
 				item:take_item()
@@ -850,11 +850,11 @@ sounds = {
 -- deferred to register_on_mods_loaded so the neighbours can be enriched
 -- with every bed node of the running game (see spawn.lua)
 minetest.register_on_mods_loaded(function()
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:savannafemale",
-	nodes = nativevillages.biomes.get_ground("savanna"),
-	neighbors = nativevillages.spawn.neighbors_for("nativevillages:savannavessels"),
+	name = "biomevillages:savannafemale",
+	nodes = biomevillages.biomes.get_ground("savanna"),
+	neighbors = biomevillages.spawn.neighbors_for("biomevillages:savannavessels"),
 	min_light = 0,
 	interval = 60,
 	active_object_count = 2,
@@ -865,5 +865,5 @@ mobs:spawn({
 end
 end)
 
-mobs:register_egg("nativevillages:savannafemale", S("Female Savanna Villager"), "asavannafemale.png")
+mobs:register_egg("biomevillages:savannafemale", S("Female Savanna Villager"), "asavannafemale.png")
 

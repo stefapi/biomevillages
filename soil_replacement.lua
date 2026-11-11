@@ -1,4 +1,4 @@
--- Soil adaptation layer for nativevillages.
+-- Soil adaptation layer for biomevillages.
 -- The converted schematics carry a generic grass ground whatever the biome
 -- they end up in (default:dirt_with_grass on the grassland family,
 -- default:dry_dirt_with_dry_grass on the savanna family, cf. the schematics
@@ -12,16 +12,16 @@
 -- The target is the node_top of the actual registered biome (third party
 -- biome mods included), falling back to a declarative per-category table
 -- mirroring ground_base of biomes.lua; when nothing resolves the sources
--- are left untouched. nativevillages.adapt_soil = false disables the whole
+-- are left untouched. biomevillages.adapt_soil = false disables the whole
 -- feature and restores the historical untouched placement.
 -- Reference design: plans/proposition-sol-biomes.md
 
-nativevillages = nativevillages or {}
+biomevillages = biomevillages or {}
 
-local B = nativevillages.biomes
+local B = biomevillages.biomes
 
 local S = {}
-nativevillages.soil = S
+biomevillages.soil = S
 
 -- Generic schematic ground nodes subject to replacement. Audit of the
 -- schematics/*.mts node name headers: the grassland family carries
@@ -60,7 +60,7 @@ local category_ground = {
     swamp = {"default:dirt", "default:dirt_with_grass"},
 }
 
-local enabled = minetest.settings:get_bool("nativevillages.adapt_soil", true)
+local enabled = minetest.settings:get_bool("biomevillages.adapt_soil", true)
 
 -- Cache: biome name -> replacement table ready for place_schematic
 -- (false caches the resolved "nothing to replace" answer, since Lua
@@ -177,6 +177,6 @@ function S.replacement_for(biome_name)
 end
 
 if not enabled then
-    minetest.log("action", "[nativevillages] soil adaptation DISABLED by "
+    minetest.log("action", "[biomevillages] soil adaptation DISABLED by "
         .. "setting adapt_soil=false: schematic grounds left untouched")
 end

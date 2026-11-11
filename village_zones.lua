@@ -9,7 +9,7 @@
 -- probe "is there a path near the core?" by recomputing pathv7's own
 -- noises (pure functions of the world seed and the position, no map
 -- read), and a village whose core lies within
--- nativevillages.village_path_range of a path GROWS: bonus slots on a
+-- biomevillages.village_path_range of a path GROWS: bonus slots on a
 -- wider disk (a market town along the road versus a hamlet in the
 -- wilds). The core itself is never moved, keeping the plan pure and
 -- deterministic. Without pathv7 nothing changes at all.
@@ -46,10 +46,10 @@
 -- will reject every slot (underwater core, cliff): the village then
 -- simply does not materialise, which costs nothing.
 
-nativevillages = nativevillages or {}
+biomevillages = biomevillages or {}
 
 local V = {}
-nativevillages.village = V
+biomevillages.village = V
 
 local function clamp(n, lo, hi)
     if n < lo then
@@ -66,27 +66,27 @@ local function setting_int(name, default, lo, hi)
 end
 
 -- Settings, with fallbacks on the defaults documented in settingtypes.txt
-local enabled = minetest.settings:get_bool("nativevillages.use_villages", true)
-local REGION = setting_int("nativevillages.village_region", 512, 320, 2560)
+local enabled = minetest.settings:get_bool("biomevillages.use_villages", true)
+local REGION = setting_int("biomevillages.village_region", 512, 320, 2560)
 -- Path affinity (pathv7): attract the village cores to the paths
 local prefer_paths = minetest.settings:get_bool(
-    "nativevillages.villages_prefer_paths", true)
-local PATH_RANGE = setting_int("nativevillages.village_path_range", 96, 24, 400)
+    "biomevillages.villages_prefer_paths", true)
+local PATH_RANGE = setting_int("biomevillages.village_path_range", 96, 24, 400)
 -- Growth of a path boosted village: bonus slots and wider disk. The
 -- boosted radius is clamped inside V.plan so the widened disk never
 -- leaves the shrunk cell
 local PATH_BONUS_SLOTS = setting_int(
-    "nativevillages.village_path_bonus_slots", 8, 0, 28)
+    "biomevillages.village_path_bonus_slots", 8, 0, 28)
 local CHANCE = clamp(tonumber(minetest.settings:get(
-    "nativevillages.village_chance") or "") or 0.08, 0.01, 1.0)
-local R_MIN = setting_int("nativevillages.village_radius_min", 20, 8, 128)
-local R_MAX = setting_int("nativevillages.village_radius_max", 56, 24, 256)
+    "biomevillages.village_chance") or "") or 0.08, 0.01, 1.0)
+local R_MIN = setting_int("biomevillages.village_radius_min", 20, 8, 128)
+local R_MAX = setting_int("biomevillages.village_radius_max", 56, 24, 256)
 -- keep a sane ring width whatever the user typed
 if R_MIN > R_MAX - 8 then
     R_MIN = R_MAX - 8
 end
-local SLOTS = setting_int("nativevillages.village_slots", 12, 2, 40)
-local CIVIC_RADIUS = setting_int("nativevillages.village_civic_radius", 18, 0, 64)
+local SLOTS = setting_int("biomevillages.village_slots", 12, 2, 40)
+local CIVIC_RADIUS = setting_int("biomevillages.village_civic_radius", 18, 0, 64)
 
 -- Core margin from the cell borders (see the header): the whole
 -- village disk stays inside its cell shrunk by EDGE_MARGIN

@@ -1,17 +1,17 @@
 # If enabled, logs the resolution of every biome category and ground node
 # list once all mods are loaded (see biomes.lua)
-nativevillages.debug_biomes (Native Villages debug biomes) bool false
+biomevillages.debug_biomes (Biome Villages debug biomes) bool false
 
 # If enabled, buildings are placed by the flatness aware engine of
 # placement.lua (ground height sampled over the whole schematic footprint,
 # cliff sites rejected) instead of the historical mapgen decorations.
 # Disable it to fall back to the exact old register_decoration behaviour.
-nativevillages.use_new_placement (Native Villages new placement engine) bool true
+biomevillages.use_new_placement (Biome Villages new placement engine) bool true
 
 # Maximum ground height difference allowed under a building; a candidate
 # site whose sampled ground heights differ by more than this is rejected
 # (new placement engine only)
-nativevillages.max_ground_diff (Native Villages max ground height difference) int 3 0 64
+biomevillages.max_ground_diff (Biome Villages max ground height difference) int 3 0 64
 
 # Overall building density of the new placement engine, as a SURFACE
 # density: expected candidate sites per generated map node. The expected
@@ -33,7 +33,7 @@ nativevillages.max_ground_diff (Native Villages max ground height difference) in
 # usually below) the number of tried sites. Combine with
 # relax_altitude=true to also cover plateaus and high ground.
 # (new placement engine only)
-nativevillages.placement_density (Native Villages placement density) float 0.00035 0.00001 1.0
+biomevillages.placement_density (Biome Villages placement density) float 0.00035 0.00001 1.0
 
 # If enabled, widens the altitude band of every ground anchored building
 # by 10 nodes below its historical y_min and 30 nodes above its y_max.
@@ -44,7 +44,7 @@ nativevillages.placement_density (Native Villages placement density) float 0.000
 # altitude filter, not the density, is the limiting factor there. Water
 # anchored lake buildings keep their exact bed level either way.
 # (new placement engine only; default false = historical behaviour)
-nativevillages.relax_altitude (Native Villages relax altitude bands) bool false
+biomevillages.relax_altitude (Biome Villages relax altitude bands) bool false
 
 # Minimum empty space (nodes) enforced around every building placed by
 # the new engine: a candidate site whose footprint expanded by this
@@ -52,7 +52,7 @@ nativevillages.relax_altitude (Native Villages relax altitude bands) bool false
 # rejected. Prevents overlapping buildings inside a chunk and across
 # neighbouring chunks (new placement engine only; the historical
 # decorations and the buildings of other mods are not covered)
-nativevillages.min_spacing (Native Villages minimum building spacing) int 4 0 32
+biomevillages.min_spacing (Biome Villages minimum building spacing) int 4 0 32
 
 # If enabled, every candidate site is logged when it is generated:
 # accepted (coordinates, footprint AABB, rotation), rejected because of
@@ -64,13 +64,13 @@ nativevillages.min_spacing (Native Villages minimum building spacing) int 4 0 32
 # and what to tune. Lets you confirm live in-game that the
 # anti-collision engine is running (see also the "placement engine
 # ACTIVE/DISABLED" line logged once at startup)
-nativevillages.debug_placement (Native Villages debug placement) bool false
+biomevillages.debug_placement (Biome Villages debug placement) bool false
 
 # If enabled, the generic grass ground nodes of the placed schematics are
 # replaced at placement time by the surface node of the actual biome the
 # building is anchored in (see soil_replacement.lua); disable to keep the
 # schematic soils untouched
-nativevillages.adapt_soil (Native Villages adapt building soil to biome) bool true
+biomevillages.adapt_soil (Biome Villages adapt building soil to biome) bool true
 
 # If enabled, the decorative furniture of the placed houses varies per
 # house: from a per site deterministic draw (a regenerated chunk redraws
@@ -89,7 +89,7 @@ nativevillages.adapt_soil (Native Villages adapt building soil to biome) bool tr
 # échangés, et le peuplement déterministe suit le mobilier réellement
 # présent. Désactiver pour garder toutes les maisons d'une famille
 # strictement identiques (comportement historique)
-nativevillages.vary_deco (Native Villages vary house furniture) bool true
+biomevillages.vary_deco (Biome Villages vary house furniture) bool true
 
 # If enabled, every building placed by the new placement engine is
 # deterministically populated right after placement: one inhabitant per
@@ -108,7 +108,7 @@ nativevillages.vary_deco (Native Villages vary house furniture) bool true
 # listes de voisins étant enrichies des nœuds de lit du jeu en cours ;
 # désactiver pour ne compter que sur le canal statistique
 # (comportement historique)
-nativevillages.deterministic_spawn (Native Villages deterministic building population) bool true
+biomevillages.deterministic_spawn (Biome Villages deterministic building population) bool true
 
 # If enabled, buildings are additionally grouped into villages: deterministic
 # village zones (a coarse grid, see village_region) elect a core point and
@@ -122,7 +122,7 @@ nativevillages.deterministic_spawn (Native Villages deterministic building popul
 # site passant toujours les tests de sol/biome/altitude/planéité, si bien que
 # le village suit la topographie (un ravin y laisse simplement un trou).
 # Désactiver pour ne conserver que le placement dispersé du moteur.
-nativevillages.use_villages (Native Villages village grouping) bool true
+biomevillages.use_villages (Biome Villages village grouping) bool true
 
 # Side in nodes of the square village zone grid. One zone out of 1/village_
 # chance carries a village; the expected distance to the nearest village is
@@ -134,35 +134,35 @@ nativevillages.use_villages (Native Villages village grouping) bool true
 # proche vaut environ 0.5 * region / sqrt(chance) (~900 nodes par défaut).
 # Changer ces réglages change les plans tirés : les chunks déjà générés
 # gardent leurs bâtiments, les nouveaux suivent la nouvelle géométrie.
-nativevillages.village_region (Native Villages village zone size) int 512 320 2560
+biomevillages.village_region (Biome Villages village zone size) int 512 320 2560
 
 # Probability that a village zone carries a village (see village_region)
 # Probabilité qu'une zone porte un village (voir village_region)
-nativevillages.village_chance (Native Villages village probability) float 0.08 0.01 1.0
+biomevillages.village_chance (Biome Villages village probability) float 0.08 0.01 1.0
 
 # Minimum distance in nodes from the village core where building slots are
 # drawn (a uniform disk, not rings); leaves an open core around the core point
 # Distance minimale en nodes du noyau où les slots de bâtiments sont tirés
 # (disque uniforme, pas d'anneaux) ; laisse un cœur dégagé autour du noyau
-nativevillages.village_radius_min (Native Villages village inner radius) int 20 8 128
+biomevillages.village_radius_min (Biome Villages village inner radius) int 20 8 128
 
 # Maximum distance in nodes from the village core where building slots are
 # drawn; the whole village disk stays inside its own grid cell
 # Distance maximale en nodes du noyau où les slots sont tirés ; le disque
 # entier du village reste à l'intérieur de sa propre cellule de grille
-nativevillages.village_radius_max (Native Villages village outer radius) int 56 24 256
+biomevillages.village_radius_max (Biome Villages village outer radius) int 56 24 256
 
 # Number of building SLOTS drawn per village: a topographic upper bound, the
 # terrain rejects what is not flat enough (a hilly village keeps fewer)
 # Nombre de SLOTS tirés par village : borne haute topographique, le terrain
 # rejette ce qui n'est pas assez plat (un village vallonné en garde moins)
-nativevillages.village_slots (Native Villages village slots) int 12 2 40
+biomevillages.village_slots (Biome Villages village slots) int 12 2 40
 
 # Slots closer than this to the core prefer the civic drawings (wells,
 # markets, ponds, stables, harbours...) over housing
 # Les slots plus proches que ceci du noyau préfèrent les dessins civiques
 # (puits, marchés, étangs, écuries, ports...) aux habitations
-nativevillages.village_civic_radius (Native Villages civic core radius) int 18 0 64
+biomevillages.village_civic_radius (Biome Villages civic core radius) int 18 0 64
 
 # Multiplier of the scattered placement density inside village zones, so the
 # surroundings of a village do not constellation with lone houses (1 = same
@@ -171,7 +171,7 @@ nativevillages.village_civic_radius (Native Villages civic core radius) int 18 0
 # de village, pour que les abords d'un hameau ne se constellent pas de maisons
 # isolées (1 = même densité qu'à l'extérieur, 0 = aucun bâtiment dispersé dans
 # une zone de village)
-nativevillages.scatter_in_village (Native Villages scattered density in zones) float 0.25 0.0 1.0
+biomevillages.scatter_in_village (Biome Villages scattered density in zones) float 0.25 0.0 1.0
 
 # If enabled AND the optional pathv7 mod is present, a village whose core
 # lies near a pathv7 path (see village_path_range) GROWS: bonus building
@@ -191,20 +191,20 @@ nativevillages.scatter_in_village (Native Villages scattered density in zones) f
 # dégagée. Les chemins sont détectés en recalculant les bruits de pathv7
 # lui-même, sans accès à la carte. Sans pathv7, ou désactivé, chaque village
 # garde sa taille de base.
-nativevillages.villages_prefer_paths (Native Villages villages grow near paths) bool true
+biomevillages.villages_prefer_paths (Biome Villages villages grow near paths) bool true
 
 # Maximum distance in nodes between a village core and a pathv7 path for the
 # village to grow (see villages_prefer_paths)
 # Distance maximale en nodes entre un noyau de village et un chemin pathv7
 # pour que le village grandisse (voir villages_prefer_paths)
-nativevillages.village_path_range (Native Villages path proximity radius) int 96 24 400
+biomevillages.village_path_range (Biome Villages path proximity radius) int 96 24 400
 
 # Bonus building SLOTS added to a village when it grows near a pathv7 path
 # (see villages_prefer_paths); the disk also widens accordingly
 # Slots de bâtiments BONUS ajoutés à un village lorsqu'il grandit près d'un
 # chemin pathv7 (voir villages_prefer_paths) ; le disque s'élargit aussi
 # en conséquence
-nativevillages.village_path_bonus_slots (Native Villages path bonus slots) int 8 0 28
+biomevillages.village_path_bonus_slots (Biome Villages path bonus slots) int 8 0 28
 
 # If enabled AND the optional randungeon mod is present, a deterministic
 # minority of the placed houses (see randungeon_entrance_chance) receive
@@ -219,7 +219,7 @@ nativevillages.village_path_bonus_slots (Native Villages path bonus slots) int 8
 # sous le village, sans rien de visible au-dessus du sol. Sans
 # randungeon, ou désactivé, le comportement du mod est strictement
 # inchangé.
-nativevillages.randungeon_entrances (Native Villages randungeon hidden entrances) bool true
+biomevillages.randungeon_entrances (Biome Villages randungeon hidden entrances) bool true
 
 # Probability per ELIGIBLE house (30 node foundation houses only) of
 # receiving a hidden dungeon entrance (see randungeon_entrances): 0.2
@@ -228,7 +228,7 @@ nativevillages.randungeon_entrances (Native Villages randungeon hidden entrances
 # uniquement) de recevoir une entrée de donjon cachée (voir
 # randungeon_entrances) : 0.2 donne environ une entrée par village de
 # 5-8 maisons.
-nativevillages.randungeon_entrance_chance (Native Villages randungeon entrance chance) float 0.2 0.0 1.0
+biomevillages.randungeon_entrance_chance (Biome Villages randungeon entrance chance) float 0.2 0.0 1.0
 
 # Number of levels of the hidden dungeons (see randungeon_entrances):
 # each level adds construction time when the village is placed (the
@@ -236,7 +236,7 @@ nativevillages.randungeon_entrance_chance (Native Villages randungeon entrance c
 # Nombre de niveaux des donjons cachés (voir randungeon_entrances) :
 # chaque niveau allonge la construction au placement du village (la
 # construction bloque brièvement le serveur, un donjon à la fois).
-nativevillages.randungeon_entrance_levels (Native Villages randungeon entrance levels) int 3 1 8
+biomevillages.randungeon_entrance_levels (Biome Villages randungeon entrance levels) int 3 1 8
 
 # If enabled AND the optional multidimensions mod is installed, the
 # villages and houses of this mod also spawn inside the multidimensions
@@ -252,7 +252,7 @@ nativevillages.randungeon_entrance_levels (Native Villages randungeon entrance l
 # savana, cold, desert, sandstone et flatland par défaut ; hot, water
 # et floatandlike sont exclues, voir dimensions_blacklist). Sans le mod
 # multidimensions, ce réglage n'a aucun effet.
-nativevillages.use_dimensions (Native Villages spawn in multidimensions dimensions) bool true
+biomevillages.use_dimensions (Biome Villages spawn in multidimensions dimensions) bool true
 
 # Comma separated list of EXACT dimension names (case insensitive)
 # excluded from the village spawning even when they would be eligible
@@ -261,7 +261,7 @@ nativevillages.use_dimensions (Native Villages spawn in multidimensions dimensio
 # (insensible à la casse) exclues du spawn des villages même si
 # elles seraient éligibles (voir use_dimensions) ; vide pour n'en
 # exclure aucune.
-nativevillages.dimensions_blacklist (Native Villages excluded dimensions) string hot,water,floatandlike
+biomevillages.dimensions_blacklist (Biome Villages excluded dimensions) string hot,water,floatandlike
 
 # If enabled AND the optional cloudlands mod is installed, the floating
 # islands of cloudlands (the Hallelujah Mountains of the normal world)
@@ -277,7 +277,7 @@ nativevillages.dimensions_blacklist (Native Villages excluded dimensions) string
 # chaque île éligible (rayon >= 12), tentes plus petites maisons sur
 # les grandes îles profondes (profondeur >= 28 et rayon >= 20). Sans le
 # mod cloudlands, ce réglage n'a aucun effet.
-nativevillages.cloudlands_villages (Native Villages spawn on cloudlands islands) bool true
+biomevillages.cloudlands_villages (Biome Villages spawn on cloudlands islands) bool true
 
 # If enabled, a deterministic minority of the eligible houses (every
 # RESIDENTIAL village house family, floating island houses excluded)
@@ -299,36 +299,36 @@ nativevillages.cloudlands_villages (Native Villages spawn on cloudlands islands)
 # abandonne sur les fondations non solides (maisons sur pilotis) ou
 # lorsque de l'eau ou de la lave s'y trouve. Désactiver pour conserver
 # les fondations pleines historiques.
-nativevillages.basements (Native Villages house basements) bool true
+biomevillages.basements (Biome Villages house basements) bool true
 
 # Probability per ELIGIBLE house of receiving a basement (see
-# nativevillages.basements): 0.35 gives roughly one basement per village
+# biomevillages.basements): 0.35 gives roughly one basement per village
 # of 5-8 houses, on top of the randungeon exclusions. Since 2026-11-09
 # the eligible set covers every RESIDENTIAL family (logcabin,
 # lumberjack dwellings, town_house, taverne, inn, hut...), so the same
 # 0.35 yields far more basements per village than the historical
 # tribal-only set.
 # Probabilité par maison ÉLIGIBLE de recevoir un sous-sol (voir
-# nativevillages.basements) : 0.35 donne environ un sous-sol par
+# biomevillages.basements) : 0.35 donne environ un sous-sol par
 # village de 5-8 maisons, en plus des exclusions randungeon. Depuis le
 # 2026-11-09 l'ensemble éligible couvre toutes les familles
 # d'HABITATION (logcabin, demeures lumberjack, town_house, taverne,
 # inn, hut...), le même 0.35 produit donc bien plus de sous-sols par
 # village que l'ancien ensemble tribal seul.
-nativevillages.basement_chance (Native Villages basement chance) float 0.35 0.0 1.0
+biomevillages.basement_chance (Biome Villages basement chance) float 0.35 0.0 1.0
 
-# Minimum number of levels of the basements (see nativevillages.basements)
-# Nombre minimal de niveaux des sous-sols (voir nativevillages.basements)
-nativevillages.basement_levels_min (Native Villages basement levels min) int 1 1 3
+# Minimum number of levels of the basements (see biomevillages.basements)
+# Nombre minimal de niveaux des sous-sols (voir biomevillages.basements)
+biomevillages.basement_levels_min (Biome Villages basement levels min) int 1 1 3
 
-# Maximum number of levels of the basements (see nativevillages.
+# Maximum number of levels of the basements (see biomevillages.
 # basements); the real depth is further bounded by the 16 node dig
 # limit (which includes the 1 node solid buffer row kept right under
 # the house floor, pierced by the ladder shaft only) and the available
 # foundation height under the house
-# Nombre maximal de niveaux des sous-sols (voir nativevillages.
+# Nombre maximal de niveaux des sous-sols (voir biomevillages.
 # basements) ; la profondeur réelle est en outre bornée par la limite
 # de creusement de 16 nodes (elle comprend la rangée tampon solide
 # conservée juste sous le plancher, percée par le seul puits
 # d'échelle) et la hauteur de fondation disponible sous la maison
-nativevillages.basement_levels_max (Native Villages basement levels max) int 3 1 8
+biomevillages.basement_levels_max (Biome Villages basement levels max) int 3 1 8

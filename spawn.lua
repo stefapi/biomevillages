@@ -1,4 +1,4 @@
--- Centralised spawning layer of nativevillages.
+-- Centralised spawning layer of biomevillages.
 --
 -- Two complementary population channels share this module:
 --   * deterministic population (Spawn.populate): called by the deferred
@@ -34,15 +34,15 @@
 -- ("anvil" substring, covering anvil:anvil and mcl_anvils:anvil_damage_*).
 --
 -- populate() is purely additive: it returns silently when the
--- nativevillages.deterministic_spawn setting is disabled, when the job
+-- biomevillages.deterministic_spawn setting is disabled, when the job
 -- carries no footprint box, when the area is not emerged or when the
 -- building category is unknown, so disabling it restores the exact
 -- historical behaviour.
 
-nativevillages = nativevillages or {}
+biomevillages = biomevillages or {}
 
 local Spawn = {}
-nativevillages.spawn = Spawn
+biomevillages.spawn = Spawn
 
 -- Cap of entities deterministically added per placed building (beds
 -- first, then native trigger nodes, then anvils; raise or lower this
@@ -54,9 +54,9 @@ local max_entities_per_building = 8
 local min_spawn_distance = 1
 
 local deterministic_spawn = minetest.settings:get_bool(
-    "nativevillages.deterministic_spawn", true)
+    "biomevillages.deterministic_spawn", true)
 local debug_spawn = minetest.settings:get_bool(
-    "nativevillages.debug_placement", false)
+    "biomevillages.debug_placement", false)
 
 -- Dynamic node lists, filled once every mod has registered its nodes
 Spawn.bed_nodes = {}   -- sorted list, for the statistical neighbours
@@ -100,8 +100,7 @@ end
 
 -- Biome category of a building, from its registered name prefix
 -- (grasslandhouse1, deserthouse2, savannawitchhouse, lakeharbour,
--- icehouse3, junglehouse1: the jungle buildings carry historical
--- cannibal* schematic file names but jungle* registered names)
+-- icehouse3, junglehouse1)
 local building_prefixes = {
 	grassland = "grassland",
 	desert = "desert",
@@ -109,7 +108,6 @@ local building_prefixes = {
 	lake = "lake",
 	ice = "arctic",
 	jungle = "jungle",
-	cannibal = "jungle",
 }
 
 function Spawn.building_biome(building_name)
@@ -126,56 +124,56 @@ end
 -- listed here gets one mob per occurrence when populate() scans a
 -- placed building (alternated when several mobs are listed)
 Spawn.trigger_mobs = {
-	["nativevillages:grasslandbarrel"] = {
-		"nativevillages:grasslandfemale", "nativevillages:grasslandmale"},
-	["nativevillages:cowdropping"] = {"nativevillages:grasslandcow"},
-	["nativevillages:grasslandaltar"] = {"nativevillages:grasslandwitch"},
-	["nativevillages:desertcrpet"] = {
-		"nativevillages:desertvillagermale", "nativevillages:desertvillagerfemale"},
-	["nativevillages:hookah"] = {
-		"nativevillages:desertranger", "nativevillages:desertraider"},
-	["nativevillages:desertcage"] = {"nativevillages:desertslavetrader"},
-	["nativevillages:desertseeds"] = {"nativevillages:desertchicken"},
-	["nativevillages:savannavessels"] = {
-		"nativevillages:savannamale", "nativevillages:savannafemale"},
-	["nativevillages:savannathrone"] = {
-		"nativevillages:savannaking", "nativevillages:savannaqueen"},
-	["nativevillages:savannavshrine"] = {"nativevillages:savannadoctor"},
-	["nativevillages:savannacorpse"] = {
-		"nativevillages:malelion", "nativevillages:femalelion"},
-	["nativevillages:hangingfish"] = {
-		"nativevillages:lakevillagerfemale", "nativevillages:lakevillagermale"},
-	["nativevillages:fishtrap"] = {"nativevillages:lakevillagerfisher"},
-	["nativevillages:blanket"] = {
-		"nativevillages:icevillagerfemale", "nativevillages:icevillagermale"},
-	["nativevillages:sledge"] = {
-		"nativevillages:icedog", "nativevillages:icesledgetrader"},
-	["nativevillages:cannibalshrine"] = {
-		"nativevillages:cannibalking", "nativevillages:cannibalarcher"},
-	["nativevillages:driedpeople"] = {
-		"nativevillages:cannibalmurderer", "nativevillages:cannibalchild"},
+	["biomevillages:grasslandbarrel"] = {
+		"biomevillages:grasslandfemale", "biomevillages:grasslandmale"},
+	["biomevillages:cowdropping"] = {"biomevillages:grasslandcow"},
+	["biomevillages:grasslandaltar"] = {"biomevillages:grasslandwitch"},
+	["biomevillages:desertcrpet"] = {
+		"biomevillages:desertvillagermale", "biomevillages:desertvillagerfemale"},
+	["biomevillages:hookah"] = {
+		"biomevillages:desertranger", "biomevillages:desertraider"},
+	["biomevillages:marketcage"] = {"biomevillages:desertbroker"},
+	["biomevillages:desertseeds"] = {"biomevillages:desertchicken"},
+	["biomevillages:savannavessels"] = {
+		"biomevillages:savannamale", "biomevillages:savannafemale"},
+	["biomevillages:savannathrone"] = {
+		"biomevillages:savannaking", "biomevillages:savannaqueen"},
+	["biomevillages:savannavshrine"] = {"biomevillages:savannadoctor"},
+	["biomevillages:savannacorpse"] = {
+		"biomevillages:malelion", "biomevillages:femalelion"},
+	["biomevillages:hangingfish"] = {
+		"biomevillages:lakevillagerfemale", "biomevillages:lakevillagermale"},
+	["biomevillages:fishtrap"] = {"biomevillages:lakevillagerfisher"},
+	["biomevillages:blanket"] = {
+		"biomevillages:icevillagerfemale", "biomevillages:icevillagermale"},
+	["biomevillages:sledge"] = {
+		"biomevillages:icedog", "biomevillages:icesledgetrader"},
+	["biomevillages:jungleshrine"] = {
+		"biomevillages:jungleking", "biomevillages:junglearcher"},
+	["biomevillages:meatrack"] = {
+		"biomevillages:junglewarrior", "biomevillages:junglescout"},
 }
 
 -- Bed inhabitants per biome category, male/female alternated by
 -- populate() (extend at will)
 Spawn.bed_mobs = {
-	grassland = {"nativevillages:grasslandmale", "nativevillages:grasslandfemale"},
-	desert = {"nativevillages:desertvillagermale", "nativevillages:desertvillagerfemale"},
-	savanna = {"nativevillages:savannamale", "nativevillages:savannafemale"},
-	lake = {"nativevillages:lakevillagermale", "nativevillages:lakevillagerfemale"},
-	arctic = {"nativevillages:icevillagermale", "nativevillages:icevillagerfemale"},
-	jungle = {"nativevillages:cannibalmurderer", "nativevillages:cannibalchild"},
+	grassland = {"biomevillages:grasslandmale", "biomevillages:grasslandfemale"},
+	desert = {"biomevillages:desertvillagermale", "biomevillages:desertvillagerfemale"},
+	savanna = {"biomevillages:savannamale", "biomevillages:savannafemale"},
+	lake = {"biomevillages:lakevillagermale", "biomevillages:lakevillagerfemale"},
+	arctic = {"biomevillages:icevillagermale", "biomevillages:icevillagerfemale"},
+	jungle = {"biomevillages:junglewarrior", "biomevillages:junglescout"},
 }
 
 -- Anvil worker per biome category: the generic male villager of the
--- biome (the jungle forges get a cannibalarcher, its guard)
+-- biome (the jungle forges get a junglearcher, its guard)
 Spawn.anvil_mobs = {
-	grassland = "nativevillages:grasslandmale",
-	desert = "nativevillages:desertvillagermale",
-	savanna = "nativevillages:savannamale",
-	lake = "nativevillages:lakevillagermale",
-	arctic = "nativevillages:icevillagermale",
-	jungle = "nativevillages:cannibalarcher",
+	grassland = "biomevillages:grasslandmale",
+	desert = "biomevillages:desertvillagermale",
+	savanna = "biomevillages:savannamale",
+	lake = "biomevillages:lakevillagermale",
+	arctic = "biomevillages:icevillagermale",
+	jungle = "biomevillages:junglearcher",
 }
 
 -- Neighbours list for the statistical mobs:spawn calls of the
@@ -226,7 +224,7 @@ minetest.register_on_mods_loaded(function()
 	table.sort(Spawn.bed_nodes)
 	table.sort(Spawn.anvil_nodes)
 	if debug_spawn then
-		minetest.log("action", "[nativevillages] spawn layer: "
+		minetest.log("action", "[biomevillages] spawn layer: "
 			.. #Spawn.bed_nodes .. " bed nodes, "
 			.. #Spawn.anvil_nodes .. " anvil nodes detected")
 	end
@@ -411,7 +409,7 @@ function Spawn.populate(job)
 	end
 
 	if debug_spawn and placed_count > 0 then
-		minetest.log("action", "[nativevillages] populated " .. job.name
+		minetest.log("action", "[biomevillages] populated " .. job.name
 			.. " with " .. placed_count .. " entit"
 			.. (placed_count == 1 and "y" or "ies"))
 	end

@@ -1,5 +1,5 @@
 People Mod stellt NPCs zur Verfügung, die in Ihr eigenes Dorf integriert werden können, Ihnen folgen und viele Handelsgegenstände bereitstellen.
-Native Villages konzentriert sich auf das Ambiente. Die Dorfbewohner dieser Mod(nativevillages) sind in den spezifischen Biomen zu finden,
+Biome Villages (biomevillages) konzentriert sich auf das Ambiente. Die Dorfbewohner dieser Mod sind in den spezifischen Biomen zu finden,
 werden dir nicht folgen und einige sind sogar von Natur aus aggressiv.
 Als zusätzliche Herausforderung, ähnlich wie bei Minecraft Creepers, findet ihr nun nachts explodierende Kröten in der Nähe der Küstenregionen
 von Dschungel, Savannen und Waldbiomen.
@@ -22,8 +22,8 @@ Wüsten-Stamm:
 
 Wüstendorfbewohner, Wüstenplünderer und Wüstenwächter sind aggressiv und handeln nicht gerne mit dir.
 
-Sklavenhändler
-Verkauft Hühnerzüchterin, Kuhzüchterin, Löwentrainer, Tänzer und Loyale Kannibalen für Goldbarren.
+Wüstenhändler
+Verkauft Hühnerzüchterin, Kuhzüchterin, Löwentrainer, Tänzer und Treue Leibwächter für Goldbarren.
 
 Graslandbewohner Stamm:
 
@@ -43,7 +43,7 @@ Verkauft domestizierten Wels (kann gezüchtet werden) und Perlen für Goldklumpe
 
 Savannenbewohner Stamm:
 
-Hexendoktor
+Savannenheiler
 Verkauft gezähmte Zombies für alle Gräber, die in People Mod gefunden werden.
 
 Savannenkönigin + Savennenkönig
@@ -58,7 +58,7 @@ Domestizierter Wels
 Kann mit Wurm, Algen, Gras, Gurken, Kohl, Ameisen, Termiten, Fischfutter gezüchtet werden.
 
 Gezähmter Zombie
-Kann mit getrocknetem Menschenfleisch gezüchtet werden (Kann in Dschungel-/Kannibalensiedlungen gefunden werden).
+Kann mit getrocknetem Fleisch gezüchtet werden (Kann in Dschungelsiedlungen gefunden werden).
 
 Kuhzüchterin
 Verkauft Domestizierte Kühe für verschiedene bäuerliche Gerichte.
@@ -84,8 +84,8 @@ Kann mit vielen Arten von rohem Fleisch und Fisch gefüttert werden.
 Tänzer
 Kann mit verschiedenen bäuerlichen Gerichten gefüttert werden.
 
-Loyaler Kannibale
-Kann mit getrocknetem Menschenfleisch gefüttert werden (Kann in Dschungel-/Kannibalensiedlungen gefunden werden).
+Treuer Leibwächter
+Kann mit getrocknetem Fleisch gefüttert werden (Kann in Dschungelsiedlungen gefunden werden).
 
 
 Es ist sinnlos, Tiere zu töten, die in den Dörfern zu finden sind, sie lassen nichts fallen(Keine Drops) und werden nicht zahm, um Betrug/Farming zu verhindern.

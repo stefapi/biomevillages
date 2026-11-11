@@ -1,4 +1,4 @@
--- Optional multidimensions integration for nativevillages.
+-- Optional multidimensions integration for biomevillages.
 --
 -- When the optional multidimensions mod is installed, the villages and
 -- scattered houses of this mod also generate inside the eligible
@@ -42,11 +42,11 @@
 -- bit for bit identical to the historical ones, while every dimension
 -- draws its own independent plans from the same cells.
 
-nativevillages = nativevillages or {}
+biomevillages = biomevillages or {}
 
 local Dim = {}
 Dim.enabled = false -- flipped by resolve() below, cheap guard for the hooks
-nativevillages.dimensions = Dim
+biomevillages.dimensions = Dim
 
 -- Inert probe (dungeon_entrances.lua convention): the global table is
 -- NOT read here, multidimensions may load after this file
@@ -54,13 +54,13 @@ local installed = minetest.get_modpath("multidimensions") ~= nil
 
 -- Settings, with fallbacks on the defaults documented in settingtypes.txt
 local enabled = minetest.settings:get_bool(
-    "nativevillages.use_dimensions", true)
+    "biomevillages.use_dimensions", true)
 
 -- User blacklist, parsed once at load: exact dimension names, trimmed
 -- and lowercased, wins over everything (CONFIG and heuristic included)
 local blacklist = {}
 do
-    local raw = minetest.settings:get("nativevillages.dimensions_blacklist")
+    local raw = minetest.settings:get("biomevillages.dimensions_blacklist")
         or "hot,water,floatandlike"
     for entry in raw:gmatch("[^,]+") do
         entry = entry:lower():match("^%s*(.-)%s*$")
@@ -127,7 +127,7 @@ local function categorize(name, d)
         or type(d.self.grass) ~= "number" then
         -- defensive: without the grass content id there is neither a
         -- heuristic to run nor a ground to inject
-        minetest.log("action", "[nativevillages] dimension '" .. name
+        minetest.log("action", "[biomevillages] dimension '" .. name
             .. "' excluded: no readable ground node")
         return nil
     end
@@ -146,7 +146,7 @@ local function categorize(name, d)
         end
     end
     if not cat then
-        minetest.log("action", "[nativevillages] dimension '" .. name
+        minetest.log("action", "[biomevillages] dimension '" .. name
             .. "' excluded: unrecognised ground node '" .. top .. "'")
         return nil
     end
@@ -195,12 +195,12 @@ local function resolve()
     resolved = true
     api = installed and multidimensions or nil
     if api == nil then
-        minetest.log("action", "[nativevillages] dimension support "
+        minetest.log("action", "[biomevillages] dimension support "
             .. "DISABLED (multidimensions not installed)")
         return
     end
     if not enabled then
-        minetest.log("action", "[nativevillages] dimension support "
+        minetest.log("action", "[biomevillages] dimension support "
             .. "DISABLED (use_dimensions=false)")
         return
     end
@@ -216,7 +216,7 @@ local function resolve()
         -- names are lowercased for the test: the setting documents a case
         -- insensitive blacklist, a third party dimension may carry capitals
         if blacklist[name:lower()] then
-            minetest.log("action", "[nativevillages] dimension '"
+            minetest.log("action", "[biomevillages] dimension '"
                 .. name .. "' excluded: blacklisted")
         else
             local cats = categorize(name, api.registered_dimensions[name])
@@ -228,11 +228,11 @@ local function resolve()
         end
     end
     if #order == 0 then
-        minetest.log("action", "[nativevillages] dimension support "
+        minetest.log("action", "[biomevillages] dimension support "
             .. "DISABLED (multidimensions found but no eligible dimension)")
         return
     end
-    minetest.log("action", "[nativevillages] dimension support ACTIVE "
+    minetest.log("action", "[biomevillages] dimension support ACTIVE "
         .. "(multidimensions found, " .. #order .. " eligible: "
         .. table.concat(order, ",") .. ")")
     Dim.enabled = true
@@ -288,7 +288,7 @@ end
 -- is cheaper than widening its interface for an optional module).
 -- Same defaults and clamps, so both flows stay in tune
 local density = tonumber(minetest.settings:get(
-    "nativevillages.placement_density") or "") or 0.00035
+    "biomevillages.placement_density") or "") or 0.00035
 if density < 0.000001 then
     density = 0.000001
 elseif density > 1.0 then
@@ -296,7 +296,7 @@ elseif density > 1.0 then
 end
 local max_tries_per_chunk = 64
 local debug_placement = minetest.settings:get_bool(
-    "nativevillages.debug_placement", false)
+    "biomevillages.debug_placement", false)
 
 -- Drawing pool restricted to the buildings sharing at least one
 -- category with the dimension, in registration order (deterministic
@@ -330,7 +330,7 @@ function Dim.process_fragment(minp, maxp, blockseed, dimcfg, registry,
     total_weight)
     -- total_weight is kept for signature parity only: the pool is
     -- re-filtered per dimension below
-    local P = nativevillages.placement
+    local P = biomevillages.placement
     if not P or type(P._try_at) ~= "function" then
         return
     end
@@ -352,7 +352,7 @@ function Dim.process_fragment(minp, maxp, blockseed, dimcfg, registry,
 
             local defs, weight = pool_for(dimcfg, registry)
             if #defs == 0 then
-                minetest.log("action", "[nativevillages] dimension "
+                minetest.log("action", "[biomevillages] dimension "
                     .. dimcfg.label .. ": no eligible building, fragment ("
                     .. minp.x .. "," .. minp.z .. ") skipped")
                 return
@@ -401,7 +401,7 @@ function Dim.process_fragment(minp, maxp, blockseed, dimcfg, registry,
                 draw_ground = 0, draw_biome = 0, draw_alt = 0,
                 draw_water = 0,
             }
-            local Vv = nativevillages.village
+            local Vv = biomevillages.village
             if Vv and Vv.enabled and type(Vv.plan) == "function"
                 and type(Vv.cells_overlapping) == "function" then
                 local tag = " (village slot " .. dimcfg.label .. ")"
@@ -459,7 +459,7 @@ function Dim.process_fragment(minp, maxp, blockseed, dimcfg, registry,
             -- debug recap, same counters and format as the surface
             -- chunk recap, with the readable dimension tag
             if debug_placement then
-                minetest.log("action", "[nativevillages] dimension "
+                minetest.log("action", "[biomevillages] dimension "
                     .. dimcfg.label .. " chunk (" .. minp.x .. "," .. minp.z
                     .. ") y=" .. minp.y .. ": sites tried=" .. tries
                     .. " accepted=" .. stats.accepted
@@ -471,7 +471,7 @@ function Dim.process_fragment(minp, maxp, blockseed, dimcfg, registry,
                     .. " biome=" .. stats.draw_biome
                     .. " altitude=" .. stats.draw_alt
                     .. " open_water=" .. stats.draw_water)
-                minetest.log("action", "[nativevillages] dimension "
+                minetest.log("action", "[biomevillages] dimension "
                     .. dimcfg.label .. " chunk (" .. minp.x .. "," .. minp.z
                     .. ") y=" .. minp.y .. " village slots: hosted="
                     .. vstats.hosted .. " tried=" .. vstats.tried

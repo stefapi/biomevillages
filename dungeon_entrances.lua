@@ -54,17 +54,17 @@
 --      retried, whatever happened to the build
 --   2. an AABB overlap test against randungeon.dungeons (the p1/p2
 --      boxes of every dungeon of the world, natural ones included)
---   3. the dedicated dungeon_id "nativevillages_<job pos>":
+--   3. the dedicated dungeon_id "biomevillages_<job pos>":
 --      randungeon itself aborts a repeated id inside the session
 --      (build_dungeon_from_blocks.lua:1003-1009)
 
-nativevillages = nativevillages or {}
+biomevillages = biomevillages or {}
 
 local D = {}
-nativevillages.dungeon = D
+biomevillages.dungeon = D
 
 -- Inert probe, the village_zones.lua:117 convention. CAUTION: because of
--- the mod name order ("nativevillages" sorts before "randungeon"), the
+-- the mod name order ("biomevillages" sorts before "randungeon"), the
 -- randungeon TABLE does not exist yet when this file is loaded; only the
 -- installed flag is probed here and the global is resolved lazily at
 -- runtime (by the time a house is placed, every mod is long loaded)
@@ -76,16 +76,16 @@ end
 
 -- Settings (see settingtypes.txt), clamped to their documented bounds
 local enabled_setting = minetest.settings:get_bool(
-    "nativevillages.randungeon_entrances", true)
+    "biomevillages.randungeon_entrances", true)
 local chance = tonumber(minetest.settings:get(
-    "nativevillages.randungeon_entrance_chance") or "") or 0.2
+    "biomevillages.randungeon_entrance_chance") or "") or 0.2
 if chance < 0 then
     chance = 0
 elseif chance > 1 then
     chance = 1
 end
 local levels = tonumber(minetest.settings:get(
-    "nativevillages.randungeon_entrance_levels") or "") or 3
+    "biomevillages.randungeon_entrance_levels") or "") or 3
 levels = math.floor(levels)
 if levels < 1 then
     levels = 1
@@ -99,12 +99,12 @@ local SEED = tonumber(minetest.get_mapgen_setting("seed") or "") or 0
 
 -- Registered names of the eligible houses. The jungle houses register as
 -- junglehouse1-3 (junglebuildings.lua) although their schematic FILES are
--- named cannibalhouse*; both prefixes are accepted defensively. Lake
+-- named junglehouse*; both prefixes are accepted defensively. Lake
 -- houses (_0_ water anchor) and every civic building are excluded, and
 -- the "_30_" foundation test below excludes them a second time
 local house_prefixes = {
     "grasslandhouse", "deserthouse", "savannahouse",
-    "icehouse", "junglehouse", "cannibalhouse",
+    "icehouse", "junglehouse",
 }
 
 local function is_house(name)
@@ -246,7 +246,7 @@ local FOUNDATION_OFFSET = -4
 -- init.lua), used by the floor scan to reject furniture: without it a
 -- bed standing on the centre column would be elected as the "floor"
 -- and the trapdoors would end up ON the bed
-local Spawn = nativevillages.spawn
+local Spawn = biomevillages.spawn
 
 local function is_bed_node(name)
     return Spawn and Spawn.is_bed and Spawn.is_bed(name) or false
@@ -339,7 +339,7 @@ local function prebuild(pos, dungeon_maps)
     end
     local map = dungeon_maps and dungeon_maps[1]
     if type(map) ~= "table" or type(map[1]) ~= "table" then
-        minetest.log("warning", "[nativevillages] dungeon prebuild: "
+        minetest.log("warning", "[biomevillages] dungeon prebuild: "
             .. "unexpected level 1 map, dungeon left unmodified")
         return
     end
@@ -440,7 +440,7 @@ local function prebuild(pos, dungeon_maps)
     if not best then
         -- pathological: not a single usable candidate; leave the natural
         -- stairs rather than blinding the dungeon with no entrance
-        minetest.log("warning", "[nativevillages] dungeon prebuild: no "
+        minetest.log("warning", "[biomevillages] dungeon prebuild: no "
             .. "stair candidate found for the entrance under "
             .. item.job_name .. ", dungeon left unmodified")
         return
@@ -488,7 +488,7 @@ local function prebuild(pos, dungeon_maps)
             minetest.set_node(p, {name = "air"})
         end
     end
-    minetest.log("action", "[nativevillages] dungeon entrance piloted: "
+    minetest.log("action", "[biomevillages] dungeon entrance piloted: "
         .. "stair on tile (" .. best.tx .. "," .. best.tz .. ") "
         .. best.dir .. "/" .. best.orient .. ", hole 2x2 at ("
         .. best.hole.x .. "," .. item.floor_y .. "," .. best.hole.z
@@ -521,14 +521,14 @@ local function postbuild(pos)
         end
     end
     if trapdoors == 4 then
-        minetest.log("action", "[nativevillages] randungeon entrance "
+        minetest.log("action", "[biomevillages] randungeon entrance "
             .. "complete under " .. item.job_name .. ": house at ("
             .. item.house_pos.x .. "," .. item.house_pos.y .. ","
             .. item.house_pos.z .. ") -> dungeon at (" .. item.dpos.x
             .. "," .. item.dpos.y .. "," .. item.dpos.z
             .. ") -> 4 steel trapdoors at floor y=" .. item.floor_y)
     else
-        minetest.log("warning", "[nativevillages] randungeon entrance "
+        minetest.log("warning", "[biomevillages] randungeon entrance "
             .. "under " .. item.job_name .. ": only " .. trapdoors
             .. "/4 trapdoors found at floor level, restoring the carved "
             .. "floor nodes")
@@ -547,7 +547,7 @@ end
 local function prebuild_safe(pos, dungeon_maps, materials, room_styles)
     local ok, err = pcall(prebuild, pos, dungeon_maps, materials, room_styles)
     if not ok then
-        minetest.log("warning", "[nativevillages] dungeon prebuild hook "
+        minetest.log("warning", "[biomevillages] dungeon prebuild hook "
             .. "failed: " .. tostring(err))
     end
 end
@@ -555,7 +555,7 @@ end
 local function postbuild_safe(pos, dungeon_maps, materials, room_styles)
     local ok, err = pcall(postbuild, pos, dungeon_maps, materials, room_styles)
     if not ok then
-        minetest.log("warning", "[nativevillages] dungeon postbuild hook "
+        minetest.log("warning", "[biomevillages] dungeon postbuild hook "
             .. "failed: " .. tostring(err))
     end
 end
@@ -586,7 +586,7 @@ local function finish_item(item, why)
     pending[minetest.pos_to_string(item.dpos)] = nil
     busy = false
     if why then
-        minetest.log("action", "[nativevillages] randungeon entrance "
+        minetest.log("action", "[biomevillages] randungeon entrance "
             .. "skipped for " .. item.job_name .. ": " .. why)
     end
     if #queue > 0 then
@@ -650,7 +650,7 @@ pump = function()
         end
         pending[key] = nil
         busy = false
-        minetest.log("warning", "[nativevillages] randungeon entrance "
+        minetest.log("warning", "[biomevillages] randungeon entrance "
             .. "under " .. item.job_name .. " never completed (no "
             .. "postbuild signal), giving up on it")
         if #queue > 0 then
@@ -685,7 +685,7 @@ pump = function()
     add_center(item.dpos)
 
     if not ok then
-        minetest.log("warning", "[nativevillages] randungeon make_dungeon "
+        minetest.log("warning", "[biomevillages] randungeon make_dungeon "
             .. "failed for " .. item.job_name .. ": " .. tostring(err)
             .. " (site registered, will not be retried)")
         -- nothing will come from a failed call: free the entry now
@@ -698,7 +698,7 @@ pump = function()
         end
         return
     end
-    minetest.log("action", "[nativevillages] randungeon entrance ordered: "
+    minetest.log("action", "[biomevillages] randungeon entrance ordered: "
         .. item.job_name .. " at (" .. item.house_pos.x .. ","
         .. item.house_pos.y .. "," .. item.house_pos.z .. ") -> dungeon at ("
         .. item.dpos.x .. "," .. item.dpos.y .. "," .. item.dpos.z
@@ -774,14 +774,14 @@ function D.maybe_place_hidden_entrance(job)
 
     -- anti-double layer 1: our persistent registry + min distance
     if too_close(dpos) then
-        minetest.log("action", "[nativevillages] randungeon entrance "
+        minetest.log("action", "[biomevillages] randungeon entrance "
             .. "skipped for " .. job.name .. ": another entrance lies "
             .. "closer than " .. MIN_ENTRANCE_DISTANCE .. " nodes")
         return
     end
     -- layer 2: overlap with any dungeon randungeon already knows
     if overlaps_existing(dpos) then
-        minetest.log("action", "[nativevillages] randungeon entrance "
+        minetest.log("action", "[biomevillages] randungeon entrance "
             .. "skipped for " .. job.name .. ": target area overlaps an "
             .. "existing randungeon dungeon")
         return
@@ -796,7 +796,7 @@ function D.maybe_place_hidden_entrance(job)
         dpos = dpos,
         floor_y = floor_y,
         target = target,
-        id = "nativevillages_"
+        id = "biomevillages_"
             .. minetest.pos_to_string({x = job.pos.x, y = job.pos.y, z = job.pos.z}),
     }
     if not busy then

@@ -1,5 +1,5 @@
 -- Data driven definitions of the lake buildings. Every entry is
--- passed to nativevillages.placement.register_building() (placement.lua),
+-- passed to biomevillages.placement.register_building() (placement.lua),
 -- which decides how the building is actually placed. The lake schematics
 -- are anchored to the water surface (anchor = "water"): y_min/y_max are
 -- kept for the legacy decoration mode only, no flatness test is applied.
@@ -68,5 +68,5 @@ local buildings = {
 }
 
 for _, def in ipairs(buildings) do
-    nativevillages.placement.register_building(def)
+    biomevillages.placement.register_building(def)
 end

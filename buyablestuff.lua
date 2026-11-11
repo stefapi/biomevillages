@@ -1,6 +1,6 @@
-local S = minetest.get_translator("nativevillages")
+local S = minetest.get_translator("biomevillages")
 
-mobs:register_mob("nativevillages:tamecatfish", {
+mobs:register_mob("biomevillages:tamecatfish", {
 	stepheight = 1,
 	type = "animal",
 	passive = true,
@@ -42,7 +42,7 @@ mobs:register_mob("nativevillages:tamecatfish", {
 	},
 	view_range = 6,
 	drops = {
-		{name = "nativevillages:catfish_raw", chance = 1, min = 1, max = 3},
+		{name = "biomevillages:catfish_raw", chance = 1, min = 1, max = 3},
 	},
 	water_damage = 0,
         air_damage = 1,
@@ -73,39 +73,39 @@ mobs:register_mob("nativevillages:tamecatfish", {
 
 
 
-mobs:register_egg("nativevillages:tamecatfish", S("Domesticated Catfish"), "alakecatfish.png")
+mobs:register_egg("biomevillages:tamecatfish", S("Domesticated Catfish"), "alakecatfish.png")
 
 
-mobs:alias_mob("nativevillages:tamecatfish", "nativevillages:tamecatfish") -- compatibility
+mobs:alias_mob("biomevillages:tamecatfish", "biomevillages:tamecatfish") -- compatibility
 
 
 -- raw catfish
-minetest.register_craftitem(":nativevillages:catfish_raw", {
+minetest.register_craftitem(":biomevillages:catfish_raw", {
 	description = S("Raw Catfish"),
-	inventory_image = "nativevillages_catfish_raw.png",
+	inventory_image = "biomevillages_catfish_raw.png",
 	on_use = minetest.item_eat(4),
 	groups = {food_meat_raw = 1, flammable = 2},
 })
 
 -- cooked catfish
-minetest.register_craftitem(":nativevillages:catfish_cooked", {
+minetest.register_craftitem(":biomevillages:catfish_cooked", {
 	description = S("Cooked Catfish"),
-	inventory_image = "nativevillages_catfish_cooked.png",
+	inventory_image = "biomevillages_catfish_cooked.png",
 	on_use = minetest.item_eat(8),
 	groups = {food_meat = 1, flammable = 2},
 })
 
 minetest.register_craft({
 	type = "cooking",
-	output = "nativevillages:catfish_cooked",
-	recipe = "nativevillages:catfish_raw",
+	output = "biomevillages:catfish_cooked",
+	recipe = "biomevillages:catfish_raw",
 	cooktime = 2,
 })
 
 
-local S = minetest.get_translator("nativevillages")
+local S = minetest.get_translator("biomevillages")
 
-mobs:register_mob("nativevillages:zombietame", {
+mobs:register_mob("biomevillages:zombietame", {
 	type = "npc",
 	passive = false,
 	attack_type = "dogfight",
@@ -127,10 +127,10 @@ mobs:register_mob("nativevillages:zombietame", {
 	},
 	makes_footstep_sound = true,
 	sounds = {
-		attack = "nativevillages_tamedzombie2",
-		random = "nativevillages_tamedzombie",
-		damage = "nativevillages_tamedzombie3",
-		death = "nativevillages_tamedzombie4",
+		attack = "biomevillages_tamedzombie2",
+		random = "biomevillages_tamedzombie",
+		damage = "biomevillages_tamedzombie3",
+		death = "biomevillages_tamedzombie4",
 		distance = 10,
 	},
 	walk_velocity = 2,
@@ -138,11 +138,11 @@ mobs:register_mob("nativevillages:zombietame", {
 	jump = true,
 	drops = {
 	},
-        stay_near = {{"nativevillages:cannibalshrine", "nativevillages:driedpeople"}, 5},
+        stay_near = {{"biomevillages:jungleshrine", "biomevillages:meatrack"}, 5},
 	water_damage = 0,
 	lava_damage = 2,
 	light_damage = 0,
-	follow = {"nativevillages:driedhumanmeat"},
+	follow = {"biomevillages:driedmeat"},
 	view_range = 20,
 	owner = "",
 	order = "follow",
@@ -203,9 +203,9 @@ mobs:register_mob("nativevillages:zombietame", {
 })
 
 
-mobs:register_egg("nativevillages:zombietame", S("Tamed Zombie"), "azombietame.png" )
+mobs:register_egg("biomevillages:zombietame", S("Tamed Zombie"), "azombietame.png" )
 
-mobs:register_mob("nativevillages:domesticcow", {
+mobs:register_mob("biomevillages:domesticcow", {
 	type = "animal",
 	passive = false,
 	attack_type = "dogfight",
@@ -230,9 +230,9 @@ mobs:register_mob("nativevillages:domesticcow", {
 	},
 	makes_footstep_sound = true,
 	sounds = {
-		random = "nativevillages_cow",
-		attack = "nativevillages_cow2",
-		damage = "nativevillages_cow3",
+		random = "biomevillages_cow",
+		attack = "biomevillages_cow2",
+		damage = "biomevillages_cow3",
 	},
 	walk_velocity = 1,
 	run_velocity = 2,
@@ -316,12 +316,12 @@ mobs:register_mob("nativevillages:domesticcow", {
 			tool:take_item()
 			clicker:set_wielded_item(tool)
 
-			if inv:room_for_item("main", {name = "nativevillages:bucket_milk"}) then
-				clicker:get_inventory():add_item("main", "nativevillages:bucket_milk")
+			if inv:room_for_item("main", {name = "biomevillages:bucket_milk"}) then
+				clicker:get_inventory():add_item("main", "biomevillages:bucket_milk")
 			else
 				local pos = self.object:get_pos()
 				pos.y = pos.y + 0.5
-				minetest.add_item(pos, {name = "nativevillages:bucket_milk"})
+				minetest.add_item(pos, {name = "biomevillages:bucket_milk"})
 			end
 
 			self.gotten = true -- milked
@@ -344,16 +344,16 @@ mobs:register_mob("nativevillages:domesticcow", {
 
 
 
-mobs:register_egg("nativevillages:domesticcow", S("Domesticated Cow"), "agrasslandcow.png")
+mobs:register_egg("biomevillages:domesticcow", S("Domesticated Cow"), "agrasslandcow.png")
 
 
-mobs:alias_mob("nativevillages:domesticcow", "nativevillages:domesticcow") -- compatibility
+mobs:alias_mob("biomevillages:domesticcow", "biomevillages:domesticcow") -- compatibility
 
 
 -- bucket of milk
-minetest.register_craftitem(":nativevillages:bucket_milk", {
+minetest.register_craftitem(":biomevillages:bucket_milk", {
 	description = S("Bucket of Milk"),
-	inventory_image = "nativevillages_bucket_milk.png",
+	inventory_image = "biomevillages_bucket_milk.png",
 	stack_max = 1,
 	on_use = minetest.item_eat(8, "bucket:bucket_empty"),
 	groups = {food_milk = 1, flammable = 3, drink = 1},
@@ -373,14 +373,14 @@ minetest.register_craft({
 	recipe = {
 		"vessels:drinking_glass", "vessels:drinking_glass",
 		"vessels:drinking_glass", "vessels:drinking_glass",
-		"nativevillages:bucket_milk"
+		"biomevillages:bucket_milk"
 	},
-	replacements = { {"nativevillages:bucket_milk", "bucket:bucket_empty"} }
+	replacements = { {"biomevillages:bucket_milk", "bucket:bucket_empty"} }
 })
 
 minetest.register_craft({
 	type = "shapeless",
-	output = "nativevillages:bucket_milk",
+	output = "biomevillages:bucket_milk",
 	recipe = {
 		"group:food_milk_glass", "group:food_milk_glass",
 		"group:food_milk_glass", "group:food_milk_glass",
@@ -393,9 +393,9 @@ minetest.register_craft({
 
 
 -- butter
-minetest.register_craftitem(":nativevillages:butter", {
+minetest.register_craftitem(":biomevillages:butter", {
 	description = S("Butter"),
-	inventory_image = "nativevillages_butter.png",
+	inventory_image = "biomevillages_butter.png",
 	on_use = minetest.item_eat(1),
 	groups = {food_butter = 1, flammable = 2},
 })
@@ -403,61 +403,61 @@ minetest.register_craftitem(":nativevillages:butter", {
 if minetest.get_modpath("farming") and farming and farming.mod then
 minetest.register_craft({
 	type = "shapeless",
-	output = "nativevillages:butter",
-	recipe = {"nativevillages:bucket_milk", "farming:salt"},
-	replacements = {{ "nativevillages:bucket_milk", "bucket:bucket_empty"}}
+	output = "biomevillages:butter",
+	recipe = {"biomevillages:bucket_milk", "farming:salt"},
+	replacements = {{ "biomevillages:bucket_milk", "bucket:bucket_empty"}}
 })
 else -- some saplings are high in sodium so makes a good replacement item
 minetest.register_craft({
 	type = "shapeless",
-	output = "nativevillages:butter",
-	recipe = {"nativevillages:bucket_milk", "default:sapling"},
-	replacements = {{ "nativevillages:bucket_milk", "bucket:bucket_empty"}}
+	output = "biomevillages:butter",
+	recipe = {"biomevillages:bucket_milk", "default:sapling"},
+	replacements = {{ "biomevillages:bucket_milk", "bucket:bucket_empty"}}
 })
 end
 
 -- cheese wedge
-minetest.register_craftitem(":nativevillages:cheese", {
+minetest.register_craftitem(":biomevillages:cheese", {
 	description = S("Mozzarella Cheese"),
-	inventory_image = "nativevillages_cheese.png",
+	inventory_image = "biomevillages_cheese.png",
 	on_use = minetest.item_eat(4),
 	groups = {food_cheese = 1, flammable = 2},
 })
 
 minetest.register_craft({
 	type = "cooking",
-	output = "nativevillages:cheese",
-	recipe = "nativevillages:bucket_milk",
+	output = "biomevillages:cheese",
+	recipe = "biomevillages:bucket_milk",
 	cooktime = 5,
-	replacements = {{ "nativevillages:bucket_milk", "bucket:bucket_empty"}}
+	replacements = {{ "biomevillages:bucket_milk", "bucket:bucket_empty"}}
 })
 
 -- cheese block
-minetest.register_node(":nativevillages:cheeseblock", {
+minetest.register_node(":biomevillages:cheeseblock", {
 	description = S("Mozzarella Cheese Block"),
-	tiles = {"nativevillages_cheeseblock.png"},
+	tiles = {"biomevillages_cheeseblock.png"},
 	is_ground_content = false,
 	groups = {crumbly = 3},
 	sounds = default.node_sound_dirt_defaults()
 })
 
 minetest.register_craft({
-	output = "nativevillages:cheeseblock",
+	output = "biomevillages:cheeseblock",
 	recipe = {
-		{"nativevillages:cheese", "nativevillages:cheese", "nativevillages:cheese"},
-		{"nativevillages:cheese", "nativevillages:cheese", "nativevillages:cheese"},
-		{"nativevillages:cheese", "nativevillages:cheese", "nativevillages:cheese"},
+		{"biomevillages:cheese", "biomevillages:cheese", "biomevillages:cheese"},
+		{"biomevillages:cheese", "biomevillages:cheese", "biomevillages:cheese"},
+		{"biomevillages:cheese", "biomevillages:cheese", "biomevillages:cheese"},
 	}
 })
 
 minetest.register_craft({
-	output = "nativevillages:cheese 9",
+	output = "biomevillages:cheese 9",
 	recipe = {
-		{"nativevillages:cheeseblock"},
+		{"biomevillages:cheeseblock"},
 	}
 })
 
-mobs:register_mob("nativevillages:desertchickentame", {
+mobs:register_mob("biomevillages:desertchickentame", {
 stepheight = 1,
 	type = "animal",
 	passive = true,
@@ -485,16 +485,16 @@ stepheight = 1,
 	},
 	makes_footstep_sound = true,
 	sounds = {
-		random = "nativevillages_chicken",
-		damage = "nativevillages_chicken2",
-		death = "nativevillages_chicken3",
+		random = "biomevillages_chicken",
+		damage = "biomevillages_chicken2",
+		death = "biomevillages_chicken3",
 	},
 	walk_velocity = 0.5,
 	run_velocity = 3,
 	runaway = true,
         runaway_from = {"animalworld:bear", "animalworld:crocodile", "animalworld:tiger", "animalworld:spider", "animalworld:spidermale", "animalworld:shark", "animalworld:hyena", "animalworld:kobra", "animalworld:monitor", "animalworld:snowleopard", "animalworld:volverine", "livingfloatlands:deinotherium", "livingfloatlands:carnotaurus", "livingfloatlands:lycaenops", "livingfloatlands:smilodon", "livingfloatlands:tyrannosaurus", "livingfloatlands:velociraptor", "animalworld:divingbeetle", "animalworld:scorpion"},
 	drops = {
-		{name = "nativevillages:chicken_raw", chance = 1, min = 1, max = 1},
+		{name = "biomevillages:chicken_raw", chance = 1, min = 1, max = 1},
 	},
         stay_near = {{"people:feeder", "marinara:reed_bundle", "naturalbiomes:reed_bundle", "farming:straw"}, 5},
 	water_damage = 1,
@@ -554,11 +554,11 @@ stepheight = 1,
 })
 
 
-mobs:register_egg("nativevillages:desertchickentame", S("Domesticated Desert Chicken"), "adesertchicken.png", 0)
+mobs:register_egg("biomevillages:desertchickentame", S("Domesticated Desert Chicken"), "adesertchicken.png", 0)
 
-local S = minetest.get_translator("nativevillages")
+local S = minetest.get_translator("biomevillages")
 
-mobs:register_mob("nativevillages:maleliontame", {
+mobs:register_mob("biomevillages:maleliontame", {
 	type = "npc",
 	passive = false,
 	attack_type = "dogfight",
@@ -580,10 +580,10 @@ mobs:register_mob("nativevillages:maleliontame", {
 	},
 	makes_footstep_sound = true,
 	sounds = {
-		attack = "nativevillages_lion2",
-		random = "nativevillages_lion",
-		damage = "nativevillages_lion4",
-		death = "nativevillages_lion3",
+		attack = "biomevillages_lion2",
+		random = "biomevillages_lion",
+		damage = "biomevillages_lion4",
+		death = "biomevillages_lion3",
 		distance = 10,
 	},
 	walk_velocity = 2,
@@ -591,7 +591,7 @@ mobs:register_mob("nativevillages:maleliontame", {
 	jump = true,
         stepheight = 2,
         fear_height = 3,
-        stay_near = {{"nativevillages:savannacorpse", "mobs:meatblock"}, 5},
+        stay_near = {{"biomevillages:savannacorpse", "mobs:meatblock"}, 5},
 	drops = {
 	},
 	water_damage = 0,
@@ -599,7 +599,7 @@ mobs:register_mob("nativevillages:maleliontame", {
 	light_damage = 0,
 follow = {
 		"ethereal:fish_raw", "animalworld:rawfish", "mobs_fish:tropical",
-		"mobs:meat_raw", "animalworld:rabbit_raw", "animalworld:pork_raw", "water_life:meat_raw", "animalworld:chicken_raw", "nativevillages:chicken_raw", "mobs:meatblock_raw", "animalworld:chicken_raw", "livingfloatlands:ornithischiaraw", "livingfloatlands:largemammalraw", "livingfloatlands:theropodraw", "livingfloatlands:sauropodraw", "animalworld:raw_athropod", "animalworld:whalemeat_raw", "animalworld:rabbit_raw", "nativevillages:chicken_raw", "mobs:meat_raw", "animalworld:pork_raw", "people:mutton_raw"
+		"mobs:meat_raw", "animalworld:rabbit_raw", "animalworld:pork_raw", "water_life:meat_raw", "animalworld:chicken_raw", "biomevillages:chicken_raw", "mobs:meatblock_raw", "animalworld:chicken_raw", "livingfloatlands:ornithischiaraw", "livingfloatlands:largemammalraw", "livingfloatlands:theropodraw", "livingfloatlands:sauropodraw", "animalworld:raw_athropod", "animalworld:whalemeat_raw", "animalworld:rabbit_raw", "biomevillages:chicken_raw", "mobs:meat_raw", "animalworld:pork_raw", "people:mutton_raw"
 	},
 	view_range = 15,
 	owner = "",
@@ -660,11 +660,11 @@ speed_normal = 75,
 })
 
 
-mobs:register_egg("nativevillages:maleliontame", S("Tamed Male Lion"), "amalelion.png" )
+mobs:register_egg("biomevillages:maleliontame", S("Tamed Male Lion"), "amalelion.png" )
 
-local S = minetest.get_translator("nativevillages")
+local S = minetest.get_translator("biomevillages")
 
-mobs:register_mob("nativevillages:femaleliontame", {
+mobs:register_mob("biomevillages:femaleliontame", {
 	type = "npc",
 	passive = false,
 	attack_type = "dogfight",
@@ -686,10 +686,10 @@ mobs:register_mob("nativevillages:femaleliontame", {
 	},
 	makes_footstep_sound = true,
 	sounds = {
-		attack = "nativevillages_lion2",
-		random = "nativevillages_lion",
-		damage = "nativevillages_lion4",
-		death = "nativevillages_lion3",
+		attack = "biomevillages_lion2",
+		random = "biomevillages_lion",
+		damage = "biomevillages_lion4",
+		death = "biomevillages_lion3",
 		distance = 10,
 	},
 	walk_velocity = 2,
@@ -697,7 +697,7 @@ mobs:register_mob("nativevillages:femaleliontame", {
 	jump = true,
 	drops = {
 	},
-        stay_near = {{"nativevillages:savannacorpse", "mobs:meatblock"}, 5},
+        stay_near = {{"biomevillages:savannacorpse", "mobs:meatblock"}, 5},
 	water_damage = 0,
 	lava_damage = 2,
 	light_damage = 0,
@@ -705,7 +705,7 @@ mobs:register_mob("nativevillages:femaleliontame", {
         fear_height = 3,
 follow = {
 		"ethereal:fish_raw", "animalworld:rawfish", "mobs_fish:tropical",
-		"mobs:meat_raw", "animalworld:rabbit_raw", "animalworld:pork_raw", "water_life:meat_raw", "animalworld:chicken_raw", "nativevillages:chicken_raw", "mobs:meatblock_raw", "animalworld:chicken_raw", "livingfloatlands:ornithischiaraw", "livingfloatlands:largemammalraw", "livingfloatlands:theropodraw", "livingfloatlands:sauropodraw", "animalworld:raw_athropod", "animalworld:whalemeat_raw", "animalworld:rabbit_raw", "nativevillages:chicken_raw", "mobs:meat_raw", "animalworld:pork_raw", "people:mutton_raw"
+		"mobs:meat_raw", "animalworld:rabbit_raw", "animalworld:pork_raw", "water_life:meat_raw", "animalworld:chicken_raw", "biomevillages:chicken_raw", "mobs:meatblock_raw", "animalworld:chicken_raw", "livingfloatlands:ornithischiaraw", "livingfloatlands:largemammalraw", "livingfloatlands:theropodraw", "livingfloatlands:sauropodraw", "animalworld:raw_athropod", "animalworld:whalemeat_raw", "animalworld:rabbit_raw", "biomevillages:chicken_raw", "mobs:meat_raw", "animalworld:pork_raw", "people:mutton_raw"
 	},
 	view_range = 15,
 	owner = "",
@@ -767,9 +767,9 @@ speed_normal = 75,
 })
 
 
-mobs:register_egg("nativevillages:femaleliontame", S("Tamed Female Lion"), "afemalelion.png" )
+mobs:register_egg("biomevillages:femaleliontame", S("Tamed Female Lion"), "afemalelion.png" )
 
-mobs:register_mob("nativevillages:grasslandcat", {
+mobs:register_mob("biomevillages:grasslandcat", {
 	stay_near = {"people:feeder", 10},
 	type = "animal",
 	visual = "mesh",
@@ -838,14 +838,14 @@ mobs:register_mob("nativevillages:grasslandcat", {
 	water_damage = 1,
 	makes_footstep_sound = true,
 	sounds = {
-		attack = "nativevillages_cat",
-		random = "nativevillages_cat2",
-		damage = "nativevillages_cat3",
-		death = "nativevillages_cat4",
+		attack = "biomevillages_cat",
+		random = "biomevillages_cat2",
+		damage = "biomevillages_cat3",
+		death = "biomevillages_cat4",
 		distance = 10,
 	},
 	follow = {"ethereal:fish_raw", "animalworld:rawfish", "mobs_fish:tropical",
-		"mobs:meat_raw", "animalworld:rabbit_raw", "xocean:fish_edible", "fishing:fish_raw", "water_life:meat_raw", "fishing:carp_raw", "animalworld:chicken_raw", "nativevillages:chicken_raw", "nativevillages:chicken_cooked", "nativevillages:catfish_raw", "nativevillages:catfish_cooked", "fishing:fish_cooked", "marinaramobs:cooked_exotic_fish", "animalworld:cookedfish", "marinara:mussels", "nativevillages:catfish_cooked", "fishing:pike_cooked", "animalworld:cooked_athropod", "livingfloatlands:theropodcooked", "mobs:meatblock", "animalworld:whelaemeat_cooked", "animalworld:rat_cooked", "mobs:meat", "animalworld:chicken_cooked", "livingfloatlands:sauropodcooked", "livingfloatlands:ornithischiacooked", "nativevillages:driedhumanmeat", "livingfloatlands:largemammalcooked", "pie:meat"},
+		"mobs:meat_raw", "animalworld:rabbit_raw", "xocean:fish_edible", "fishing:fish_raw", "water_life:meat_raw", "fishing:carp_raw", "animalworld:chicken_raw", "biomevillages:chicken_raw", "biomevillages:chicken_cooked", "biomevillages:catfish_raw", "biomevillages:catfish_cooked", "fishing:fish_cooked", "marinaramobs:cooked_exotic_fish", "animalworld:cookedfish", "marinara:mussels", "biomevillages:catfish_cooked", "fishing:pike_cooked", "animalworld:cooked_athropod", "livingfloatlands:theropodcooked", "mobs:meatblock", "animalworld:whelaemeat_cooked", "animalworld:rat_cooked", "mobs:meat", "animalworld:chicken_cooked", "livingfloatlands:sauropodcooked", "livingfloatlands:ornithischiacooked", "biomevillages:driedmeat", "livingfloatlands:largemammalcooked", "pie:meat"},
 	on_rightclick = function(self, clicker)
 		if mobs:feed_tame(self, clicker, 6, true, true) then return end
 		if mobs:protect(self, clicker) then return end
@@ -875,5 +875,5 @@ mobs:register_mob("nativevillages:grasslandcat", {
 	end
 })
 
-mobs:register_egg("nativevillages:grasslandcat", S"Cat", "agrasslandcat.png")
+mobs:register_egg("biomevillages:grasslandcat", S"Cat", "agrasslandcat.png")
 

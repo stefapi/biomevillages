@@ -1,5 +1,5 @@
 
--- nativevillages: native villages with villagers, creatures and
+-- biomevillages: biome-themed villages with villagers, creatures and
 -- traders across many biomes (grassland, desert, savanna, arctic,
 -- lake, jungle).
 --
@@ -8,7 +8,7 @@
 -- position (which module must load before/after which).
 
 -- Namespace shared by every module of the mod
-nativevillages = {}
+biomevillages = {}
 
 local path = minetest.get_modpath(minetest.get_current_modname()) .. "/"
 
@@ -18,28 +18,28 @@ local path = minetest.get_modpath(minetest.get_current_modname()) .. "/"
 local input = io.open(path .. "custom_spawn.lua", "r")
 
 if input then
-	mobs.custom_spawn_nativevillages = true
+	mobs.custom_spawn_biomevillages = true
 	input:close()
 	input = nil
 end
 
 
 -- Biome resolution layer (must load before the buildings files so that
--- nativevillages.biomes.get() / get_ground() are available)
+-- biomevillages.biomes.get() / get_ground() are available)
 dofile(path .. "biomes.lua")
 
 -- Soil adaptation of the placed schematics to the anchor biome (must load
 -- after biomes.lua, which it consumes, and before placement.lua, which
--- consumes nativevillages.soil in turn)
+-- consumes biomevillages.soil in turn)
 dofile(path .. "soil_replacement.lua")
 
 -- Furniture variation of the placed houses (must load after
 -- soil_replacement.lua, whose pattern it mirrors, and before
--- placement.lua, which consumes nativevillages.deco in turn)
+-- placement.lua, which consumes biomevillages.deco in turn)
 dofile(path .. "deco_replacement.lua")
 
 -- Placement engine and building factory (must load before the buildings
--- files so that nativevillages.placement.register_building() is available)
+-- files so that biomevillages.placement.register_building() is available)
 dofile(path .. "placement.lua")
 
 -- Optional multidimensions support (must load AFTER placement.lua,
@@ -58,19 +58,19 @@ dofile(path .. "dimension_support.lua")
 dofile(path .. "cloudlands_support.lua")
 
 -- Deterministic village zones (must load after placement.lua, whose
--- on_generated consumes nativevillages.village, and before the
+-- on_generated consumes biomevillages.village, and before the
 -- *buildings.lua files it counts the civic drawings of)
 dofile(path .. "village_zones.lua")
 
 -- Centralised spawning layer (must load after placement.lua, whose
--- deferred jobs call nativevillages.spawn.populate(), and before the
+-- deferred jobs call biomevillages.spawn.populate(), and before the
 -- *creatures.lua files, whose mobs:spawn calls use
--- nativevillages.spawn.neighbors_for() inside register_on_mods_loaded)
+-- biomevillages.spawn.neighbors_for() inside register_on_mods_loaded)
 dofile(path .. "spawn.lua")
 
 -- Hidden randungeon entrances under the village houses (must load
 -- after placement.lua, whose run_job calls
--- nativevillages.dungeon.maybe_place_hidden_entrance(); its randungeon
+-- biomevillages.dungeon.maybe_place_hidden_entrance(); its randungeon
 -- global probe is lazy, randungeon itself loads after this mod)
 dofile(path .. "dungeon_entrances.lua")
 
@@ -86,7 +86,7 @@ dofile(path .. "basements.lua")
 -- *buildings.lua data files feed placement.register_building(), the
 -- *creatures.lua files register the mobs and their statistical
 -- mobs:spawn calls (which consume the bed lists of spawn.lua)
-dofile(path .. "cannibalblocks.lua")
+dofile(path .. "jungleblocks.lua")
 dofile(path .. "savannablocks.lua")
 dofile(path .. "arcticblocks.lua")
 dofile(path .. "grasslandblocks.lua")
@@ -105,14 +105,14 @@ dofile(path .. "arcticcreatures.lua")
 dofile(path .. "savannacreatures.lua")
 dofile(path .. "lakecreatures.lua")
 dofile(path .. "desertcreatures.lua")
-dofile(path .. "slavecreatures.lua")
+dofile(path .. "hiredworkers.lua")
 dofile(path .. "buyablestuff.lua")
 dofile(path .. "explodingtoad.lua")
 dofile(path .. "hunger.lua")
 
 -- Load the custom spawn file when the user provided one
-if mobs.custom_spawn_nativevillages then
+if mobs.custom_spawn_biomevillages then
 	dofile(path .. "custom_spawn.lua")
 end
 
-minetest.log("action", "[nativevillages] mod loaded")
+minetest.log("action", "[biomevillages] mod loaded")

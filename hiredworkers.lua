@@ -1,10 +1,10 @@
-local S = minetest.get_translator("nativevillages")
+local S = minetest.get_translator("biomevillages")
 
-mobs.slavechickenbreeder_drops = {
-	"nativevillages:desertchickentame"
+mobs.hiredchickenbreeder_drops = {
+	"biomevillages:desertchickentame"
 }
 
-mobs:register_mob("nativevillages:slavechickenbreeder", {
+mobs:register_mob("biomevillages:hiredchickenbreeder", {
 	type = "npc",
 	passive = false,
 	damage = 3,
@@ -18,20 +18,20 @@ mobs:register_mob("nativevillages:slavechickenbreeder", {
 	armor = 100,
 	collisionbox = {-0.35,-1.0,-0.35, 0.35,0.8,0.35},
 	visual = "mesh",
-	mesh = "Slavechickenbreeder.b3d",
+	mesh = "Hiredchickenbreeder.b3d",
 	drawtype = "front",
 	textures = {
-		{"textureslavechickenbreeder.png"},
-		{"textureslavechickenbreeder2.png"},
-		{"textureslavechickenbreeder3.png"},
+		{"texturehiredchickenbreeder.png"},
+		{"texturehiredchickenbreeder2.png"},
+		{"texturehiredchickenbreeder3.png"},
 
 	},
 	makes_footstep_sound = true,
 sounds = {
-		attack = "nativevillages_desertfemale2",
-		random = "nativevillages_desertfemale",
-		damage = "nativevillages_desertfemale4",
-		death = "nativevillages_icevillagerfemale3",
+		attack = "biomevillages_desertfemale2",
+		random = "biomevillages_desertfemale",
+		damage = "biomevillages_desertfemale4",
+		death = "biomevillages_icevillagerfemale3",
 		distance = 10,
 	},
 	walk_velocity = 1,
@@ -79,7 +79,7 @@ sounds = {
 		local item = clicker:get_wielded_item()
 		local name = clicker:get_player_name()
 
-		-- right clicking with gold lump drops random item from mobs.slavechickenbreeder_drops
+		-- right clicking with gold lump drops random item from mobs.hiredchickenbreeder_drops
 		if item:get_name() == "farming:seed_wheat" then
 
 			if not mobs.is_creative(name) then
@@ -91,7 +91,7 @@ sounds = {
 
 			pos.y = pos.y + 0.5
 
-			local drops = self.npc_drops or mobs.slavechickenbreeder_drops
+			local drops = self.npc_drops or mobs.hiredchickenbreeder_drops
 
 			minetest.add_item(pos, {
 				name = drops[math.random(1, #drops)]
@@ -124,13 +124,13 @@ sounds = {
 })
 
 
-mobs:register_egg("nativevillages:slavechickenbreeder", S("Chicken Breeder"), "aslavechickenbreeder.png")
+mobs:register_egg("biomevillages:hiredchickenbreeder", S("Chicken Breeder"), "ahiredchickenbreeder.png")
 
-mobs.slavecowherder_drops = {
-	"nativevillages:domesticcow"
+mobs.hiredcowherder_drops = {
+	"biomevillages:domesticcow"
 }
 
-mobs:register_mob("nativevillages:slavecowherder", {
+mobs:register_mob("biomevillages:hiredcowherder", {
 	type = "npc",
 	passive = false,
 	damage = 3,
@@ -144,19 +144,19 @@ mobs:register_mob("nativevillages:slavecowherder", {
 	armor = 100,
 	collisionbox = {-0.35,-1.0,-0.35, 0.35,0.8,0.35},
 	visual = "mesh",
-	mesh = "Slavecowherder.b3d",
+	mesh = "Hiredcowherder.b3d",
 	drawtype = "front",
 	textures = {
-		{"textureslavecowherder.png"},
-		{"textureslavecowherder2.png"},
+		{"texturehiredcowherder.png"},
+		{"texturehiredcowherder2.png"},
 
 	},
 	makes_footstep_sound = true,
 sounds = {
-		attack = "nativevillages_grasslandfemale2",
-		random = "nativevillages_grasslandfemale",
-		damage = "nativevillages_grasslandfemale3",
-		death = "nativevillages_grasslandfemale3",
+		attack = "biomevillages_grasslandfemale2",
+		random = "biomevillages_grasslandfemale",
+		damage = "biomevillages_grasslandfemale3",
+		death = "biomevillages_grasslandfemale3",
 		distance = 10,
 	},
 	walk_velocity = 1,
@@ -204,7 +204,7 @@ sounds = {
 		local item = clicker:get_wielded_item()
 		local name = clicker:get_player_name()
 
-		-- right clicking with gold lump drops random item from mobs.slavecowherder_drops
+		-- right clicking with gold lump drops random item from mobs.hiredcowherder_drops
 		if item:get_name() == "farming:wheat" then
 
 			if not mobs.is_creative(name) then
@@ -216,7 +216,7 @@ sounds = {
 
 			pos.y = pos.y + 0.5
 
-			local drops = self.npc_drops or mobs.slavecowherder_drops
+			local drops = self.npc_drops or mobs.hiredcowherder_drops
 
 			minetest.add_item(pos, {
 				name = drops[math.random(1, #drops)]
@@ -249,13 +249,13 @@ sounds = {
 })
 
 
-mobs:register_egg("nativevillages:slavecowherder", S("Cow Herder"), "aslavecowherder.png")
+mobs:register_egg("biomevillages:hiredcowherder", S("Cow Herder"), "ahiredcowherder.png")
 
-mobs.slaveliontrainer_drops = {
-	"nativevillages:femaleliontame", "nativevillages:maleliontame"
+mobs.hiredliontrainer_drops = {
+	"biomevillages:femaleliontame", "biomevillages:maleliontame"
 }
 
-mobs:register_mob("nativevillages:slaveliontrainer", {
+mobs:register_mob("biomevillages:hiredliontrainer", {
 	type = "npc",
 	passive = false,
 	damage = 3,
@@ -269,20 +269,20 @@ mobs:register_mob("nativevillages:slaveliontrainer", {
 	armor = 100,
 	collisionbox = {-0.35,-1.0,-0.35, 0.35,0.8,0.35},
 	visual = "mesh",
-	mesh = "Slaveliontrainer.b3d",
+	mesh = "Hiredliontrainer.b3d",
 	drawtype = "front",
 	textures = {
-		{"textureslaveliontrainer.png"},
-		{"textureslaveliontrainer2.png"},
-		{"textureslaveliontrainer3.png"},
+		{"texturehiredliontrainer.png"},
+		{"texturehiredliontrainer2.png"},
+		{"texturehiredliontrainer3.png"},
 
 	},
 	makes_footstep_sound = true,
 sounds = {
-		random = "nativevillages_savannamale",
-		attack = "nativevillages_savannamale3",
-		damage = "nativevillages_savannamale4",
-		death = "nativevillages_savannamale2",
+		random = "biomevillages_savannamale",
+		attack = "biomevillages_savannamale3",
+		damage = "biomevillages_savannamale4",
+		death = "biomevillages_savannamale2",
 	},
 	walk_velocity = 1,
         walk_chance = 15,
@@ -298,7 +298,7 @@ sounds = {
 	owner = "singleplayer",
 	order = "follow",
 	fear_height = 3,
-        stay_near = {{"nativevillages:savannacorpse", "marinara:reed_bundle", "naturalbiomes:reed_bundle", "farming:straw", "xdecor:empty_shelf", "xdecor:intemframe", "xdecor:lantern", "xdecor:candle", "xdecor:multishelf", "xdecor:tv", "default:bookshelf", "vessels:shelf", "livingcaves:root_lamp", "default:chest", "default:mese_post_light_pine_wood", "default:meselamp", "default:mese_post_light_pine_wood", "default:mese_post_light", "default:mese_post_light_acacia_wood", "default:mese_post_light_aspen_wood", "default:mese_post_light_junglewood", "animalworld:crocodilestool", "animalworld:elephantstool", "animalworld:bearstool", "animalworld:gnustool", "animalworld:hippostool", "animalworld:monitorstool", "animalworld:ivorychair", "animalworld:sealstool", "animalworld:yakstool", "animalworld:tigerstool", "animalworld:muskoxstool"}, 5},
+        stay_near = {{"biomevillages:savannacorpse", "marinara:reed_bundle", "naturalbiomes:reed_bundle", "farming:straw", "xdecor:empty_shelf", "xdecor:intemframe", "xdecor:lantern", "xdecor:candle", "xdecor:multishelf", "xdecor:tv", "default:bookshelf", "vessels:shelf", "livingcaves:root_lamp", "default:chest", "default:mese_post_light_pine_wood", "default:meselamp", "default:mese_post_light_pine_wood", "default:mese_post_light", "default:mese_post_light_acacia_wood", "default:mese_post_light_aspen_wood", "default:mese_post_light_junglewood", "animalworld:crocodilestool", "animalworld:elephantstool", "animalworld:bearstool", "animalworld:gnustool", "animalworld:hippostool", "animalworld:monitorstool", "animalworld:ivorychair", "animalworld:sealstool", "animalworld:yakstool", "animalworld:tigerstool", "animalworld:muskoxstool"}, 5},
 	animation = {
 		speed_normal = 50,
 		stand_start = 0,
@@ -329,7 +329,7 @@ sounds = {
 		local item = clicker:get_wielded_item()
 		local name = clicker:get_player_name()
 
-		-- right clicking with gold lump drops random item from mobs.slaveliontrainer_drops
+		-- right clicking with gold lump drops random item from mobs.hiredliontrainer_drops
 		if item:get_name() == "default:gold_lump" then
 
 			if not mobs.is_creative(name) then
@@ -341,7 +341,7 @@ sounds = {
 
 			pos.y = pos.y + 0.5
 
-			local drops = self.npc_drops or mobs.slaveliontrainer_drops
+			local drops = self.npc_drops or mobs.hiredliontrainer_drops
 
 			minetest.add_item(pos, {
 				name = drops[math.random(1, #drops)]
@@ -374,11 +374,11 @@ sounds = {
 })
 
 
-mobs:register_egg("nativevillages:slaveliontrainer", S("Lion Trainer"), "aslaveliontrainer.png")
+mobs:register_egg("biomevillages:hiredliontrainer", S("Lion Trainer"), "ahiredliontrainer.png")
 
 
 
-mobs:register_mob("nativevillages:slavefemaledancer", {
+mobs:register_mob("biomevillages:hiredfemaledancer", {
 	type = "npc",
 	passive = false,
 	damage = 3,
@@ -392,22 +392,22 @@ mobs:register_mob("nativevillages:slavefemaledancer", {
 	armor = 100,
 	collisionbox = {-0.35,-1.0,-0.35, 0.35,0.8,0.35},
 	visual = "mesh",
-	mesh = "Slavefemaledancer.b3d",
+	mesh = "Hiredfemaledancer.b3d",
 	drawtype = "front",
 	textures = {
-		{"textureslavefemaledancer.png"},
-		{"textureslavefemaledancer2.png"},
-		{"textureslavefemaledancer3.png"},
-		{"textureslavefemaledancer4.png"},
-		{"textureslavefemaledancer5.png"},
+		{"texturehiredfemaledancer.png"},
+		{"texturehiredfemaledancer2.png"},
+		{"texturehiredfemaledancer3.png"},
+		{"texturehiredfemaledancer4.png"},
+		{"texturehiredfemaledancer5.png"},
 
 	},
 	makes_footstep_sound = true,
 sounds = {
-		random = "nativevillages_dancefermale",
-		attack = "nativevillages_dancefermale2",
-		damage = "nativevillages_dancefermale3",
-		death = "nativevillages_dancefermale4",
+		random = "biomevillages_dancefermale",
+		attack = "biomevillages_dancefermale2",
+		damage = "biomevillages_dancefermale3",
+		death = "biomevillages_dancefermale4",
 	},
 	walk_velocity = 1,
         walk_chance = 15,
@@ -503,10 +503,10 @@ sounds = {
 })
 
 
-mobs:register_egg("nativevillages:slavefemaledancer", S("Female Dancer"), "aslavefemaledancer.png")
+mobs:register_egg("biomevillages:hiredfemaledancer", S("Female Dancer"), "ahiredfemaledancer.png")
 
 
-mobs:register_mob("nativevillages:slaveloyalcannibal", {
+mobs:register_mob("biomevillages:hiredbodyguard", {
 	type = "npc",
 	passive = false,
 	damage = 6,
@@ -522,20 +522,20 @@ mobs:register_mob("nativevillages:slaveloyalcannibal", {
 	armor = 100,
 	collisionbox = {-0.35,-1.0,-0.35, 0.35,0.8,0.35},
 	visual = "mesh",
-	mesh = "Slaveloyalcannibal.b3d",
+	mesh = "Hiredbodyguard.b3d",
 	drawtype = "front",
 	textures = {
-		{"textureslaveloyalcannibal.png"},
-		{"textureslaveloyalcannibal2.png"},
-		{"textureslaveloyalcannibal3.png"},
+		{"texturehiredbodyguard.png"},
+		{"texturehiredbodyguard2.png"},
+		{"texturehiredbodyguard3.png"},
 
 	},
 	makes_footstep_sound = true,
 	sounds = {
-		random = "nativevillages_cannibalmale",
-		attack = "nativevillages_cannibalmale2",
-		damage = "nativevillages_cannibalmale3",
-		death = "nativevillages_cannibalmale4",
+		random = "biomevillages_junglemale",
+		attack = "biomevillages_junglemale2",
+		damage = "biomevillages_junglemale3",
+		death = "biomevillages_junglemale4",
 	},
 	walk_velocity = 2,
 	run_velocity = 3,
@@ -545,12 +545,12 @@ mobs:register_mob("nativevillages:slaveloyalcannibal", {
 	water_damage = 0,
 	lava_damage = 2,
 	light_damage = 0,
-	follow = {"nativevillages:driedhumanmeat"},
+	follow = {"biomevillages:driedmeat"},
 	view_range = 15,
 	owner = "singleplayer",
 	order = "follow",
 	fear_height = 3,
-        stay_near = {{"nativevillages:driedpeople", "people:villagerbed", "xdecor:empty_shelf", "xdecor:intemframe", "xdecor:lantern", "xdecor:candle", "xdecor:multishelf", "xdecor:tv", "default:bookshelf", "vessels:shelf", "livingcaves:root_lamp", "default:chest", "default:mese_post_light_pine_wood", "default:meselamp", "default:mese_post_light_pine_wood", "default:mese_post_light", "default:mese_post_light_acacia_wood", "default:mese_post_light_aspen_wood", "default:mese_post_light_junglewood", "animalworld:crocodilestool", "animalworld:elephantstool", "animalworld:bearstool", "animalworld:gnustool", "animalworld:hippostool", "animalworld:monitorstool", "animalworld:ivorychair", "animalworld:sealstool", "animalworld:yakstool", "animalworld:tigerstool", "animalworld:muskoxstool"}, 5},
+        stay_near = {{"biomevillages:meatrack", "people:villagerbed", "xdecor:empty_shelf", "xdecor:intemframe", "xdecor:lantern", "xdecor:candle", "xdecor:multishelf", "xdecor:tv", "default:bookshelf", "vessels:shelf", "livingcaves:root_lamp", "default:chest", "default:mese_post_light_pine_wood", "default:meselamp", "default:mese_post_light_pine_wood", "default:mese_post_light", "default:mese_post_light_acacia_wood", "default:mese_post_light_aspen_wood", "default:mese_post_light_junglewood", "animalworld:crocodilestool", "animalworld:elephantstool", "animalworld:bearstool", "animalworld:gnustool", "animalworld:hippostool", "animalworld:monitorstool", "animalworld:ivorychair", "animalworld:sealstool", "animalworld:yakstool", "animalworld:tigerstool", "animalworld:muskoxstool"}, 5},
 	animation = {
 		speed_normal = 100,
 		stand_start = 0,
@@ -595,21 +595,21 @@ on_rightclick = function(self, clicker)
 				self:set_animation("stand")
 				self:set_velocity(0)
 
-				minetest.chat_send_player(name, S("Cannibal stands still."))
+				minetest.chat_send_player(name, S("Bodyguard stands still."))
 			else
 				self.order = "follow"
 
-				minetest.chat_send_player(name, S("Cannibal will follow you."))
+				minetest.chat_send_player(name, S("Bodyguard will follow you."))
 			end
 		end
 	end,
 })
 
 
-mobs:register_egg("nativevillages:slaveloyalcannibal", S("Loyal Cannibal"), "aslaveloyalcannibal.png")
+mobs:register_egg("biomevillages:hiredbodyguard", S("Loyal Bodyguard"), "ahiredbodyguard.png")
 
 
-mobs:register_mob("nativevillages:slavemaledancer", {
+mobs:register_mob("biomevillages:hiredmaledancer", {
 	type = "npc",
 	passive = false,
 	damage = 3,
@@ -623,21 +623,21 @@ mobs:register_mob("nativevillages:slavemaledancer", {
 	armor = 100,
 	collisionbox = {-0.35,-1.0,-0.35, 0.35,0.8,0.35},
 	visual = "mesh",
-	mesh = "Slavemaledancer.b3d",
+	mesh = "Hiredmaledancer.b3d",
 	drawtype = "front",
 	textures = {
-		{"textureslavemaledancer.png"},
-		{"textureslavemaledancer2.png"},
-		{"textureslavemaledancer3.png"},
-		{"textureslavemaledancer4.png"},
+		{"texturehiredmaledancer.png"},
+		{"texturehiredmaledancer2.png"},
+		{"texturehiredmaledancer3.png"},
+		{"texturehiredmaledancer4.png"},
 
 	},
 	makes_footstep_sound = true,
 	sounds = {
-		random = "nativevillages_dancermale",
-		attack = "nativevillages_dancermale2",
-		damage = "nativevillages_dancermale3",
-		death = "nativevillages_dancermale4",
+		random = "biomevillages_dancermale",
+		attack = "biomevillages_dancermale2",
+		damage = "biomevillages_dancermale3",
+		death = "biomevillages_dancermale4",
 	},
 	walk_velocity = 1,
         walk_chance = 15,
@@ -733,4 +733,4 @@ mobs:register_mob("nativevillages:slavemaledancer", {
 })
 
 
-mobs:register_egg("nativevillages:slavemaledancer", S("Male Dancer"), "aslavemaledancer.png")
+mobs:register_egg("biomevillages:hiredmaledancer", S("Male Dancer"), "ahiredmaledancer.png")

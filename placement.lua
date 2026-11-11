@@ -1,15 +1,15 @@
--- Central placement engine for nativevillages buildings.
+-- Central placement engine for biomevillages buildings.
 -- Every building of the mod is registered through
--- nativevillages.placement.register_building(def) by the *buildings.lua
+-- biomevillages.placement.register_building(def) by the *buildings.lua
 -- data files. The factory is the single place where the placement mode
 -- is decided:
---   * nativevillages.use_new_placement = true (default): a
+--   * biomevillages.use_new_placement = true (default): a
 --     register_on_generated engine samples the ground height over the
 --     whole schematic footprint and rejects sloped or cliff sites before
 --     placing with minetest.place_schematic. This fixes the floating
 --     30-node dirt platforms and buried houses the old single point
 --     anchor produced at cliff edges.
---   * nativevillages.use_new_placement = false: the historical
+--   * biomevillages.use_new_placement = false: the historical
 --     minetest.register_decoration behaviour is restored untouched (no
 --     engine callback is registered, so there is no double placement).
 --     The engine also falls back to this mode automatically on engines
@@ -44,7 +44,7 @@
 -- Anti-collision: the accepted footprint of every building is registered
 -- (in memory for the session, mirrored to the mod storage under the
 -- chunk keys it covers) and every later candidate site is rejected when
--- its footprint padded by nativevillages.min_spacing overlaps a
+-- its footprint padded by biomevillages.min_spacing overlaps a
 -- registered one, so two buildings of this mod can no longer overlap
 -- inside a chunk or across neighbouring chunks. The registry only knows
 -- the buildings placed by this engine: buildings of other mods and the
@@ -60,22 +60,22 @@
 -- an emerge_area of its union footprint, the XZ counterpart of the
 -- vertical containment below.
 
-nativevillages = nativevillages or {}
+biomevillages = biomevillages or {}
 
-local B = nativevillages.biomes
-local Soil = nativevillages.soil
-local Deco = nativevillages.deco
+local B = biomevillages.biomes
+local Soil = biomevillages.soil
+local Deco = biomevillages.deco
 
 local P = {}
-nativevillages.placement = P
+biomevillages.placement = P
 
 local modpath = minetest.get_modpath(minetest.get_current_modname())
 
 local unpack = table.unpack or unpack
 
 -- Settings, with fallbacks on the defaults documented in settingtypes.txt
-local setting_use_new = minetest.settings:get_bool("nativevillages.use_new_placement", true)
-local max_ground_diff = tonumber(minetest.settings:get("nativevillages.max_ground_diff") or "") or 3
+local setting_use_new = minetest.settings:get_bool("biomevillages.use_new_placement", true)
+local max_ground_diff = tonumber(minetest.settings:get("biomevillages.max_ground_diff") or "") or 3
 if max_ground_diff < 0 then
     max_ground_diff = 0
 elseif max_ground_diff > 64 then
@@ -90,7 +90,7 @@ end
 -- Upper bound 1.0 = 6400 asked sites per chunk, in practice capped to
 -- 64 by max_tries_per_chunk below. A negative value would reject even
 -- perfectly flat sites, hence the clamps.
-local density = tonumber(minetest.settings:get("nativevillages.placement_density") or "") or 0.00035
+local density = tonumber(minetest.settings:get("biomevillages.placement_density") or "") or 0.00035
 if density < 0.000001 then
     density = 0.000001
 elseif density > 1.0 then
@@ -100,7 +100,7 @@ end
 -- Safety margin in nodes kept between two buildings: a candidate whose
 -- footprint expanded by this margin overlaps a registered footprint is
 -- rejected (anti-collision registry below)
-local min_spacing = tonumber(minetest.settings:get("nativevillages.min_spacing") or "") or 4
+local min_spacing = tonumber(minetest.settings:get("biomevillages.min_spacing") or "") or 4
 if min_spacing < 0 then
     min_spacing = 0
 elseif min_spacing > 32 then
@@ -132,7 +132,7 @@ local max_draws_per_site = 8
 -- not the density, is the limiting factor there. Water anchored lake
 -- buildings always keep their exact bed level.
 local relax_altitude = minetest.settings:get_bool(
-    "nativevillages.relax_altitude", false)
+    "biomevillages.relax_altitude", false)
 local RELAX_DOWN = 10
 local RELAX_UP = 30
 -- Multiplier of the scattered site density inside the village zones
@@ -140,7 +140,7 @@ local RELAX_UP = 30
 -- constellation with lone houses. 0 forbids the scattered channel
 -- inside a zone, 1 keeps the exact outside density
 local scatter_in_village = tonumber(minetest.settings:get(
-    "nativevillages.scatter_in_village") or "") or 0.25
+    "biomevillages.scatter_in_village") or "") or 0.25
 if scatter_in_village < 0 then
     scatter_in_village = 0
 elseif scatter_in_village > 1 then
@@ -150,7 +150,7 @@ end
 -- vary_deco (default true): furniture variation of the placed houses
 -- (see deco_replacement.lua), a decorative counterpart of adapt_soil
 -- above reading the same once-at-load pattern
-local vary_deco = minetest.settings:get_bool("nativevillages.vary_deco", true)
+local vary_deco = minetest.settings:get_bool("biomevillages.vary_deco", true)
 
 -- Seed of the furniture variation draw: a constant distinct from every
 -- other PRNG stream of the mod (dungeon_entrances.lua seeds on the raw
@@ -198,11 +198,11 @@ end
 
 local use_new = setting_use_new and engine_capable
 if setting_use_new and not engine_capable then
-    minetest.log("action", "[nativevillages] engine older than 5.1 "
+    minetest.log("action", "[biomevillages] engine older than 5.1 "
         .. "(no VoxelManip:get_emerged_area): falling back to the "
         .. "historical mapgen decorations, NO anti-collision")
 elseif not setting_use_new then
-    minetest.log("action", "[nativevillages] placement engine DISABLED by "
+    minetest.log("action", "[biomevillages] placement engine DISABLED by "
         .. "setting use_new_placement=false: historical mapgen decorations "
         .. "in use, NO anti-collision")
 end
@@ -210,7 +210,7 @@ end
 -- Diagnostic log switch: traces every accepted/rejected candidate site so
 -- the anti-collision can be confirmed live in-game (see settingtypes.txt)
 local debug_placement = minetest.settings:get_bool(
-    "nativevillages.debug_placement", false)
+    "biomevillages.debug_placement", false)
 
 -- The chunk key grid of the anti-collision registry is derived from a
 -- FIXED grid size, never from the csize reported by the on_generated
@@ -223,7 +223,7 @@ local KEY_GRID = 80
 --
 -- One visible startup line stating which mode is running (this is the
 -- line to look for in debug.txt to confirm the engine is really active)
-minetest.log("action", "[nativevillages] placement engine "
+minetest.log("action", "[biomevillages] placement engine "
     .. (use_new and "ACTIVE (register_on_generated + anti-collision, "
         .. "min_spacing=" .. min_spacing .. ", density=" .. density
         .. ", altitude bands " .. (relax_altitude and "relaxed" or "historical")
@@ -233,9 +233,9 @@ minetest.log("action", "[nativevillages] placement engine "
 -- line above (village_zones.lua loads after this file: probe the setting
 -- directly, the layer itself is bound at the first generated chunk)
 local villages_on = minetest.settings:get_bool(
-    "nativevillages.use_villages", true)
+    "biomevillages.use_villages", true)
 
-minetest.log("action", "[nativevillages] village grouping "
+minetest.log("action", "[biomevillages] village grouping "
     .. (use_new and villages_on and "ACTIVE (deterministic zones, see village_zones.lua)"
         or "DISABLED (" .. (use_new and "use_villages=false" or "engine fallback")
         .. ")"))
@@ -259,7 +259,7 @@ local function schematic_size(path)
 end
 
 -- Register one building definition:
---   name        short name, decorated as "nativevillages:<name>" in the
+--   name        short name, decorated as "biomevillages:<name>" in the
 --               legacy decoration mode
 --   schematic   file name inside schematics/
 --   biomes      logical biome categories (see biomes.lua), used both for
@@ -291,7 +291,7 @@ function P.register_building(def)
         -- Historical behaviour, field for field identical to the previous
         -- register_decoration calls of the *buildings.lua files
         minetest.register_decoration({
-            name = "nativevillages:" .. def.name,
+            name = "biomevillages:" .. def.name,
             deco_type = "schematic",
             place_on = B.get_ground(unpack(def.biomes)),
             place_offset_y = def.offset,
@@ -551,7 +551,7 @@ local function site_occupied(box)
         -- twin site is rejected), but the surrounding mapblocks were
         -- regenerated and the building the storage remembers is now
         -- gone from the map, which looks like a partially drawn village
-        minetest.log("warning", "[nativevillages] candidate at ("
+        minetest.log("warning", "[biomevillages] candidate at ("
             .. box.x1 .. "," .. box.y1 .. "," .. box.z1
             .. ") matches an already placed footprint corner for corner: "
             .. "regenerated mapblocks or mod storage desync, the twin "
@@ -684,7 +684,7 @@ local function vm_ground_height(va, data, yfloor, x, z, ground_set, skip_liquids
 end
 
 -- Civic drawings for the village core slots: the registered buildings
--- whose name is listed by nativevillages.village.civic. Built lazily
+-- whose name is listed by biomevillages.village.civic. Built lazily
 -- on first use, once every *buildings.lua file has registered
 local civic_list = nil
 local civic_total = 0
@@ -692,7 +692,7 @@ local function civic_registry()
     if civic_list == nil then
         civic_list = {}
         civic_total = 0
-        local Vv = nativevillages.village
+        local Vv = biomevillages.village
         if Vv and Vv.civic then
             for _, d in ipairs(registry) do
                 if Vv.civic[d.name] then
@@ -747,7 +747,7 @@ local function run_job(job)
                 for _ in pairs(deco) do
                     n = n + 1
                 end
-                minetest.log("action", "[nativevillages] deco varied for "
+                minetest.log("action", "[biomevillages] deco varied for "
                     .. job.name .. " at (" .. job.pos.x .. "," .. job.pos.y
                     .. "," .. job.pos.z .. "): " .. n .. " swap(s)")
             end
@@ -758,38 +758,38 @@ local function run_job(job)
     if ok then
         -- the footprint is really on the map, persist it
         commit_box(job.box)
-        minetest.log("action", "[nativevillages] placed " .. job.name
+        minetest.log("action", "[biomevillages] placed " .. job.name
             .. " at (" .. job.pos.x .. "," .. job.pos.y .. "," .. job.pos.z
             .. ") rot=" .. job.rot .. (job.tag or ""))
         if debug_placement and repl then
-            minetest.log("action", "[nativevillages] soil adapted for "
+            minetest.log("action", "[biomevillages] soil adapted for "
                 .. job.name .. " in biome " .. job.biome_name)
         end
         -- multi level basements under the eligible houses (see
         -- basements.lua): guarded pcall, purely additive, no-op when
-        -- the nativevillages.basements setting is disabled. NOT a
+        -- the biomevillages.basements setting is disabled. NOT a
         -- silent pcall: a broken hook must surface in the log, a mute
         -- one once hid a systematic write failure (see progress.md)
-        local Basement = nativevillages.basements
+        local Basement = biomevillages.basements
         if Basement and Basement.maybe_dig_basement then
             local ok, err = pcall(Basement.maybe_dig_basement, job)
             if not ok then
-                minetest.log("warning", "[nativevillages] basement hook "
+                minetest.log("warning", "[biomevillages] basement hook "
                     .. "failed for " .. job.name .. ": " .. tostring(err))
             end
         end
         -- deterministic population of the placed building (beds, native
         -- trigger nodes, anvils): purely additive, silent no-op when the
-        -- nativevillages.deterministic_spawn setting is disabled or the
+        -- biomevillages.deterministic_spawn setting is disabled or the
         -- building category is unknown
-        local Spawn = nativevillages.spawn
+        local Spawn = biomevillages.spawn
         if Spawn and Spawn.populate then
             pcall(Spawn.populate, job)
         end
         -- hidden randungeon entrance (see dungeon_entrances.lua): same
         -- guarded pcall pattern, purely additive, no-op without the
         -- optional randungeon mod
-        local Dungeon = nativevillages.dungeon
+        local Dungeon = biomevillages.dungeon
         if Dungeon and Dungeon.maybe_place_hidden_entrance then
             pcall(Dungeon.maybe_place_hidden_entrance, job)
         end
@@ -797,7 +797,7 @@ local function run_job(job)
         -- nothing was written: drop the registered footprint, it must
         -- not block future sites
         discard_box(job.box)
-        minetest.log("warning", "[nativevillages] could not place "
+        minetest.log("warning", "[biomevillages] could not place "
             .. job.name .. " at (" .. job.pos.x .. "," .. job.pos.y .. ","
             .. job.pos.z .. "), footprint discarded")
     end
@@ -818,7 +818,7 @@ local function dispatch_job(job, fy1, fy2)
     local box = job.box
     if box.y1 < fy1 or box.y2 > fy2 then
         if debug_placement then
-            minetest.log("action", "[nativevillages] deferring "
+            minetest.log("action", "[biomevillages] deferring "
                 .. job.name .. " at (" .. job.pos.x .. "," .. job.pos.y
                 .. "," .. job.pos.z .. "): footprint y " .. box.y1
                 .. ".." .. box.y2 .. " spills out of fragment y " .. fy1
@@ -855,7 +855,7 @@ local function accept_site_ctx(ctx, def, rot, px, pz, y1, w, d, size, biome_name
     if site_occupied(box) then
         ctx.stats.collision = ctx.stats.collision + 1
         if debug_placement then
-            minetest.log("action", "[nativevillages] site REJECTED "
+            minetest.log("action", "[biomevillages] site REJECTED "
                 .. def.name .. " at (" .. px .. "," .. y1 .. "," .. pz
                 .. "): collision with a registered footprint"
                 .. (ctx.tag or ""))
@@ -864,7 +864,7 @@ local function accept_site_ctx(ctx, def, rot, px, pz, y1, w, d, size, biome_name
     end
     ctx.stats.accepted = ctx.stats.accepted + 1
     if debug_placement then
-        minetest.log("action", "[nativevillages] site ACCEPTED "
+        minetest.log("action", "[biomevillages] site ACCEPTED "
             .. def.name .. " at (" .. px .. "," .. y1 .. "," .. pz
             .. ") rot=" .. rot .. " box=(" .. box.x1 .. "," .. box.y1
             .. "," .. box.z1 .. ")-(" .. box.x2 .. "," .. box.y2
@@ -1098,7 +1098,7 @@ local function try_at(ctx)
                             -- to the bed anchor
                             local elected = Soil.elect(votes, bed_biome, def.biome_set)
                             if debug_placement and elected ~= bed_biome then
-                                minetest.log("action", "[nativevillages] soil biome "
+                                minetest.log("action", "[biomevillages] soil biome "
                                     .. "elected " .. tostring(elected) .. " over anchor "
                                     .. tostring(bed_biome) .. " for " .. def.name)
                             end
@@ -1263,7 +1263,7 @@ local function try_at(ctx)
                             -- and fallback go to the ground anchor
                             local elected = Soil.elect(votes, ground_biome, nil)
                             if debug_placement and elected ~= ground_biome then
-                                minetest.log("action", "[nativevillages] soil biome "
+                                minetest.log("action", "[biomevillages] soil biome "
                                     .. "elected " .. tostring(elected) .. " over anchor "
                                     .. tostring(ground_biome) .. " for " .. def.name)
                             end
@@ -1283,14 +1283,14 @@ local function try_at(ctx)
                             -- branch failures
                             ctx.stats.draw_water = ctx.stats.draw_water + 1
                             if debug_placement then
-                                minetest.log("action", "[nativevillages] site REJECTED "
+                                minetest.log("action", "[biomevillages] site REJECTED "
                                     .. def.name .. " at (" .. px .. "," .. gy .. ","
                                     .. pz .. "): open water column on the footprint")
                             end
                         else
                             ctx.stats.not_flat = ctx.stats.not_flat + 1
                             if debug_placement then
-                                minetest.log("action", "[nativevillages] site REJECTED "
+                                minetest.log("action", "[biomevillages] site REJECTED "
                                     .. def.name .. " at (" .. px .. "," .. gy .. ","
                                     .. pz .. "): ground not flat enough (diff > "
                                     .. max_ground_diff .. ")")
@@ -1349,7 +1349,7 @@ if use_new then
         -- BEFORE init_ids: the dimension ground ids are injected
         -- inside it
         if Dim == nil then
-            Dim = nativevillages.dimensions
+            Dim = biomevillages.dimensions
         end
         if not ids_ready then
             init_ids()
@@ -1358,7 +1358,7 @@ if use_new then
         -- bind the village layer once available (village_zones.lua
         -- loads after this file, see init.lua)
         if V == nil then
-            V = nativevillages.village
+            V = biomevillages.village
         end
         if #registry == 0 or total_weight <= 0 then
             return
@@ -1425,7 +1425,7 @@ if use_new then
         local vm = minetest.get_mapgen_object("voxelmanip")
         if not vm or type(vm.get_emerged_area) ~= "function" then
             -- impossible on an engine >= 5.1, kept as a loud guard
-            minetest.log("error", "[nativevillages] no get_emerged_area on "
+            minetest.log("error", "[biomevillages] no get_emerged_area on "
                 .. "the mapgen voxelmanip, skipping chunk " .. minp.x .. ","
                 .. minp.z .. " (report this bug)")
             return
@@ -1464,7 +1464,7 @@ if use_new then
             local p1 = {x = slot.x - m, y = emin.y, z = slot.z - m}
             local p2 = {x = slot.x + m, y = emax.y, z = slot.z + m}
             if debug_placement then
-                minetest.log("action", "[nativevillages] deferring village "
+                minetest.log("action", "[biomevillages] deferring village "
                     .. "slot at (" .. slot.x .. "," .. slot.z
                     .. "): footprint outside the fragment emerged area, "
                     .. "emerging it first")
@@ -1520,7 +1520,7 @@ if use_new then
                 local plan = V.plan(cell.cx, cell.cz)
                 if plan then
                     if debug_placement then
-                        minetest.log("action", "[nativevillages] village zone ("
+                        minetest.log("action", "[biomevillages] village zone ("
                             .. cell.cx .. "," .. cell.cz .. ") core=(" .. plan.nx
                             .. "," .. plan.nz .. ") slots=" .. #plan.slots
                             .. (plan.near_path and " near_path" or ""))
@@ -1573,7 +1573,7 @@ if use_new then
             end
         end
         if debug_placement then
-            minetest.log("action", "[nativevillages] chunk (" .. minp.x .. ","
+            minetest.log("action", "[biomevillages] chunk (" .. minp.x .. ","
                 .. minp.z .. ") fragment=" .. csize .. "x"
                 .. (maxp.z - minp.z + 1) .. "x" .. (maxp.y - minp.y + 1)
                 .. ": sites tried=" .. tries
@@ -1590,7 +1590,7 @@ if use_new then
         end
 
         if debug_placement then
-            minetest.log("action", "[nativevillages] chunk (" .. minp.x .. ","
+            minetest.log("action", "[biomevillages] chunk (" .. minp.x .. ","
                 .. minp.z .. ") village slots: hosted=" .. vstats.hosted
                 .. " tried=" .. vstats.tried
                 .. " accepted=" .. vstats.accepted

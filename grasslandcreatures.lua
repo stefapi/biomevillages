@@ -1,4 +1,4 @@
-local S = minetest.get_translator("nativevillages")
+local S = minetest.get_translator("biomevillages")
 
 -- Factory function for creating grassland NPC variants to reduce repetition
 local function create_grassland_npc(base_config, variant_config)
@@ -98,7 +98,7 @@ local base_grassland_npc = {
     end,
 }
 
-mobs:register_mob("nativevillages:grasslandcow", {
+mobs:register_mob("biomevillages:grasslandcow", {
 	stepheight = 1,
 	type = "animal",
 	passive = false,
@@ -121,9 +121,9 @@ mobs:register_mob("nativevillages:grasslandcow", {
 	},
 	makes_footstep_sound = true,
 	sounds = {
-		random = "nativevillages_cow",
-		attack = "nativevillages_cow2",
-		damage = "nativevillages_cow3",
+		random = "biomevillages_cow",
+		attack = "biomevillages_cow2",
+		damage = "biomevillages_cow3",
 	},
 	walk_velocity = 1,
 	run_velocity = 3,
@@ -133,7 +133,7 @@ mobs:register_mob("nativevillages:grasslandcow", {
 	pushable = true,
 	follow = {},
 	view_range = 10,
-        stay_near = {{"nativevillages:cowdropping"}, 5},
+        stay_near = {{"biomevillages:cowdropping"}, 5},
 	drops = {
 	},
 	water_damage = 0,
@@ -165,11 +165,11 @@ mobs:register_mob("nativevillages:grasslandcow", {
 })
 
 
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:grasslandcow",
-	nodes = nativevillages.biomes.get_ground("grassland", "forest"),
-	neighbors = {"nativevillages:cowdropping"},
+	name = "biomevillages:grasslandcow",
+	nodes = biomevillages.biomes.get_ground("grassland", "forest"),
+	neighbors = {"biomevillages:cowdropping"},
 	min_light = 0,
 	interval = 60,
 	active_object_count = 3,
@@ -179,22 +179,22 @@ mobs:spawn({
 })
 end
 
-mobs:register_egg("nativevillages:grasslandcow", S("Grassland Cow"), "agrasslandcow.png")
+mobs:register_egg("biomevillages:grasslandcow", S("Grassland Cow"), "agrasslandcow.png")
 
 
-mobs:alias_mob("nativevillages:grasslandcow", "nativevillages:grasslandcow") -- compatibility
+mobs:alias_mob("biomevillages:grasslandcow", "biomevillages:grasslandcow") -- compatibility
 
 
 
 
 
 mobs.grasslandfemale_drops = {
-	"nativevillages:bucket_milk", "nativevillages:cheese", "default:iron_lump",
+	"biomevillages:bucket_milk", "biomevillages:cheese", "default:iron_lump",
 	"default:copper_lump", "default:tin_lump", "mobs:meat"
 }
 
 -- Register grassland female using factory function
-mobs:register_mob("nativevillages:grasslandfemale", create_grassland_npc(base_grassland_npc, {
+mobs:register_mob("biomevillages:grasslandfemale", create_grassland_npc(base_grassland_npc, {
 	damage = 3,
 	hp_min = 40,
 	hp_max = 70,
@@ -209,23 +209,23 @@ mobs:register_mob("nativevillages:grasslandfemale", create_grassland_npc(base_gr
 		{"texturegrasslandbabyf.png"},
 	},
 	sounds = {
-		attack = "nativevillages_grasslandfemale2",
-		random = "nativevillages_grasslandfemale",
-		damage = "nativevillages_grasslandfemale3",
-		death = "nativevillages_grasslandfemale3",
+		attack = "biomevillages_grasslandfemale2",
+		random = "biomevillages_grasslandfemale",
+		damage = "biomevillages_grasslandfemale3",
+		death = "biomevillages_grasslandfemale3",
 		distance = 10,
 	},
-	stay_near = {{"nativevillages:grasslandbarrel"}, 5},
+	stay_near = {{"biomevillages:grasslandbarrel"}, 5},
 }))
 
 -- deferred to register_on_mods_loaded so the neighbours can be enriched
 -- with every bed node of the running game (see spawn.lua)
 minetest.register_on_mods_loaded(function()
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:grasslandfemale",
-	nodes = nativevillages.biomes.get_ground("grassland", "forest"),
-	neighbors = nativevillages.spawn.neighbors_for("nativevillages:grasslandbarrel"),
+	name = "biomevillages:grasslandfemale",
+	nodes = biomevillages.biomes.get_ground("grassland", "forest"),
+	neighbors = biomevillages.spawn.neighbors_for("biomevillages:grasslandbarrel"),
 	min_light = 0,
 	interval = 60,
 	active_object_count = 2,
@@ -236,18 +236,18 @@ mobs:spawn({
 end
 end)
 
-mobs:register_egg("nativevillages:grasslandfemale", S("Female Grasslander"), "agrasslandfemale.png")
+mobs:register_egg("biomevillages:grasslandfemale", S("Female Grasslander"), "agrasslandfemale.png")
 
 -- compatibility
-mobs:alias_mob("nativevillages:grasslandfemale", "nativevillages:grasslandfemale")
+mobs:alias_mob("biomevillages:grasslandfemale", "biomevillages:grasslandfemale")
 
 mobs.grasslandmale_drops = {
-	"nativevillages:bucket_milk", "nativevillages:cheese", "default:iron_lump",
+	"biomevillages:bucket_milk", "biomevillages:cheese", "default:iron_lump",
 	"default:copper_lump", "default:tin_lump", "mobs:meat"
 }
 
 -- Register grassland male using factory function
-mobs:register_mob("nativevillages:grasslandmale", create_grassland_npc(base_grassland_npc, {
+mobs:register_mob("biomevillages:grasslandmale", create_grassland_npc(base_grassland_npc, {
 	damage = 5,
 	hp_min = 70,
 	hp_max = 90,
@@ -262,23 +262,23 @@ mobs:register_mob("nativevillages:grasslandmale", create_grassland_npc(base_gras
 		{"texturegrasslandbabym.png"},
 	},
 	sounds = {
-		attack = "nativevillages_grasslandmale2",
-		random = "nativevillages_grasslandmale",
-		damage = "nativevillages_grasslandmale3",
-		death = "nativevillages_grasslandmale3",
+		attack = "biomevillages_grasslandmale2",
+		random = "biomevillages_grasslandmale",
+		damage = "biomevillages_grasslandmale3",
+		death = "biomevillages_grasslandmale3",
 		distance = 10,
 	},
-	stay_near = {{"nativevillages:grasslandbarrel"}, 5},
+	stay_near = {{"biomevillages:grasslandbarrel"}, 5},
 }))
 
 -- deferred to register_on_mods_loaded so the neighbours can be enriched
 -- with every bed node of the running game (see spawn.lua)
 minetest.register_on_mods_loaded(function()
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:grasslandmale",
-	nodes = nativevillages.biomes.get_ground("grassland", "forest"),
-	neighbors = nativevillages.spawn.neighbors_for("nativevillages:grasslandbarrel"),
+	name = "biomevillages:grasslandmale",
+	nodes = biomevillages.biomes.get_ground("grassland", "forest"),
+	neighbors = biomevillages.spawn.neighbors_for("biomevillages:grasslandbarrel"),
 	min_light = 0,
 	interval = 60,
 	active_object_count = 2,
@@ -289,23 +289,23 @@ mobs:spawn({
 end
 end)
 
-mobs:register_egg("nativevillages:grasslandmale", S("Male Grasslander"), "agrasslandmale.png")
+mobs:register_egg("biomevillages:grasslandmale", S("Male Grasslander"), "agrasslandmale.png")
 
 -- compatibility
-mobs:alias_mob("nativevillages:grasslandmale", "nativevillages:grasslandmale")
+mobs:alias_mob("biomevillages:grasslandmale", "biomevillages:grasslandmale")
 
 
 mobs.grasslandwitch_drops = {
-	"nativevillages:grasslandcat", "nativevillages:toadbag"
+	"biomevillages:grasslandcat", "biomevillages:toadbag"
 }
 
 
-mobs:register_mob("nativevillages:grasslandwitch", {
+mobs:register_mob("biomevillages:grasslandwitch", {
 	type = "npc",
 	passive = false,
         attack_type = "shoot",
 	shoot_interval = 1,
-	arrow = "nativevillages:fireball",
+	arrow = "biomevillages:fireball",
 	shoot_offset = 2,
 	attack_animals = false,
         damage = 7,
@@ -327,10 +327,10 @@ mobs:register_mob("nativevillages:grasslandwitch", {
 	},
 	makes_footstep_sound = true,
 sounds = {
-		shoot = "nativevillages_witch2",
-		random = "nativevillages_witch",
-		damage = "nativevillages_witch4",
-		death = "nativevillages_witch3",
+		shoot = "biomevillages_witch2",
+		random = "biomevillages_witch",
+		damage = "biomevillages_witch4",
+		death = "biomevillages_witch3",
 		distance = 10,
 	},
 	walk_velocity = 1,
@@ -344,7 +344,7 @@ sounds = {
 	lava_damage = 2,
 	light_damage = 0,
 	follow = {},
-        stay_near = {{"nativevillages:grasslandaltar"}, 4},
+        stay_near = {{"biomevillages:grasslandaltar"}, 4},
 	view_range = 15,
 	owner = "",
 	order = "follow",
@@ -423,11 +423,11 @@ sounds = {
 	end,
 })
 
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:grasslandwitch",
-	nodes = nativevillages.biomes.get_ground("grassland", "forest"),
-	neighbors = {"nativevillages:grasslandaltar"},
+	name = "biomevillages:grasslandwitch",
+	nodes = biomevillages.biomes.get_ground("grassland", "forest"),
+	neighbors = {"biomevillages:grasslandaltar"},
 	min_light = 0,
 	interval = 60,
 	active_object_count = 1,
@@ -437,7 +437,7 @@ mobs:spawn({
 })
 end
 
-mobs:register_egg("nativevillages:grasslandwitch", S("Grassland Witch"), "agrasslandwitch.png")
+mobs:register_egg("biomevillages:grasslandwitch", S("Grassland Witch"), "agrasslandwitch.png")
 
 -- compatibility
-mobs:alias_mob("nativevillages:grasslandwitch", "nativevillages:grasslandwitch")
+mobs:alias_mob("biomevillages:grasslandwitch", "biomevillages:grasslandwitch")

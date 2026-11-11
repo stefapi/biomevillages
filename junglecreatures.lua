@@ -1,11 +1,11 @@
-local S = minetest.get_translator("nativevillages")
+local S = minetest.get_translator("biomevillages")
 
-mobs:register_mob("nativevillages:cannibalking", {
+mobs:register_mob("biomevillages:jungleking", {
 	type = "monster",
 	passive = false,
         attack_type = "shoot",
 	shoot_interval = 1,
-	arrow = "nativevillages:fireball",
+	arrow = "biomevillages:fireball",
 	shoot_offset = 2,
 	attack_animals = true,
         damage = 7,
@@ -14,16 +14,16 @@ mobs:register_mob("nativevillages:cannibalking", {
 	armor = 100,
 	collisionbox = {-0.35,-1.0,-0.35, 0.35,0.8,0.35},
 	visual = "mesh",
-	mesh = "Cannibalking.b3d",
+	mesh = "Jungleking.b3d",
 	visual_size = {x = 1.0, y = 1.0},
 	textures = {
-		{"texturecannibalking.png"},
+		{"texturejungleking.png"},
 	},
 sounds = {
-		random = "nativevillages_cannibalmale",
-		shoot = "nativevillages_cannibalmale2",
-		damage = "nativevillages_cannibalmale3",
-		death = "nativevillages_cannibalmale4",
+		random = "biomevillages_junglemale",
+		shoot = "biomevillages_junglemale2",
+		damage = "biomevillages_junglemale3",
+		death = "biomevillages_junglemale4",
 	},
 	makes_footstep_sound = true,
 	walk_velocity = 1.5,
@@ -33,7 +33,7 @@ sounds = {
         jump_height = 2,
         stepheight = 2,
         fear_height = 3,
-        stay_near = {{"nativevillages:cannibalshrine", "nativevillages:driedpeople"}, 5},
+        stay_near = {{"biomevillages:jungleshrine", "biomevillages:meatrack"}, 5},
 	drops = {
 		{name = "default:copper_lump", chance = 1, min = 1, max = 1},
 	},
@@ -70,11 +70,11 @@ sounds = {
 -- deferred to register_on_mods_loaded so the neighbours can be enriched
 -- with every bed node of the running game (see spawn.lua)
 minetest.register_on_mods_loaded(function()
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:cannibalking",
-	nodes = nativevillages.biomes.get_ground("jungle"),
-	neighbors = nativevillages.spawn.neighbors_for("nativevillages:cannibalshrine"),
+	name = "biomevillages:jungleking",
+	nodes = biomevillages.biomes.get_ground("jungle"),
+	neighbors = biomevillages.spawn.neighbors_for("biomevillages:jungleshrine"),
 	min_light = 0,
 	interval = 60,
 	chance = 2, -- 15000
@@ -84,10 +84,10 @@ mobs:spawn({
 end
 end)
 
-mobs:register_arrow("nativevillages:fireball", {
+mobs:register_arrow("biomevillages:fireball", {
 	visual = "sprite",
 	visual_size = {x=.5, y=.5},
-	textures = {"nativevillages_fireball.png"},
+	textures = {"biomevillages_fireball.png"},
 	velocity = 12,
 	drop = true,
 
@@ -110,9 +110,9 @@ mobs:register_arrow("nativevillages:fireball", {
 })
 
 
-mobs:register_egg("nativevillages:cannibalking", S("Cannibal King"), "acannibalking.png")
+mobs:register_egg("biomevillages:jungleking", S("Jungle King"), "ajungleking.png")
 
-mobs:register_mob("nativevillages:cannibalarcher", {
+mobs:register_mob("biomevillages:junglearcher", {
 	type = "monster",
 	passive = false,
 	attack_type = "shoot",
@@ -126,16 +126,16 @@ mobs:register_mob("nativevillages:cannibalarcher", {
 	armor = 100,
 	collisionbox = {-0.35,-1.0,-0.35, 0.35,0.8,0.35},
 	visual = "mesh",
-	mesh = "Cannibalarcher.b3d",
+	mesh = "Junglearcher.b3d",
 	visual_size = {x = 1.0, y = 1.0},
 	textures = {
-		{"texturecannibalarcher.png"},
+		{"texturejunglearcher.png"},
 	},
 sounds = {
-		random = "nativevillages_cannibalmale",
-		attack = "nativevillages_cannibalmale2",
-		damage = "nativevillages_cannibalmale3",
-		death = "nativevillages_cannibalmale4",
+		random = "biomevillages_junglemale",
+		attack = "biomevillages_junglemale2",
+		damage = "biomevillages_junglemale3",
+		death = "biomevillages_junglemale4",
 	},
 	makes_footstep_sound = true,
 	walk_velocity = 2,
@@ -145,7 +145,7 @@ sounds = {
         jump_height = 2,
         stepheight = 2,
         fear_height = 3,
-        stay_near = {{"nativevillages:cannibalshrine", "nativevillages:driedpeople"}, 5},
+        stay_near = {{"biomevillages:jungleshrine", "biomevillages:meatrack"}, 5},
 	drops = {
 		{name = "default:tin_lump", chance = 1, min = 1, max = 1},
 	},
@@ -182,11 +182,11 @@ sounds = {
 -- deferred to register_on_mods_loaded so the neighbours can be enriched
 -- with every bed node of the running game (see spawn.lua)
 minetest.register_on_mods_loaded(function()
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:cannibalarcher",
-	nodes = nativevillages.biomes.get_ground("jungle"),
-	neighbors = nativevillages.spawn.neighbors_for("nativevillages:cannibalshrine"),
+	name = "biomevillages:junglearcher",
+	nodes = biomevillages.biomes.get_ground("jungle"),
+	neighbors = biomevillages.spawn.neighbors_for("biomevillages:jungleshrine"),
 	min_light = 0,
 	interval = 60,
 	chance = 2, -- 15000
@@ -197,9 +197,9 @@ mobs:spawn({
 end
 end)
 
-mobs:register_egg("nativevillages:cannibalarcher", S("Cannibal Hunter"), "acannibalarcher.png")
+mobs:register_egg("biomevillages:junglearcher", S("Jungle Hunter"), "ajunglearcher.png")
 
-mobs:register_mob("nativevillages:cannibalmurderer", {
+mobs:register_mob("biomevillages:junglewarrior", {
 	type = "monster",
 	passive = false,
         attack_type = "dogfight",
@@ -211,16 +211,16 @@ mobs:register_mob("nativevillages:cannibalmurderer", {
 	armor = 100,
 	collisionbox = {-0.35,-1.0,-0.35, 0.35,0.8,0.35},
 	visual = "mesh",
-	mesh = "Cannibalmurderer.b3d",
+	mesh = "Junglewarrior.b3d",
 	visual_size = {x = 1.0, y = 1.0},
 	textures = {
-		{"texturecannibalmurderer.png"},
+		{"texturejunglewarrior.png"},
 	},
 sounds = {
-		random = "nativevillages_cannibalfemale",
-		attack = "nativevillages_cannibalfemale2",
-		damage = "nativevillages_cannibalfemale3",
-		death = "nativevillages_cannibalfemale4",
+		random = "biomevillages_junglefemale",
+		attack = "biomevillages_junglefemale2",
+		damage = "biomevillages_junglefemale3",
+		death = "biomevillages_junglefemale4",
 	},
 	makes_footstep_sound = true,
 	walk_velocity = 2,
@@ -230,7 +230,7 @@ sounds = {
         jump_height = 2,
         stepheight = 2,
         fear_height = 3,
-        stay_near = {{"nativevillages:cannibalshrine", "nativevillages:driedpeople"}, 5},
+        stay_near = {{"biomevillages:jungleshrine", "biomevillages:meatrack"}, 5},
 	drops = {
 		{name = "default:copper_lump", chance = 1, min = 1, max = 1},
 	},
@@ -267,11 +267,11 @@ sounds = {
 -- deferred to register_on_mods_loaded so the neighbours can be enriched
 -- with every bed node of the running game (see spawn.lua)
 minetest.register_on_mods_loaded(function()
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:cannibalmurderer",
-	nodes = nativevillages.biomes.get_ground("jungle"),
-	neighbors = nativevillages.spawn.neighbors_for("nativevillages:driedpeople"),
+	name = "biomevillages:junglewarrior",
+	nodes = biomevillages.biomes.get_ground("jungle"),
+	neighbors = biomevillages.spawn.neighbors_for("biomevillages:meatrack"),
 	min_light = 0,
 	interval = 60,
 	active_object_count = 2,
@@ -282,9 +282,9 @@ mobs:spawn({
 end
 end)
 
-mobs:register_egg("nativevillages:cannibalmurderer", S("Cannibal Murderer"), "acannibalmurderer.png")
+mobs:register_egg("biomevillages:junglewarrior", S("Jungle Warrior"), "ajunglewarrior.png")
 
-mobs:register_mob("nativevillages:cannibalchild", {
+mobs:register_mob("biomevillages:junglescout", {
 	type = "monster",
 	passive = false,
         attack_type = "dogfight",
@@ -296,15 +296,15 @@ mobs:register_mob("nativevillages:cannibalchild", {
 	armor = 100,
 	collisionbox = {-0.35,-1.0,-0.35, 0.35,0.8,0.35},
 	visual = "mesh",
-	mesh = "Cannibalchild.b3d",
+	mesh = "Junglescout.b3d",
 	visual_size = {x = 1, y = 1},
 	textures = {
-		{"texturecannibalchild.png"},
+		{"texturejunglescout.png"},
 	},
 sounds = {
-		random = "nativevillages_cannibalchild3",
-		attack = "nativevillages_cannibalchild2",
-		damage = "nativevillages_cannibalchild",
+		random = "biomevillages_junglechild3",
+		attack = "biomevillages_junglechild2",
+		damage = "biomevillages_junglechild",
 	},
 	makes_footstep_sound = true,
 	walk_velocity = 3,
@@ -316,7 +316,7 @@ sounds = {
         jump_height = 4,
         stepheight = 2,
         fear_height = 5,
-        stay_near = {{"nativevillages:cannibalshrine", "nativevillages:driedpeople"}, 5},
+        stay_near = {{"biomevillages:jungleshrine", "biomevillages:meatrack"}, 5},
 	drops = {
 		{name = "default:iron_lump", chance = 1, min = 1, max = 1},
 	},
@@ -353,11 +353,11 @@ sounds = {
 -- deferred to register_on_mods_loaded so the neighbours can be enriched
 -- with every bed node of the running game (see spawn.lua)
 minetest.register_on_mods_loaded(function()
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:cannibalchild",
-	nodes = nativevillages.biomes.get_ground("jungle"),
-	neighbors = nativevillages.spawn.neighbors_for("nativevillages:driedpeople"),
+	name = "biomevillages:junglescout",
+	nodes = biomevillages.biomes.get_ground("jungle"),
+	neighbors = biomevillages.spawn.neighbors_for("biomevillages:meatrack"),
 	min_light = 0,
 	interval = 60,
 	chance = 2, -- 15000
@@ -368,4 +368,4 @@ mobs:spawn({
 end
 end)
 
-mobs:register_egg("nativevillages:cannibalchild", S("Cannibal Child"), "acannibalchild.png")
+mobs:register_egg("biomevillages:junglescout", S("Jungle Scout"), "ajunglescout.png")

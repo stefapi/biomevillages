@@ -1,10 +1,10 @@
-local S = minetest.get_translator("nativevillages")
+local S = minetest.get_translator("biomevillages")
 
 mobs.desertvillagermale_drops = {
 	"farming:salt"
 }
 
-mobs:register_mob("nativevillages:desertvillagermale", {
+mobs:register_mob("biomevillages:desertvillagermale", {
 	type = "monster",
 	passive = false,
 	damage = 2,
@@ -29,17 +29,17 @@ mobs:register_mob("nativevillages:desertvillagermale", {
 	},
 	makes_footstep_sound = true,
 sounds = {
-		attack = "nativevillages_desertmale2",
-		random = "nativevillages_desertmale",
-		damage = "nativevillages_desertmale4",
-		death = "nativevillages_desertmaledesertmale3",
+		attack = "biomevillages_desertmale2",
+		random = "biomevillages_desertmale",
+		damage = "biomevillages_desertmale4",
+		death = "biomevillages_desertmale3",
 		distance = 10,
 	},
 	walk_velocity = 1,
         walk_chance = 15,
 	run_velocity = 3,
 	jump = true,
-        stay_near = {{"nativevillages:hookah", "nativevillages:desertcrpet"}, 5},
+        stay_near = {{"biomevillages:hookah", "biomevillages:desertcrpet"}, 5},
 	drops = {
 	},
 	water_damage = 0,
@@ -127,11 +127,11 @@ sounds = {
 -- deferred to register_on_mods_loaded so the neighbours can be enriched
 -- with every bed node of the running game (see spawn.lua)
 minetest.register_on_mods_loaded(function()
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:desertvillagermale",
-	nodes = nativevillages.biomes.get_ground("desert"),
-	neighbors = nativevillages.spawn.neighbors_for("nativevillages:desertcrpet"),
+	name = "biomevillages:desertvillagermale",
+	nodes = biomevillages.biomes.get_ground("desert"),
+	neighbors = biomevillages.spawn.neighbors_for("biomevillages:desertcrpet"),
 	min_light = 0,
 	interval = 60,
 	active_object_count = 2,
@@ -142,13 +142,13 @@ mobs:spawn({
 end
 end)
 
-mobs:register_egg("nativevillages:desertvillagermale", S("Male Desert Villager"), "adesertvillagermale.png")
+mobs:register_egg("biomevillages:desertvillagermale", S("Male Desert Villager"), "adesertvillagermale.png")
 
 mobs.desertvillagerfemale_drops = {
 	"farming:salt"
 }
 
-mobs:register_mob("nativevillages:desertvillagerfemale", {
+mobs:register_mob("biomevillages:desertvillagerfemale", {
 	type = "monster",
 	passive = false,
 	damage = 1,
@@ -175,17 +175,17 @@ mobs:register_mob("nativevillages:desertvillagerfemale", {
 	},
 	makes_footstep_sound = true,
 sounds = {
-		attack = "nativevillages_desertfemale2",
-		random = "nativevillages_desertfemale",
-		damage = "nativevillages_desertfemale4",
-		death = "nativevillages_desertfemale3",
+		attack = "biomevillages_desertfemale2",
+		random = "biomevillages_desertfemale",
+		damage = "biomevillages_desertfemale4",
+		death = "biomevillages_desertfemale3",
 		distance = 10,
 	},
 	walk_velocity = 1,
         walk_chance = 15,
 	run_velocity = 3,
 	jump = true,
-        stay_near = {{"nativevillages:hookah", "nativevillages:desertcrpet"}, 5},
+        stay_near = {{"biomevillages:hookah", "biomevillages:desertcrpet"}, 5},
 	drops = {
 	},
 	water_damage = 0,
@@ -273,11 +273,11 @@ sounds = {
 -- deferred to register_on_mods_loaded so the neighbours can be enriched
 -- with every bed node of the running game (see spawn.lua)
 minetest.register_on_mods_loaded(function()
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:desertvillagerfemale",
-	nodes = nativevillages.biomes.get_ground("desert"),
-	neighbors = nativevillages.spawn.neighbors_for("nativevillages:desertcrpet"),
+	name = "biomevillages:desertvillagerfemale",
+	nodes = biomevillages.biomes.get_ground("desert"),
+	neighbors = biomevillages.spawn.neighbors_for("biomevillages:desertcrpet"),
 	min_light = 0,
 	interval = 60,
 	active_object_count = 2,
@@ -288,14 +288,14 @@ mobs:spawn({
 end
 end)
 
-mobs:register_egg("nativevillages:desertvillagerfemale", S("Female Desert Villager"), "adesertvillagerfemale.png")
+mobs:register_egg("biomevillages:desertvillagerfemale", S("Female Desert Villager"), "adesertvillagerfemale.png")
 
-mobs.desertslavetrader_drops = {
-	"nativevillages:slavechickenbreeder", "nativevillages:slavecowherder", "nativevillages:slaveliontrainer",
-	"nativevillages:slavefemaledancer", "nativevillages:slaveloyalcannibal", "nativevillages:slavemaledancer"
+mobs.desertbroker_drops = {
+	"biomevillages:hiredchickenbreeder", "biomevillages:hiredcowherder", "biomevillages:hiredliontrainer",
+	"biomevillages:hiredfemaledancer", "biomevillages:hiredbodyguard", "biomevillages:hiredmaledancer"
 }
 
-mobs:register_mob("nativevillages:desertslavetrader", {
+mobs:register_mob("biomevillages:desertbroker", {
 	type = "npc",
 	passive = false,
 	damage = 5,
@@ -309,18 +309,18 @@ mobs:register_mob("nativevillages:desertslavetrader", {
 	armor = 100,
 	collisionbox = {-0.35,-1.0,-0.35, 0.35,0.8,0.35},
 	visual = "mesh",
-	mesh = "Desertslavetrader.b3d",
+	mesh = "Desertbroker.b3d",
 	drawtype = "front",
 	textures = {
-		{"texturedesertslavetrader.png"},
+		{"texturedesertbroker.png"},
 
 	},
 	makes_footstep_sound = true,
 sounds = {
-		attack = "nativevillages_desertmale2",
-		random = "nativevillages_desertmale",
-		damage = "nativevillages_desertmale4",
-		death = "nativevillages_desertmale3",
+		attack = "biomevillages_desertmale2",
+		random = "biomevillages_desertmale",
+		damage = "biomevillages_desertmale4",
+		death = "biomevillages_desertmale3",
 		distance = 10,
 	},
 	walk_velocity = 1,
@@ -334,7 +334,7 @@ sounds = {
 	light_damage = 0,
 	follow = {},
 	view_range = 15,
-        stay_near = {{"nativevillages:desertcage"}, 4},
+        stay_near = {{"biomevillages:marketcage"}, 4},
 	owner = "",
 	order = "follow",
 	fear_height = 3,
@@ -368,7 +368,7 @@ sounds = {
 		local item = clicker:get_wielded_item()
 		local name = clicker:get_player_name()
 
-		-- right clicking with gold lump drops random item from mobs.desertslavetrader_drops
+		-- right clicking with gold lump drops random item from mobs.desertbroker_drops
 		if item:get_name() == "default:gold_ingot" then
 
 			if not mobs.is_creative(name) then
@@ -380,13 +380,13 @@ sounds = {
 
 			pos.y = pos.y + 0.5
 
-			local drops = self.npc_drops or mobs.desertslavetrader_drops
+			local drops = self.npc_drops or mobs.desertbroker_drops
 
 			minetest.add_item(pos, {
 				name = drops[math.random(1, #drops)]
 			})
 
-			minetest.chat_send_player(name, S("Slave delivered!"))
+			minetest.chat_send_player(name, S("Worker recruited!"))
 
 			return
 		end
@@ -402,21 +402,21 @@ sounds = {
 				self:set_animation("stand")
 				self:set_velocity(0)
 
-				minetest.chat_send_player(name, S("Slavetrader stands still."))
+				minetest.chat_send_player(name, S("Desert Broker stands still."))
 			else
 				self.order = "follow"
 
-				minetest.chat_send_player(name, S("Slavetrader will follow you."))
+				minetest.chat_send_player(name, S("Desert Broker will follow you."))
 			end
 		end
 	end,
 })
 
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:desertslavetrader",
-	nodes = nativevillages.biomes.get_ground("desert"),
-	neighbors = {"nativevillages:desertcage"},
+	name = "biomevillages:desertbroker",
+	nodes = biomevillages.biomes.get_ground("desert"),
+	neighbors = {"biomevillages:marketcage"},
 	min_light = 0,
 	interval = 60,
 	active_object_count = 1,
@@ -426,9 +426,9 @@ mobs:spawn({
 })
 end
 
-mobs:register_egg("nativevillages:desertslavetrader", S("Slave Trader"), "adesertslavetrader.png")
+mobs:register_egg("biomevillages:desertbroker", S("Desert Broker"), "adesertbroker.png")
 
-mobs:register_mob("nativevillages:desertranger", {
+mobs:register_mob("biomevillages:desertranger", {
 	type = "monster",
 	passive = false,
 	damage = 7,
@@ -452,10 +452,10 @@ mobs:register_mob("nativevillages:desertranger", {
 	},
 	makes_footstep_sound = true,
 sounds = {
-		attack = "nativevillages_desertmale2",
-		random = "nativevillages_desertmale",
-		damage = "nativevillages_desertmale4",
-		death = "nativevillages_desertmaledesertmale3",
+		attack = "biomevillages_desertmale2",
+		random = "biomevillages_desertmale",
+		damage = "biomevillages_desertmale4",
+		death = "biomevillages_desertmale3",
 		distance = 10,
 	},
 	walk_velocity = 2,
@@ -497,11 +497,11 @@ sounds = {
 	end,
 })
 
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:desertranger",
-	nodes = nativevillages.biomes.get_ground("desert"),
-	neighbors = {"nativevillages:hookah"},
+	name = "biomevillages:desertranger",
+	nodes = biomevillages.biomes.get_ground("desert"),
+	neighbors = {"biomevillages:hookah"},
 	min_light = 0,
 	interval = 60,
 	active_object_count = 2,
@@ -511,10 +511,10 @@ mobs:spawn({
 })
 end
 
-mobs:register_egg("nativevillages:desertranger", S("Desert Ranger"), "adesertranger.png")
+mobs:register_egg("biomevillages:desertranger", S("Desert Ranger"), "adesertranger.png")
 
 
-mobs:register_mob("nativevillages:desertraider", {
+mobs:register_mob("biomevillages:desertraider", {
 	type = "monster",
 	passive = false,
 	damage = 7,
@@ -536,10 +536,10 @@ mobs:register_mob("nativevillages:desertraider", {
 	},
 	makes_footstep_sound = true,
 sounds = {
-		attack = "nativevillages_desertmale2",
-		random = "nativevillages_desertmale",
-		damage = "nativevillages_desertmale4",
-		death = "nativevillages_desertmale3",
+		attack = "biomevillages_desertmale2",
+		random = "biomevillages_desertmale",
+		damage = "biomevillages_desertmale4",
+		death = "biomevillages_desertmale3",
 		distance = 10,
 	},
 	walk_velocity = 1,
@@ -581,11 +581,11 @@ on_rightclick = function(self, clicker)
 	end,
 })
 
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:desertraider",
-	nodes = nativevillages.biomes.get_ground("desert"),
-	neighbors = {"nativevillages:hookah"},
+	name = "biomevillages:desertraider",
+	nodes = biomevillages.biomes.get_ground("desert"),
+	neighbors = {"biomevillages:hookah"},
 	min_light = 0,
 	interval = 60,
 	active_object_count = 2,
@@ -595,9 +595,9 @@ mobs:spawn({
 })
 end
 
-mobs:register_egg("nativevillages:desertraider", S("Desert Raider"), "adesertraider.png")
+mobs:register_egg("biomevillages:desertraider", S("Desert Raider"), "adesertraider.png")
 
-mobs:register_mob("nativevillages:desertchicken", {
+mobs:register_mob("biomevillages:desertchicken", {
 stepheight = 1,
 	type = "animal",
 	passive = false,
@@ -622,13 +622,13 @@ stepheight = 1,
 	},
 	makes_footstep_sound = true,
 	sounds = {
-		random = "nativevillages_chicken",
-		damage = "nativevillages_chicken2",
-		death = "nativevillages_chicken3",
+		random = "biomevillages_chicken",
+		damage = "biomevillages_chicken2",
+		death = "biomevillages_chicken3",
 	},
 	walk_velocity = 1,
 	run_velocity = 3,
-        stay_near = {{"nativevillages:desertseeds"}, 4},
+        stay_near = {{"biomevillages:desertseeds"}, 4},
 	runaway = true,
         runaway_from = {"animalworld:bear", "animalworld:crocodile", "animalworld:tiger", "animalworld:spider", "animalworld:spidermale", "animalworld:shark", "animalworld:hyena", "animalworld:kobra", "animalworld:monitor", "animalworld:snowleopard", "animalworld:volverine", "livingfloatlands:deinotherium", "livingfloatlands:carnotaurus", "livingfloatlands:lycaenops", "livingfloatlands:smilodon", "livingfloatlands:tyrannosaurus", "livingfloatlands:velociraptor", "animalworld:divingbeetle", "animalworld:scorpion"},
 	drops = {
@@ -687,11 +687,11 @@ stepheight = 1,
 })
 
 
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:desertchicken",
-	nodes = nativevillages.biomes.get_ground("desert"),
-	neighbors = {"nativevillages:desertseeds"},
+	name = "biomevillages:desertchicken",
+	nodes = biomevillages.biomes.get_ground("desert"),
+	neighbors = {"biomevillages:desertseeds"},
 	min_light = 0,
 	interval = 60,
 	chance = 15000,
@@ -702,14 +702,14 @@ mobs:spawn({
 end
 
 
-mobs:register_egg("nativevillages:desertchicken", S("Desert Chicken"), "adesertchicken.png", 0)
+mobs:register_egg("biomevillages:desertchicken", S("Desert Chicken"), "adesertchicken.png", 0)
 
 
 
 
 -- egg entity
 
-mobs:register_arrow("nativevillages:egg_entity", {
+mobs:register_arrow("biomevillages:egg_entity", {
 	visual = "sprite",
 	visual_size = {x=.5, y=.5},
 	textures = {"mobs_chicken_egg.png"},
@@ -745,7 +745,7 @@ mobs:register_arrow("nativevillages:egg_entity", {
 			return
 		end
 
-		local mob = minetest.add_entity(pos, "nativevillages:desertchicken")
+		local mob = minetest.add_entity(pos, "biomevillages:desertchicken")
 		local ent2 = mob:get_luaentity()
 
 		mob:set_properties({
@@ -791,7 +791,7 @@ local mobs_shoot_egg = function (item, player, pointed_thing)
 		x = playerpos.x,
 		y = playerpos.y +1.5,
 		z = playerpos.z
-	}, "nativevillages:egg_entity")
+	}, "biomevillages:egg_entity")
 
 	local ent = obj:get_luaentity()
 	local dir = player:get_look_dir()
@@ -822,7 +822,7 @@ end
 
 
 -- egg
-minetest.register_node(":nativevillages:egg", {
+minetest.register_node(":biomevillages:egg", {
 	description = S("Bird Egg"),
 	tiles = {"mobs_chicken_egg.png"},
 	inventory_image  = "mobs_chicken_egg.png",
@@ -840,7 +840,7 @@ minetest.register_node(":nativevillages:egg", {
 	groups = {food_egg = 1, snappy = 2, dig_immediate = 3},
 	after_place_node = function(pos, placer, itemstack)
 		if placer:is_player() then
-			minetest.set_node(pos, {name = "nativevillages:egg", param2 = 1})
+			minetest.set_node(pos, {name = "biomevillages:egg", param2 = 1})
 		end
 	end,
 	on_use = mobs_shoot_egg
@@ -848,39 +848,39 @@ minetest.register_node(":nativevillages:egg", {
 
 
 -- fried egg
-minetest.register_craftitem(":nativevillages:chicken_egg_fried", {
+minetest.register_craftitem(":biomevillages:chicken_egg_fried", {
 	description = S("Fried Desert Chicken Egg"),
-	inventory_image = "nativevillages_chicken_egg_fried.png",
+	inventory_image = "biomevillages_chicken_egg_fried.png",
 	on_use = minetest.item_eat(2),
 	groups = {food_egg_fried = 1, flammable = 2},
 })
 
 minetest.register_craft({
 	type  =  "cooking",
-	recipe  = "nativevillages:egg",
-	output = "nativevillages:chicken_egg_fried",
+	recipe  = "biomevillages:egg",
+	output = "biomevillages:chicken_egg_fried",
 })
 
 -- raw chicken
-minetest.register_craftitem(":nativevillages:chicken_raw", {
+minetest.register_craftitem(":biomevillages:chicken_raw", {
 description = S("Raw Desert Chicken meat"),
-	inventory_image = "nativevillages_chicken_raw.png",
+	inventory_image = "biomevillages_chicken_raw.png",
 	on_use = minetest.item_eat(2),
 	groups = {food_meat_raw = 1, food_chicken_raw = 1, flammable = 2},
 })
 
 -- cooked chicken
-minetest.register_craftitem(":nativevillages:chicken_cooked", {
+minetest.register_craftitem(":biomevillages:chicken_cooked", {
 description = S("Cooked Desert Chicken"),
-	inventory_image = "nativevillages_chicken_cooked.png",
+	inventory_image = "biomevillages_chicken_cooked.png",
 	on_use = minetest.item_eat(6),
 	groups = {food_meat = 1, food_chicken = 1, flammable = 2},
 })
 
 minetest.register_craft({
 	type  =  "cooking",
-	recipe  = "nativevillages:chicken_raw",
-	output = "nativevillages:chicken_cooked",
+	recipe  = "biomevillages:chicken_raw",
+	output = "biomevillages:chicken_cooked",
 })
 
 

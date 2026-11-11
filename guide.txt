@@ -1,5 +1,5 @@
 People Mod provides NPCs to be integrated in your own village, follow you and provide many trading items. 
-Native Villages is focused on ambience. The villagers of this mod can be found in the specific biomes but 
+Biome Villages is focused on ambience. The villagers of this mod can be found in the specific biomes but 
 wont follow you and some are even aggressive by nature.
 As an additional challenge similar to Minecraft Creepers, you will find now exploding toads at night near the coastal regions 
 of jungle, savanna and forest biomes.
@@ -22,8 +22,8 @@ Desert Tribe:
 
 Villagers, Raiders and Rangers are aggressive and don't like to trade with you.
 
-Desert Slave Trader
-Sells Chicken Breeders, Cow Herders, Lion Trainers, Dancers and Loyal Cannibals for gold ingots.
+Desert Broker
+Sells Chicken Breeders, Cow Herders, Lion Trainers, Dancers and Loyal Bodyguards for gold ingots.
 
 Grasslander Tribe:
 
@@ -43,7 +43,7 @@ Sells domesticated catfish(can be bred) and pearls for gold lumps.
 
 Savanna Tribe:
 
-Witch Doctor
+Savanna Healer
 Sells tamed zombies for all graves found in People Mod.
 
 Savanna Queen + King
@@ -58,7 +58,7 @@ Tamed Catfish
 Can be bred with worm, seaweed, grass, cucumber, cabbage, ants, termite, fish food.
 
 Tamed Zombie
-Can be bred with dried human meat(Can be found in Jungle/Cannibal settlements).
+Can be bred with dried meat(Can be found in Jungle settlements).
 
 Cow Herder
 Sells domestic cows for various farming dishes.
@@ -84,8 +84,8 @@ Can be fed with many kind of raw meat and fish.
 Dancers
 Can be fed with various farming dishes.
 
-Loyal Cannibal
-Can be fed with dried human meat(Can be found in Jungle/Cannibal settlements).
+Loyal Bodyguard
+Can be fed with dried meat(Can be found in Jungle settlements).
 
 
 It is useless to kill animals to be found in the villages, they wont drop anything and wont get tame to prevent cheating.

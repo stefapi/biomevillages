@@ -1,6 +1,6 @@
-local S = minetest.get_translator("nativevillages")
+local S = minetest.get_translator("biomevillages")
 
-minetest.register_node("nativevillages:hookah", {
+minetest.register_node("biomevillages:hookah", {
     description = S"Hookah",
     visual_scale = 1,
     mesh = "Hookah.b3d",
@@ -30,10 +30,10 @@ minetest.register_node("nativevillages:hookah", {
 minetest.register_craft({
 	type = "cooking",
 	output = "default:bronzeblock",
-	recipe = "nativevillages:hookah",
+	recipe = "biomevillages:hookah",
 })
 
-minetest.register_node("nativevillages:desertcrpet", {
+minetest.register_node("biomevillages:desertcrpet", {
     description = S"Desert Carpet",
     visual_scale = 1,
     mesh = "Desertcarpet.b3d",
@@ -63,15 +63,15 @@ minetest.register_node("nativevillages:desertcrpet", {
 minetest.register_craft({
 	type = "cooking",
 	output = "wool:red",
-	recipe = "nativevillages:desertcarpet",
+	recipe = "biomevillages:desertcarpet",
 })
 
-minetest.register_node("nativevillages:desertcage", {
-    description = S"Slave Bracelet",
+minetest.register_node("biomevillages:marketcage", {
+    description = S"Market Cage",
     visual_scale = 1,
     mesh = "Desertcage.b3d",
-    tiles = {"texturedesertcage.png"},
-    inventory_image = "adesertcage.png",
+    tiles = {"texturemarketcage.png"},
+    inventory_image = "amarketcage.png",
     paramtype = "light",
     paramtype2 = "facedir",
     groups = {choppy = 3},
@@ -97,10 +97,10 @@ minetest.register_node("nativevillages:desertcage", {
 minetest.register_craft({
 	type = "cooking",
 	output = "default:steelblock",
-	recipe = "nativevillages:desertcage",
+	recipe = "biomevillages:marketcage",
 })
 
-minetest.register_node("nativevillages:desertseeds", {
+minetest.register_node("biomevillages:desertseeds", {
     description = S"Desert Seeds",
     visual_scale = 1,
     mesh = "Desertseeds.b3d",
@@ -130,5 +130,5 @@ minetest.register_node("nativevillages:desertseeds", {
 minetest.register_craft({
 	type = "cooking",
 	output = "farming:bread",
-	recipe = "nativevillages:deserseeds",
+	recipe = "biomevillages:deserseeds",
 })

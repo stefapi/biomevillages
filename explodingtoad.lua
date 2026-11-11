@@ -1,6 +1,6 @@
-local S = minetest.get_translator("nativevillages")
+local S = minetest.get_translator("biomevillages")
 
-mobs:register_mob("nativevillages:toad", {
+mobs:register_mob("biomevillages:toad", {
 stepheight = 3,
 	type = "monster",
 	passive = false,
@@ -24,10 +24,10 @@ stepheight = 3,
 
 	},
 	sounds = {
-		attack = "nativevillages_toad",
-		random = "nativevillages_toad2",
-		damage = "nativevillages_toad",
-		death = "nativevillages_toad",
+		attack = "biomevillages_toad",
+		random = "biomevillages_toad2",
+		damage = "biomevillages_toad",
+		death = "biomevillages_toad",
 		distance = 10,
 	},
 	makes_footstep_sound = true,
@@ -69,10 +69,10 @@ stepheight = 3,
 
 -- Spawn grounds resolved dynamically from every compatible biome
 -- (grassland, jungle, savanna), including optional biome mods
-if not mobs.custom_spawn_nativevillages then
+if not mobs.custom_spawn_biomevillages then
 mobs:spawn({
-	name = "nativevillages:toad",
-	nodes = nativevillages.biomes.get_ground("grassland", "jungle", "savanna"),
+	name = "biomevillages:toad",
+	nodes = biomevillages.biomes.get_ground("grassland", "jungle", "savanna"),
 	neighbors = {"group:grass", "group:normal_grass"},
 	min_light = 0,
 	interval = 60,
@@ -85,13 +85,13 @@ mobs:spawn({
 end
 
 
-mobs:register_egg("nativevillages:toad", S("Toad"), "atoad.png", 0)
+mobs:register_egg("biomevillages:toad", S("Toad"), "atoad.png", 0)
 
 
-mobs:alias_mob("nativevillages:toad", "nativevillages:toad") -- compatibility
+mobs:alias_mob("biomevillages:toad", "biomevillages:toad") -- compatibility
 
 
-mobs:register_mob("nativevillages:toadtamed", {
+mobs:register_mob("biomevillages:toadtamed", {
 stepheight = 3,
 	type = "npc",
 	passive = false,
@@ -190,23 +190,23 @@ on_rightclick = function(self, clicker)
 
 
 
-mobs:register_egg("nativevillages:toadtamed", S("Tamed Exploding Toad"), "atoad.png", 0)
+mobs:register_egg("biomevillages:toadtamed", S("Tamed Exploding Toad"), "atoad.png", 0)
 
 
-mobs:alias_mob("nativevillages:toadtamed", "nativevillages:toadtamed") -- compatibility
+mobs:alias_mob("biomevillages:toadtamed", "biomevillages:toadtamed") -- compatibility
 
-minetest.register_node("nativevillages:toadbag", {
+minetest.register_node("biomevillages:toadbag", {
 	description = S"Bag full of toads!",
 	tiles = {
-		"nativevillages_toadbag_top.png",
-		"nativevillages_toadbag_bottom.png",
-		"nativevillages_toadbag_right.png",
-		"nativevillages_toadbag_left.png",
-		"nativevillages_toadbag_back.png",
-		"nativevillages_toadbag_front.png"
+		"biomevillages_toadbag_top.png",
+		"biomevillages_toadbag_bottom.png",
+		"biomevillages_toadbag_right.png",
+		"biomevillages_toadbag_left.png",
+		"biomevillages_toadbag_back.png",
+		"biomevillages_toadbag_front.png"
 	},
 	groups = {crumbly = 3},
-	drop = "nativevillages:toadtamed 9",
+	drop = "biomevillages:toadtamed 9",
 	sounds = default.node_sound_dirt_defaults(),
 })
 

@@ -1,14 +1,14 @@
--- Central biome resolution layer for nativevillages.
+-- Central biome resolution layer for biomevillages.
 -- Maps logical categories (grassland, forest, jungle, savanna, desert,
 -- arctic, lake, swamp) onto the biomes actually registered in-game so that
 -- buildings (and later creatures) appear in every compatible biome,
 -- including those added by optional biome mods.
 -- Reference design: plans/compatibilite-biomes-architecture.md
 
-nativevillages = nativevillages or {}
+biomevillages = biomevillages or {}
 
 local B = {}
-nativevillages.biomes = B
+biomevillages.biomes = B
 
 -- Logical categories in stable priority order (a biome claimed by several
 -- categories is reported as the earliest one by category_of)
@@ -250,7 +250,7 @@ local function resolve()
         end
 
         if #list == 0 then
-            minetest.log("info", "[nativevillages] biome category '" .. cat
+            minetest.log("info", "[biomevillages] biome category '" .. cat
                 .. "' is empty (no compatible biome registered)")
         end
 
@@ -316,7 +316,7 @@ function B.get(...)
         for i = 1, select("#", ...) do
             asked[#asked + 1] = tostring(select(i, ...))
         end
-        minetest.log("warning", "[nativevillages] biomes.get(" .. table.concat(asked, ", ")
+        minetest.log("warning", "[biomevillages] biomes.get(" .. table.concat(asked, ", ")
             .. ") resolved an empty biome list")
     end
     return list
@@ -345,20 +345,20 @@ function B.category_of(name)
 end
 
 -- Log every resolution (called automatically once all mods are loaded when
--- the nativevillages.debug_biomes setting is enabled)
+-- the biomevillages.debug_biomes setting is enabled)
 function B.debug()
     resolve()
     for c = 1, #categories do
         local cat = categories[c]
-        minetest.log("action", "[nativevillages] biomes." .. cat .. ": "
+        minetest.log("action", "[biomevillages] biomes." .. cat .. ": "
             .. table.concat(biome_cache[cat], ", "))
-        minetest.log("action", "[nativevillages] grounds." .. cat .. ": "
+        minetest.log("action", "[biomevillages] grounds." .. cat .. ": "
             .. table.concat(ground_of(cat), ", "))
     end
 end
 
 minetest.register_on_mods_loaded(function()
-    if minetest.settings:get_bool("nativevillages.debug_biomes", false) then
+    if minetest.settings:get_bool("biomevillages.debug_biomes", false) then
         B.debug()
     end
 end)
